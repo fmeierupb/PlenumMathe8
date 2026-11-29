@@ -306,8 +306,9 @@ const SIT = [
   ['In ein dreieckiges Giebelfenster soll eine möglichst große runde Uhr.', 'i'],
   ['Ein Zirkuszelt soll so stehen, dass sein runder Rand durch drei Pfosten geht.', 'u']
 ];
-let sq = [], sit = null, sitShow = false;
-function newSit() { if (!sq.length) sq = SIT.slice().sort(() => Math.random() - 0.5); sit = sq.pop(); sitShow = false; }
+// Jedes Beispiel kommt genau einmal, in zufälliger Reihenfolge. Danach ist Neue Aufgabe gesperrt. Zurückblättern zeigt wieder dasselbe Beispiel.
+let sq = null, sit = null, sitShow = false;
+function newSit() { if (!sq) sq = SIT.slice().sort(() => Math.random() - 0.5); if (!sq.length) return; sit = sq.pop(); sitShow = false; }
 const ST = [P(170, 430), P(630, 430), P(360, 110)];
 function sitFig() {
   let s = '';
@@ -344,8 +345,8 @@ const STEPS = [
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
   // Aufgabe
-  { t: 'Aufgabe: Umkreis oder Inkreis?', enter: newSit, fig: sitFig, txt: () => sit[0],
-    btns: [{ l: 'Auflösen', f: () => { sitShow = !sitShow; } }, { l: 'Neue Aufgabe', f: newSit }],
+  { t: 'Aufgabe: Umkreis oder Inkreis?', enter: () => { if (!sit) newSit(); }, fig: sitFig, txt: () => sit[0],
+    btns: [{ l: 'Auflösen', f: () => { sitShow = !sitShow; } }, { l: 'Neue Aufgabe', f: newSit, dis: () => !!sq && !sq.length }],
     eq: () => !sitShow ? '' : sit[1] === 'u' ? 'Umkreis: Schnittpunkt der Mittelsenkrechten' : 'Inkreis: Schnittpunkt der Winkelhalbierenden',
     each: m => { const s = sitShow; sitShow = true; SIT.forEach(x => m({ txt: x[0] })); sitShow = s; } }
 ];
