@@ -273,7 +273,8 @@ const grow = () => BOX.forEach(id => { const e = $(id), h = e.offsetHeight; if (
 function render() {
   const st = STEPS[step];
   if (shownStep !== step) reserve(st);
-  $('fig').innerHTML = st.fig();
+  // Vollflächiger Hintergrund als erstes Element: Safari auf dem iPad zeichnet so bei jedem Schritt das ganze Bild neu und lässt keine Reste stehen.
+  $('fig').innerHTML = '<rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--bg)"/>' + st.fig();
   put(st); grow();
   if (shownStep !== step) {
     shownStep = step;
