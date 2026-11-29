@@ -63,6 +63,8 @@ svg .hd{fill:var(--c1);opacity:.28}
 svg .ip{fill:var(--c2)}
 svg .hs{fill:var(--mut);opacity:.55}
 svg .pool{fill:var(--c1);opacity:.25;stroke:var(--c1);stroke-width:3}
+/* Steinrand um den Goldfischteich. Der Rand berührt den Zaun, das Wasser liegt innen. */
+svg .prand{fill:var(--mut);opacity:.35;stroke:var(--mut);stroke-width:2}
 svg .grass{fill:var(--c3);opacity:.12}
 svg .fence{stroke:#8a5a2b;stroke-width:7;stroke-linejoin:round;fill:none}
 svg .ms{stroke:var(--c3);stroke-width:4;fill:none}
@@ -236,7 +238,7 @@ function inFig(o = {}) {
   return s + poly(T) + dot(W, 10) + text(P(W.x + 28, W.y - 20), 'W') + labT(T);
 }
 
-// ---------- Pool ----------
+// ---------- Goldfischteich ----------
 const G = [P(130, 450), P(690, 430), P(340, 70)], GW = icenter(...G), GR = dline(GW, G[0], G[1]);
 let Pc = P(260, 380);
 const poolR = c => Math.min(dline(c, G[0], G[1]), dline(c, G[1], G[2]), dline(c, G[2], G[0]));
@@ -244,7 +246,8 @@ function poolFig(o = {}) {
   const c = o.sol ? GW : Pc, r = poolR(c);
   let s = poly(G, 'grass');
   if (o.sol) s += bisLine(G[0], G[1], G[2]) + bisLine(G[1], G[2], G[0]) + bisLine(G[2], G[0], G[1]);
-  return s + poly(G, 'fence') + circ(c, r, 'pool') + dot(c, 7);
+  // Rand 0,5 m breit (25 Bildpunkte bei 50 Bildpunkten pro Meter)
+  return s + poly(G, 'fence') + circ(c, r, 'prand') + (r > 27 ? circ(c, r - 25, 'pool') : '') + dot(c, 7);
 }
 function poolDrag(w, p) { const q = dist(p, GW) < 10 ? P(GW.x, GW.y) : p; if (inside(q, G)) Pc = q; }
 
@@ -284,15 +287,15 @@ const STEPS = [
   { t: 'Zurück zum Funkmast', vb: '60 36 680 610', rv: 5, fig: () => funkFig(sub),
     txt: () => sub >= 5 ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => sub >= 4 ? mastEq(true) : '' },
   // Inkreis
-  { t: 'Ein runder Pool im dreieckigen Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
-    txt: 'Der Pool soll so groß wie möglich werden. Wo muss er hin?', eq: () => `Radius: ${cm(poolR(Pc))} m` },
+  { t: 'Ein runder Goldfischteich im dreieckigen Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
+    txt: 'Der Teich soll so groß wie möglich werden. Wo muss er hin?', eq: () => `Radius: ${cm(poolR(Pc))} m` },
   { t: 'Gleich weit von zwei Seiten', fig: () => poly(T) + bisLine(T[0], T[1], T[2]) + labT(T), txt: 'Auf der Winkelhalbierenden bei A ist es von den Seiten AB und AC gleich weit.' },
   { t: 'Und von der dritten Seite', fig: () => inFig({ third: false, circle: false }), txt: 'Der Schnittpunkt W ist von allen drei Seiten gleich weit weg.' },
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Zurück zum Pool', rv: 1, fig: () => poolFig({ sol: shown }),
-    txt: () => shown ? 'Der größte Pool ist der Inkreis des Gartens.' : 'Wo muss der Pool hin?', eq: () => shown ? `Radius: ${cm(GR)} m` : '' },
+  { t: 'Zurück zum Goldfischteich', rv: 1, fig: () => poolFig({ sol: shown }),
+    txt: () => shown ? 'Der größte Teich ist der Inkreis des Gartens.' : 'Wo muss der Teich hin?', eq: () => shown ? `Radius: ${cm(GR)} m` : '' },
   // Aufgabe
   { t: 'Aufgabe: Umkreis oder Inkreis?', enter: newSit, fig: sitFig, txt: () => sit[0],
     btns: [{ l: 'Auflösen', f: () => { sitShow = !sitShow; } }, { l: 'Neue Aufgabe', f: newSit }],
