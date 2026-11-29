@@ -135,13 +135,11 @@ $\delta = 360^\circ - 80^\circ - 100^\circ - 70^\circ = 110^\circ$}{%
 
 {\Large\bfseries Aufgaben im Heft\par}
 \medskip
-{\renewcommand{\arraystretch}{1.5}%
-\begin{tabular}{|l|l|l|l|}
-\hline
- & \textbf{Grundkurs} & \textbf{Fortgeschritten} & \textbf{E-Kurs}\\\hline
-Buch S. & 65 & 66 & 67\\\hline
-Nr. & 1, 2, 3 & 1, 2, 3, 4 & 1, 2, 3, 4, 5\\\hline
-\end{tabular}}
+\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+\textbf{Grundkurs} & Buch S.\,65 Nr.\,1, 2, 3\\
+\textbf{Fortgeschritten} & Buch S.\,66 Nr.\,1, 2, 3, 4\\
+\textbf{E-Kurs} & Buch S.\,67 Nr.\,1, 2, 3, 4, 5
+\end{tabular}
 \kaestchen
 \end{document}
 """
@@ -172,7 +170,7 @@ Mit dem Geodreieck: Mitte von $AB$ messen, Senkrechte durch $M$ zeichnen.}{%
   \fill (1.5,1.323) circle (1.6pt); \fill (1.5,-1.323) circle (1.6pt);
 \end{tikzpicture}}
 
-\vspace{1cm}
+\vspace{0.6cm}
 
 \block{Winkelhalbierende}{%
 Jeder Punkt auf der Winkelhalbierenden ist von beiden Schenkeln gleich weit entfernt. Sie teilt den Winkel in zwei gleich große Teile.\par\medskip
@@ -193,16 +191,18 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
   \node at (17.5:1.12) {$35^\circ$}; \node at (52.5:1.12) {$35^\circ$};
 \end{tikzpicture}}
 
-\vspace{1cm}
+\vspace{0.6cm}
 
 {\Large\bfseries Aufgaben im Heft\par}
 \medskip
-\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
- & \textbf{Mittelsenkrechte} & \textbf{Winkelhalbierende}\\[2pt]
-\textbf{Grundkurs} & Buch S.\,58 Nr.\,1, 2, 4 & Buch S.\,58 Nr.\,5, 6, 7, 8\\
-\textbf{Fortgeschritten} & Buch S.\,59 Nr.\,1, 2, 3, 4 & Buch S.\,59 Nr.\,5, 6, 7, 8, 9\\
-\textbf{E-Kurs} & Buch S.\,60 Nr.\,1, 2, 3, 4, 6 & Buch S.\,60 Nr.\,6, 7, 8, 9, 10
-\end{tabular}
+{\renewcommand{\arraystretch}{1.3}%
+\begin{tabular}{|l|l|l|l|}
+\hline
+ & \textbf{Grundkurs} & \textbf{Fortgeschritten} & \textbf{E-Kurs}\\\hline
+Buch S. & 58 & 59 & 60\\\hline
+Mittelsenkrechte Nr. & 1, 2, 4 & 1, 2, 3, 4 & 1, 2, 3, 4, 6\\\hline
+Winkelhalbierende Nr. & 5, 6, 7, 8 & 5, 6, 7, 8, 9 & 6, 7, 8, 9, 10\\\hline
+\end{tabular}}
 \newpage\null
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.south west)}]
