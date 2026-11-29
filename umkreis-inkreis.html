@@ -287,7 +287,7 @@ const STEPS = [
   { t: 'Zurück zum Funkmast', vb: '60 36 680 610', rv: 5, fig: () => funkFig(sub),
     txt: () => sub >= 5 ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => sub >= 4 ? mastEq(true) : '' },
   // Inkreis
-  { t: 'Ein runder Goldfischteich im dreieckigen Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
+  { t: 'Ein Goldfischteich im Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
     txt: 'Der Teich soll so groß wie möglich werden. Wo muss er hin?', eq: () => `Radius: ${cm(poolR(Pc))} m` },
   { t: 'Gleich weit von zwei Seiten', fig: () => poly(T) + bisLine(T[0], T[1], T[2]) + labT(T), txt: 'Auf der Winkelhalbierenden bei A ist es von den Seiten AB und AC gleich weit.' },
   { t: 'Und von der dritten Seite', fig: () => inFig({ third: false, circle: false }), txt: 'Der Schnittpunkt W ist von allen drei Seiten gleich weit weg.' },
