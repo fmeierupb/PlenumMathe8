@@ -219,7 +219,7 @@ Hat das Dreieck einen stumpfen Winkel, liegt $U$ außerhalb.}{%
   \draw[gray, thick] (3.4,1.6) ++(-2.2,-2.2) -- ++(4.4,4.4);
   \draw[thick] (A) -- (B) -- (C) -- cycle;
   \draw (2.5,0) ++(0.25,0) arc (0:90:0.25); \fill (2.5,0) ++(45:0.15) circle (1pt); \fill (2.5,0) circle (1.6pt);
-  \draw (3.4,1.6) ++(-45:0.25) arc (-45:45:0.25); \fill (3.4,1.6) ++(0:0.15) circle (1pt); \fill (3.4,1.6) circle (1.6pt);
+  \draw (3.4,1.6) ++(135:0.25) arc (135:225:0.25); \fill (3.4,1.6) ++(180:0.15) circle (1pt); \fill (3.4,1.6) circle (1.6pt);
   \fill (U) circle (2pt) node[below right] {$U$};
   \node[below left] at (A) {$A$}; \node[below right] at (B) {$B$}; \node[above] at (C) {$C$};
 \end{tikzpicture}}

@@ -182,10 +182,12 @@ function mastFig(o = {}) {
 // Folien 2 bis 4 bauen sich in Schritten auf. Je Seite: 1 Verbindungslinie, 2 Mitte, 3 Mittelsenkrechte mit rechtem Winkel.
 // done: Seiten, die schon fertig sind. nw: Seite, die gerade entsteht, k: wie weit.
 const SIDE = { AB: [0, 1], BC: [1, 2], AC: [0, 2] };
+// Rechter Winkel nach innen: der Viertelkreis liegt zwischen Seite und Mittelsenkrechte auf der Seite der dritten Ecke q.
+function innen(m, w, q) { const d = ((dirOf(m, q) - w) % 360 + 360) % 360; return d < 180 ? w : w - 90; }
 function sideFig(id, k) {
   const [a, b] = SIDE[id], m = mid(V[a], V[b]), w = dirOf(V[a], V[b]);
   let s = '';
-  if (k >= 3) s += msLine(V[a], V[b]) + rightMark(m, w);
+  if (k >= 3) s += msLine(V[a], V[b]) + rightMark(m, innen(m, w, V[3 - a - b]));
   if (k >= 1) s += seg(V[a], V[b], 'thin');
   return [s, k >= 2 ? dot(m, 8) : ''];
 }
