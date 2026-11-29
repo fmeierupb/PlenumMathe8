@@ -168,7 +168,8 @@ const VM = P((VA.x + VB.x) / 2, (VA.y + VB.y) / 2), VW = dirOf(VA, VB) + 90;
 function busFig(sol) {
   const h = sol ? P(HX, RY) : H;
   let s = `<rect class="road" x="0" y="${RY - 26}" width="800" height="52"/>` + seg(P(0, RY), P(800, RY), 'rdl');
-  if (sol) s += xline(VM, VW, 'hi');
+  // In der Lösung: Verbindungslinie AB mit Mitte und rechtem Winkel, die Mittelsenkrechte steht darauf.
+  if (sol) s += seg(VA, VB, 'thin') + xline(VM, VW, 'hi') + rightMark(VM, dirOf(VM, VB)) + dot(VM, 6);
   s += seg(h, VA, 'da') + seg(h, VB, 'da') + house(VA, 'A') + house(VB, 'B');
   return s + `<rect class="stop" x="${f(h.x - 13)}" y="${RY - 13}" width="26" height="26" rx="5"/>` + text(P(h.x, RY + 50), 'H');
 }
