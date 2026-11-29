@@ -135,9 +135,11 @@ $\delta = 360^\circ - 80^\circ - 100^\circ - 70^\circ = 110^\circ$}{%
 
 {\Large\bfseries Aufgaben im Heft\par}
 \medskip
-Buch S.\,65 Nr.\,1, 2, 3\par\smallskip
-Buch S.\,66 Nr.\,1, 2, 3, 4\par\smallskip
-Buch S.\,67 Nr.\,1, 2, 3, 4, 5
+\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{}}
+\textbf{Grundkurs} & Buch S.\,65 Nr.\,1, 2, 3\\
+\textbf{Fortgeschritten} & Buch S.\,66 Nr.\,1, 2, 3, 4\\
+\textbf{E-Kurs} & Buch S.\,67 Nr.\,1, 2, 3, 4, 5
+\end{tabular}
 \kaestchen
 \end{document}
 """
@@ -193,11 +195,11 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
 
 {\Large\bfseries Aufgaben im Heft\par}
 \medskip
-\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
-\textbf{Mittelsenkrechte} & \textbf{Winkelhalbierende}\\[2pt]
-Buch S.\,58 Nr.\,1, 2, 4 & Buch S.\,58 Nr.\,5, 6, 7, 8\\
-Buch S.\,59 Nr.\,1, 2, 3, 4 & Buch S.\,59 Nr.\,5, 6, 7, 8, 9\\
-Buch S.\,60 Nr.\,1, 2, 3, 4, 6 & Buch S.\,60 Nr.\,6, 7, 8, 9, 10
+\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
+ & \textbf{Mittelsenkrechte} & \textbf{Winkelhalbierende}\\[2pt]
+\textbf{Grundkurs} & Buch S.\,58 Nr.\,1, 2, 4 & Buch S.\,58 Nr.\,5, 6, 7, 8\\
+\textbf{Fortgeschritten} & Buch S.\,59 Nr.\,1, 2, 3, 4 & Buch S.\,59 Nr.\,5, 6, 7, 8, 9\\
+\textbf{E-Kurs} & Buch S.\,60 Nr.\,1, 2, 3, 4, 6 & Buch S.\,60 Nr.\,6, 7, 8, 9, 10
 \end{tabular}
 \newpage\null
 \begin{tikzpicture}[remember picture,overlay]
