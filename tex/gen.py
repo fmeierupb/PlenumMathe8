@@ -198,11 +198,11 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
   \draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);
   \draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);
   \node[anchor=north west, inner sep=2pt] at (1.2cm,28.3cm) {\Large\bfseries Mittelsenkrechte};
-  \draw[very thick] (4cm,18cm) -- (12cm,24cm);
-  \fill (4cm,18cm) circle (2pt) node[below left] {$A$}; \fill (12cm,24cm) circle (2pt) node[above right] {$B$};
+  \draw[very thick] (6.5cm,18cm) -- (14.5cm,24cm);
+  \fill (6.5cm,18cm) circle (2pt) node[below left] {$A$}; \fill (14.5cm,24cm) circle (2pt) node[above right] {$B$};
   \node[anchor=north west, inner sep=2pt] at (1.2cm,14.3cm) {\Large\bfseries Winkelhalbierende};
-  \draw[very thick] (17.69cm,6.33cm) -- (9cm,4cm) -- (4.41cm,10.55cm);
-  \fill (9cm,4cm) circle (2pt) node[below] {$S$};
+  \draw[very thick] (17.19cm,6.33cm) -- (8.5cm,4cm) -- (3.91cm,10.55cm);
+  \fill (8.5cm,4cm) circle (2pt) node[below] {$S$};
 \end{scope}
 \end{tikzpicture}
 \end{document}
@@ -268,11 +268,11 @@ Der Radius reicht bis zur Seite, nicht bis zur Ecke.}{%
   \draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);
   \draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);
   \node[anchor=north west, inner sep=2pt] at (1.2cm,28.3cm) {\Large\bfseries Umkreis};
-  \draw[very thick] (4cm,17.5cm) -- (12.5cm,16.5cm) -- (10cm,25.5cm) -- cycle;
-  \fill (4cm,17.5cm) circle (2pt) node[left] {$A$}; \fill (12.5cm,16.5cm) circle (2pt) node[below right] {$B$}; \fill (10cm,25.5cm) circle (2pt) node[above] {$C$};
+  \draw[very thick] (6cm,17.5cm) -- (14.5cm,16.5cm) -- (12cm,25.5cm) -- cycle;
+  \fill (6cm,17.5cm) circle (2pt) node[left] {$A$}; \fill (14.5cm,16.5cm) circle (2pt) node[below right] {$B$}; \fill (12cm,25.5cm) circle (2pt) node[above] {$C$};
   \node[anchor=north west, inner sep=2pt] at (1.2cm,14.3cm) {\Large\bfseries Inkreis};
-  \draw[very thick] (3cm,10cm) -- (16cm,3.5cm) -- (13cm,12cm) -- cycle;
-  \fill (3cm,10cm) circle (2pt) node[left] {$A$}; \fill (16cm,3.5cm) circle (2pt) node[below right] {$B$}; \fill (13cm,12cm) circle (2pt) node[above] {$C$};
+  \draw[very thick] (4cm,10cm) -- (17cm,3.5cm) -- (14cm,12cm) -- cycle;
+  \fill (4cm,10cm) circle (2pt) node[left] {$A$}; \fill (17cm,3.5cm) circle (2pt) node[below right] {$B$}; \fill (14cm,12cm) circle (2pt) node[above] {$C$};
 \end{scope}
 \end{tikzpicture}
 \end{document}
