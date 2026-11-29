@@ -44,7 +44,7 @@ const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zei
 const q = new URLSearchParams(location.search).get('n'), n = AB[q] ? q : Object.keys(AB)[0];
 document.getElementById('img').src = 'ab/' + n + '.svg';
 // Seite 2: eigene Rückseite, sonst Kästchen
-document.getElementById('img2').src = ['ab-winkel-zeichnen'].includes(n) ? 'ab/' + n + '-2.svg' : 'ab/kaestchen.svg';
+document.getElementById('img2').src = ['ab-winkel-zeichnen', 'ab-mittelsenkrechte-winkelhalbierende', 'ab-umkreis-inkreis'].includes(n) ? 'ab/' + n + '-2.svg' : 'ab/kaestchen.svg';
 document.getElementById('img').alt = AB[n];
 document.getElementById('pdf').href = 'ab/' + n + '.pdf';
 document.getElementById('t').textContent = AB[n];
