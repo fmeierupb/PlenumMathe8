@@ -207,22 +207,12 @@ const acFig = k => buildFig(['AB', 'BC'], 'AC', k, { u: true });
 const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, i) => `${l}: ${km(dist(m, V[i]))} km`).join(' &nbsp;&nbsp; '); };
 
 // ---------- Dreieck zum Ziehen ----------
-// Start so, dass der Umkreis ganz ins Bild passt: Ecken auf einem Kreis um (400, 262) mit Radius 236.
-const T = [P(207, 400), P(593, 400), P(339, 34)];
+const T = [P(170, 430), P(630, 430), P(360, 110)];
 let tg = -1;
 function tDown(p) { tg = -1; let best = 90; T.forEach((q, i) => { const d = dist(p, q); if (d < best) { best = d; tg = i; } }); return tg >= 0; }
-// Auf der Umkreis-Folie zoomt das Bild stufenlos heraus, wenn der Umkreis nicht mehr hineinpasst.
-// Die Bildmitte bleibt dabei fest bei (400, 260), das Bild verschiebt sich also nie, es wird nur kleiner.
-// umZoom: wie stark herausgezoomt werden muss. Mehr als 1,4 lässt das Ziehen nicht zu.
-function umZoom(ps) {
-  const U = ccenter(...ps), r = dist(U, ps[0]) + 16;
-  return Math.max(1, (Math.abs(U.x - 400) + r) / 400, (Math.abs(U.y - 260) + r) / 260, ...ps.map(q => Math.max((Math.abs(q.x - 400) + 40) / 400, (Math.abs(q.y - 260) + 40) / 260)));
-}
-function kreisPasst(ps) { return umZoom(ps) <= 1.4; }
-function umVb() { const z = umZoom(T), w = 800 * z, h = 520 * z; return `${f(400 - w / 2)} ${f(260 - h / 2)} ${f(w)} ${f(h)}`; }
 function tDrag(w, p) {
   const ps = T.map(q => P(q.x, q.y)); ps[tg] = P(clamp(p.x, 30, 770), clamp(p.y, 30, 490));
-  if (sideOf(ps[2], ps[0], ps[1]) === sideOf(T[2], T[0], T[1]) && minAng(ps) >= 15 && (STEPS[step].fig !== umFig || kreisPasst(ps))) ps.forEach((q, i) => { T[i].x = q.x; T[i].y = q.y; });
+  if (sideOf(ps[2], ps[0], ps[1]) === sideOf(T[2], T[0], T[1]) && minAng(ps) >= 15) ps.forEach((q, i) => { T[i].x = q.x; T[i].y = q.y; });
 }
 function umFig() {
   const U = ccenter(...T);
@@ -279,7 +269,7 @@ const STEPS = [
   { t: 'Gleich weit von B und C', rv: 4, fig: () => bcFig(sub), txt: () => sub >= 4 ? 'Der Schnittpunkt U ist von A, B und C gleich weit weg.' : '',
     eq: () => sub >= 4 ? ['A', 'B', 'C'].map((l, i) => `U${l} = ${km(dist(VU, V[i]))} km`).join(' &nbsp;&nbsp; ') : '' },
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
-  { t: 'Der Umkreis', ...TD, vb: umVb, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
+  { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
   { t: 'Zurück zum Funkmast', rv: 1, fig: () => mastFig({ ms: shown ? 2 : 0, sol: shown, mast: shown }),
     txt: () => shown ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => shown ? mastEq(true) : '' },
