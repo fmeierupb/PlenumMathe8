@@ -209,18 +209,15 @@ const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, 
 const T = [P(207, 400), P(593, 400), P(339, 34)];
 let tg = -1;
 function tDown(p) { tg = -1; let best = 90; T.forEach((q, i) => { const d = dist(p, q); if (d < best) { best = d; tg = i; } }); return tg >= 0; }
-// Auf der Umkreis-Folie zoomt das Bild heraus, wenn der Umkreis größer wird (umVb). Damit es nicht winzig wird, ist sein Radius auf 400 begrenzt.
-function kreisPasst(ps) { return dist(ccenter(...ps), ps[0]) <= 400; }
-function umVb() {
-  const U = ccenter(...T), r = dist(U, T[0]) + 16;
-  const x0 = Math.min(U.x - r, ...T.map(q => q.x - 40)), x1 = Math.max(U.x + r, ...T.map(q => q.x + 40));
-  const y0 = Math.min(U.y - r, ...T.map(q => q.y - 40)), y1 = Math.max(U.y + r, ...T.map(q => q.y + 40));
-  // Passt alles in den normalen Ausschnitt, bleibt er. Sonst nur so weit herauszoomen, wie der Kreis es braucht.
-  if (x0 >= 0 && x1 <= 800 && y0 >= 0 && y1 <= 520) return '0 0 800 520';
-  const w = Math.max(800, x1 - x0, (y1 - y0) * 800 / 520), h = w * 520 / 800;
-  const cy = (y0 + y1) / 2;
-  return `${f((x0 + x1) / 2 - w / 2)} ${f(cy - h / 2)} ${f(w)} ${f(h)}`;
+// Auf der Umkreis-Folie zoomt das Bild stufenlos heraus, wenn der Umkreis nicht mehr hineinpasst.
+// Die Bildmitte bleibt dabei fest bei (400, 260), das Bild verschiebt sich also nie, es wird nur kleiner.
+// umZoom: wie stark herausgezoomt werden muss. Mehr als 1,4 lässt das Ziehen nicht zu.
+function umZoom(ps) {
+  const U = ccenter(...ps), r = dist(U, ps[0]) + 16;
+  return Math.max(1, (Math.abs(U.x - 400) + r) / 400, (Math.abs(U.y - 260) + r) / 260, ...ps.map(q => Math.max((Math.abs(q.x - 400) + 40) / 400, (Math.abs(q.y - 260) + 40) / 260)));
 }
+function kreisPasst(ps) { return umZoom(ps) <= 1.4; }
+function umVb() { const z = umZoom(T), w = 800 * z, h = 520 * z; return `${f(400 - w / 2)} ${f(260 - h / 2)} ${f(w)} ${f(h)}`; }
 function tDrag(w, p) {
   const ps = T.map(q => P(q.x, q.y)); ps[tg] = P(clamp(p.x, 30, 770), clamp(p.y, 30, 490));
   if (sideOf(ps[2], ps[0], ps[1]) === sideOf(T[2], T[0], T[1]) && minAng(ps) >= 15 && (STEPS[step].fig !== umFig || kreisPasst(ps))) ps.forEach((q, i) => { T[i].x = q.x; T[i].y = q.y; });
