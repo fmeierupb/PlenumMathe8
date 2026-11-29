@@ -76,5 +76,17 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
 \medskip
 Buch S.\,\rule{1.5cm}{0.4pt} Nr.\,\rule{5cm}{0.4pt}
 
-\kaestchen
+\newpage\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)}]
+  \draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);
+  \draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);
+  \node[anchor=north west, fill=white, inner sep=2pt] at (1.2cm,28.3cm) {\Large\bfseries Mittelsenkrechte};
+  \draw[very thick] (5cm,21cm) -- (14cm,21cm);
+  \fill (5cm,21cm) circle (2pt) node[left] {$A$}; \fill (14cm,21cm) circle (2pt) node[right] {$B$};
+  \node[anchor=north west, fill=white, inner sep=2pt] at (1.2cm,14.3cm) {\Large\bfseries Winkelhalbierende};
+  \draw[very thick] (16cm,4cm) -- (4cm,4cm) -- (7.95cm,12.09cm);
+  \fill (4cm,4cm) circle (2pt) node[below left] {$S$};
+\end{scope}
+\end{tikzpicture}
 \end{document}
