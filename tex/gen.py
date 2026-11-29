@@ -191,7 +191,14 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
 
 \vspace{1cm}
 
-""" + LUECKE + r"""
+{\Large\bfseries Aufgaben im Heft\par}
+\medskip
+\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+\textbf{Mittelsenkrechte} & \textbf{Winkelhalbierende}\\[2pt]
+Buch S.\,58 Nr.\,1, 2, 4 & Buch S.\,58 Nr.\,5, 6, 7, 8\\
+Buch S.\,59 Nr.\,1, 2, 3, 4 & Buch S.\,59 Nr.\,5, 6, 7, 8, 9\\
+Buch S.\,60 Nr.\,1, 2, 3, 4, 6 & Buch S.\,60 Nr.\,6, 7, 8, 9, 10
+\end{tabular}
 \newpage\null
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.south west)}]
