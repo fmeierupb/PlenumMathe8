@@ -204,6 +204,15 @@ const MAB = mid(V[0], V[1]), PAB = pol(150, dirOf(V[0], V[1]) + 90, MAB);
 const abFig = k => buildFig([], 'AB', Math.min(k, 3), k >= 4 ? { p: PAB, to: [0, 1], l: 'P' } : {});
 const bcFig = k => buildFig(['AB'], 'BC', Math.min(k, 3), k >= 4 ? { p: VU, to: [0, 1, 2], l: 'U' } : {});
 const acFig = k => buildFig(['AB', 'BC'], 'AC', k, { u: true });
+// Folie 6 baut sich auf: 1 Mittelsenkrechte AB, 2 Mittelsenkrechte BC, 3 Schnittpunkt U, 4 Mast auf U mit den Abständen, 5 Umkreis.
+const mastSym = m => seg(P(m.x, m.y), P(m.x, m.y - 46), 'ln') + seg(P(m.x - 14, m.y), P(m.x, m.y - 46), 'thin') + seg(P(m.x + 14, m.y), P(m.x, m.y - 46), 'thin') + dot(P(m.x, m.y - 50), 7);
+function funkFig(k) {
+  let s = k >= 5 ? circ(VU, dist(VU, V[0]), 'ucirc') : '';
+  if (k === 0) s += buildFig([], null, 0);
+  else if (k === 1) s += buildFig([], 'AB', 3);
+  else s += buildFig(['AB', 'BC'], null, 0, k >= 4 ? { p: VU, to: [0, 1, 2], l: 'U' } : { u: k >= 3 });
+  return s + (k >= 4 ? mastSym(VU) : '');
+}
 const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, i) => `${l}: ${km(dist(m, V[i]))} km`).join(' &nbsp;&nbsp; '); };
 
 // ---------- Dreieck zum Ziehen ----------
@@ -271,8 +280,9 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  { t: 'Zurück zum Funkmast', rv: 1, fig: () => mastFig({ ms: shown ? 2 : 0, sol: shown, mast: shown }),
-    txt: () => shown ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => shown ? mastEq(true) : '' },
+  // Eigener Bildausschnitt, damit der Umkreis am Ende ganz zu sehen ist (er reicht bis y = 624).
+  { t: 'Zurück zum Funkmast', vb: '60 36 680 610', rv: 5, fig: () => funkFig(sub),
+    txt: () => sub >= 5 ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => sub >= 4 ? mastEq(true) : '' },
   // Inkreis
   { t: 'Ein runder Pool im dreieckigen Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
     txt: 'Der Pool soll so groß wie möglich werden. Wo muss er hin?', eq: () => `Radius: ${cm(poolR(Pc))} m` },
