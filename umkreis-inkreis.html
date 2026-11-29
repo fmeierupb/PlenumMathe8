@@ -69,6 +69,8 @@ svg .wasser{fill:#4a9fe0;opacity:.55}
 svg .welle{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.8}
 svg .stein{fill:var(--mut);opacity:.75}
 svg .fisch{fill:#f08a24}
+svg .brett{fill:#c8955c;opacity:.45}
+svg .tisch{fill:#a0632d;opacity:.55;stroke:var(--fg);stroke-width:3}
 svg .prand{fill:var(--mut);opacity:.35;stroke:var(--mut);stroke-width:2}
 svg .grass{fill:var(--c3);opacity:.12}
 svg .fence{stroke:#8a5a2b;stroke-width:7;stroke-linejoin:round;fill:none}
@@ -274,6 +276,19 @@ function teich(c, r) {
   if (w > 50) s += fish(-w * 0.35, w * 0.2, sz * 0.85, -1);
   return s;
 }
+// Folie 12: Aus einem dreieckigen Brett wird eine möglichst große runde Tischplatte gesägt. 2 Bildpunkte sind 1 cm.
+// Aufbau: 1 Winkelhalbierende bei A, 2 bei B, 3 Schnittpunkt W, 4 Abstand von W zur Seite AB, 5 Tischplatte.
+const BR = [P(120, 450), P(700, 410), P(250, 70)], BW = icenter(...BR), BF = footOn(BW, BR[0], BR[1]), BRR = dline(BW, BR[0], BR[1]);
+function brettFig(k) {
+  let s = poly(BR, 'brett');
+  if (k >= 5) s += circ(BW, BRR, 'tisch');
+  if (k >= 1) s += bisLine(BR[0], BR[1], BR[2]);
+  if (k >= 2) s += bisLine(BR[1], BR[2], BR[0]);
+  if (k >= 4) s += seg(BW, BF, 'thin') + rightMark(BF, dirOf(BF, BR[1]));
+  s += poly(BR) + labT(BR);
+  if (k >= 3) s += dot(BW, 10) + text(P(BW.x + 28, BW.y - 20), 'W');
+  return s;
+}
 function poolFig(o = {}) {
   const c = o.sol ? GW : Pc, r = poolR(c);
   let s = poly(G, 'grass');
@@ -325,8 +340,9 @@ const STEPS = [
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Zurück zum Goldfischteich', rv: 1, fig: () => poolFig({ sol: shown }),
-    txt: () => shown ? 'Der größte Teich ist der Inkreis des Gartens.' : 'Wo muss der Teich hin?', eq: () => shown ? `Radius: ${cm(GR)} m` : '' },
+  { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
+    txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
+    eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
   // Aufgabe
   { t: 'Aufgabe: Umkreis oder Inkreis?', enter: newSit, fig: sitFig, txt: () => sit[0],
     btns: [{ l: 'Auflösen', f: () => { sitShow = !sitShow; } }, { l: 'Neue Aufgabe', f: newSit }],
@@ -373,6 +389,8 @@ function render() {
   const st = STEPS[step];
   if (shownStep !== step) reserve(st);
   $('fig').setAttribute('viewBox', (typeof st.vb === 'function' ? st.vb() : st.vb) || '0 0 800 520');
+  // Beim Folienwechsel das Bild ganz leeren und neu aufbauen lassen. Safari auf dem iPad lässt sonst Reste der vorigen Folie stehen.
+  if (shownStep !== step) { const g = $('fig'); g.innerHTML = ''; g.style.display = 'none'; void g.offsetHeight; g.style.display = ''; }
   $('fig').innerHTML = st.fig();
   put(st); grow();
   if (shownStep !== step) {
