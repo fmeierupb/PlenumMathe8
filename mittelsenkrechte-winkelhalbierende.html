@@ -230,8 +230,18 @@ function whFig(o = {}) {
   if (o.pt !== false) s += dot(Q, 10) + text(P(Q.x + 26, Q.y - 22), 'P');
   return s;
 }
+// P bleibt im Winkelfeld: Außerhalb wird es auf den nächsten Schenkel gesetzt, so kann jeder Abstand genau 0 werden.
+function inEcke(p) {
+  let r = dist(S, p), phi = Math.atan2(S.y - p.y, p.x - S.x) * 180 / Math.PI;
+  if (phi < 0 || phi > W) {
+    const w = phi > W && phi < W / 2 + 180 ? W : 0;
+    r = Math.max(0, Math.cos(rad(phi - w)) * r); phi = w;
+  }
+  const rmax = Math.min(560, (S.y - 20) / Math.max(1e-6, Math.sin(rad(phi))), (780 - S.x) / Math.max(1e-6, Math.cos(rad(phi))));
+  return pol(clamp(r, 24, rmax), phi, S);
+}
 function whDrag(w, p) {
-  p = P(clamp(p.x, 20, 780), clamp(p.y, 20, S.y - 6));
+  p = inEcke(p);
   const a = along(p), perp = (p.x - S.x) * Math.sin(rad(BW)) + (p.y - S.y) * Math.cos(rad(BW));
   Q = Math.abs(perp) < 10 && a > 40 ? pol(a, BW, S) : p;
 }
