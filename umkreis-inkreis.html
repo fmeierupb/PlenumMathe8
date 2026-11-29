@@ -65,6 +65,10 @@ svg .hs{fill:var(--mut);opacity:.55}
 svg .pool{fill:var(--c1);opacity:.25;stroke:var(--c1);stroke-width:3}
 /* Steinrand um den Goldfischteich. Der Rand berührt den Zaun, das Wasser liegt innen. */
 svg .scherbe{fill:var(--mut);opacity:.3;stroke:var(--fg);stroke-width:2}
+svg .wasser{fill:#4a9fe0;opacity:.55}
+svg .welle{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+svg .stein{fill:var(--mut);opacity:.75}
+svg .fisch{fill:#f08a24}
 svg .prand{fill:var(--mut);opacity:.35;stroke:var(--mut);stroke-width:2}
 svg .grass{fill:var(--c3);opacity:.12}
 svg .fence{stroke:#8a5a2b;stroke-width:7;stroke-linejoin:round;fill:none}
@@ -251,12 +255,30 @@ function inFig(o = {}) {
 const G = [P(130, 450), P(690, 430), P(340, 70)], GW = icenter(...G), GR = dline(GW, G[0], G[1]);
 let Pc = P(260, 380);
 const poolR = c => Math.min(dline(c, G[0], G[1]), dline(c, G[1], G[2]), dline(c, G[2], G[0]));
+// Goldfischteich: Steinrand 0,5 m breit (25 Bildpunkte bei 50 Bildpunkten pro Meter), innen Wasser mit Wellen und Goldfischen.
+function teich(c, r) {
+  let s = circ(c, r, 'prand');
+  const n = Math.max(8, Math.round(2 * Math.PI * (r - 12) / 20));
+  for (let i = 0; i < n; i++) { const q = pol(r - 12, i * 360 / n, c); s += `<circle class="stein" cx="${f(q.x)}" cy="${f(q.y)}" r="8"/>`; }
+  const w = r - 25;
+  if (w < 6) return s;
+  s += circ(c, w, 'wasser');
+  const wave = (dx, dy, l) => `<path class="welle" d="M${f(c.x + dx - l)} ${f(c.y + dy)}q${f(l / 2)} ${f(-l / 4)} ${f(l)} 0t${f(l)} 0"/>`;
+  if (w > 40) s += wave(-w * 0.45, w * 0.55, w * 0.22) + wave(w * 0.05, -w * 0.55, w * 0.2);
+  const fish = (dx, dy, sz, dir) => {
+    const x = c.x + dx, y = c.y + dy, t = x - dir * sz;
+    return `<ellipse class="fisch" cx="${f(x)}" cy="${f(y)}" rx="${f(sz)}" ry="${f(sz * 0.5)}"/><path class="fisch" d="M${f(t + dir * sz * 0.15)} ${f(y)}L${f(t - dir * sz * 0.7)} ${f(y - sz * 0.5)}L${f(t - dir * sz * 0.7)} ${f(y + sz * 0.5)}Z"/>`;
+  };
+  const sz = clamp(w * 0.2, 7, 20);
+  if (w > 22) s += fish(w * 0.3, -w * 0.15, sz, 1);
+  if (w > 50) s += fish(-w * 0.35, w * 0.2, sz * 0.85, -1);
+  return s;
+}
 function poolFig(o = {}) {
   const c = o.sol ? GW : Pc, r = poolR(c);
   let s = poly(G, 'grass');
   if (o.sol) s += bisLine(G[0], G[1], G[2]) + bisLine(G[1], G[2], G[0]) + bisLine(G[2], G[0], G[1]);
-  // Rand 0,5 m breit (25 Bildpunkte bei 50 Bildpunkten pro Meter)
-  return s + poly(G, 'fence') + circ(c, r, 'prand') + (r > 27 ? circ(c, r - 25, 'pool') : '') + dot(c, 7);
+  return s + poly(G, 'fence') + teich(c, r) + dot(c, 7);
 }
 function poolDrag(w, p) { const q = dist(p, GW) < 10 ? P(GW.x, GW.y) : p; if (inside(q, G)) Pc = q; }
 
