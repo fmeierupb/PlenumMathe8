@@ -200,8 +200,8 @@ Mit dem Geodreieck: Winkel messen, halbieren, Hälfte antragen.}{%
 \hline
  & \textbf{Grundkurs} & \textbf{Fortgeschritten} & \textbf{E-Kurs}\\\hline
 Buch S. & 58 & 59 & 60\\\hline
-Mittelsenkrechte Nr. & 1, 2, 4 & 1, 2, 3, 4 & 1, 2, 3, 4, 6\\\hline
-Winkelhalbierende Nr. & 5, 6, 7, 8 & 5, 6, 7, 8, 9 & 6, 7, 8, 9, 10\\\hline
+Mittelsenkrechte Nr. & 1, 2 & 1, 2, 3 & 1, 2, 3, 4, 6\\\hline
+Winkelhalbierende Nr. & 5, 6 & 5, 6, 7, 8 & 6, 7, 8, 9\\\hline
 \end{tabular}}
 \newpage\null
 \begin{tikzpicture}[remember picture,overlay]
@@ -272,7 +272,14 @@ Der Radius reicht bis zur Seite, nicht bis zur Ecke.}{%
 
 \vspace{1cm}
 
-""" + LUECKE + r"""
+{\Large\bfseries Aufgaben im Heft\par}
+\medskip
+\begin{tabular}{@{}l@{\hspace{1.5cm}}l@{}}
+\textbf{Umkreis} & \textbf{Inkreis}\\[2pt]
+Buch S.\,58 Nr.\,4 & Buch S.\,58 Nr.\,8\\
+Buch S.\,59 Nr.\,4 & Buch S.\,59 Nr.\,9\\
+Buch S.\,60 Nr.\,5 & Buch S.\,60 Nr.\,10
+\end{tabular}
 \newpage\null
 \begin{tikzpicture}[remember picture,overlay]
 \begin{scope}[shift={(current page.south west)}]
