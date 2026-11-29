@@ -192,16 +192,27 @@ function msDrag(w, p) { Pp = P(Math.abs(p.x - MX) < 10 ? MX : clamp(p.x, 20, 780
 function msUp() { if (Pp.x === MX && Math.abs(Pp.y - A.y) > 20 && !marks.some(m => dist(m, Pp) < 45)) marks.push(P(Pp.x, Pp.y)); }
 
 // ---------- Konstruktion Mittelsenkrechte ----------
-const CA = P(250, 300), CB = P(550, 300), CR = 190, CH = Math.sqrt(CR * CR - 150 * 150);
+// AB ist 300 lang. Der Radius CR lässt sich an jedem Kreis ziehen, beide Kreise haben immer denselben Radius.
+// Erst ab einem Radius über der halben Strecke (150) schneiden sich die Kreise. Höchstens 235, sonst liegen die Schnittpunkte außerhalb des Bildausschnitts.
+const CA = P(250, 300), CB = P(550, 300);
+let CR = 190, CZ = CA;
 const MSL = ['1. Kreis um A, Radius größer als die halbe Strecke', '2. Kreis um B mit gleichem Radius', '3. Gerade durch beide Schnittpunkte'];
 function msCon(k) {
+  const CH = CR > 150 ? Math.sqrt(CR * CR - 150 * 150) : 0;
   let s = '';
   if (k >= 1) s += circ(CA, CR, 'zk');
-  if (k >= 2) s += circ(CB, CR, 'zk') + dot(P(400, 300 - CH), 8, 'ip') + dot(P(400, 300 + CH), 8, 'ip');
-  if (k >= 3) s += seg(P(400, -10), P(400, 530), 'hi');
+  if (k >= 2) s += circ(CB, CR, 'zk') + (CH ? dot(P(400, 300 - CH), 8, 'ip') + dot(P(400, 300 + CH), 8, 'ip') : '');
+  if (k >= 3 && CH) s += seg(P(400, -10), P(400, 530), 'hi');
   return s + seg(CA, CB) + dot(CA) + dot(CB) + text(P(CA.x - 26, CA.y + 6), 'A') + text(P(CB.x + 26, CB.y + 6), 'B');
 }
-const msStep = k => ({ t: 'Mittelsenkrechte mit dem Zirkel', vb: '50 100 700 400', grp: 'ms', fig: () => msCon(k), eq: () => lines(MSL, k) });
+// Ziehen beginnt nur nahe an einem Kreis. Dann folgt der Radius dem Finger.
+function msDown(p, k) {
+  const ca = Math.abs(dist(p, CA) - CR), cb = k >= 2 ? Math.abs(dist(p, CB) - CR) : 1e9;
+  if (Math.min(ca, cb) > 45) return false;
+  CZ = ca <= cb ? CA : CB;
+}
+const msStep = k => ({ t: 'Mittelsenkrechte mit dem Zirkel', vb: '50 100 700 400', grp: 'ms', fig: () => msCon(k), eq: () => lines(MSL, k),
+  down: p => msDown(p, k), drag: (w, p) => { CR = clamp(Math.round(dist(p, CZ)), 60, 235); } });
 
 // ---------- Gartenecke ----------
 const S = P(120, 440), W = 70, EW = P(Math.cos(rad(W)), -Math.sin(rad(W))), BW = W / 2;
@@ -419,10 +430,11 @@ document.addEventListener('keydown', e => {
 });
 
 const fig = $('fig'); let down = false, pend = null;
-// Zeigerposition in Bildkoordinaten, auch wenn das Bild mit Rand eingepasst ist.
+// Zeigerposition in Bildkoordinaten, auch wenn das Bild mit Rand eingepasst ist oder einen eigenen Ausschnitt hat.
 function svgPt(e) {
-  const r = fig.getBoundingClientRect(), sc = Math.min(r.width / 800, r.height / 520);
-  return P((e.clientX - r.left - (r.width - 800 * sc) / 2) / sc, (e.clientY - r.top - (r.height - 520 * sc) / 2) / sc);
+  const q = fig.createSVGPoint(); q.x = e.clientX; q.y = e.clientY;
+  const r = q.matrixTransform(fig.getScreenCTM().inverse());
+  return P(r.x, r.y);
 }
 const ctr = st => typeof st.c === 'function' ? st.c() : st.c || M;
 fig.addEventListener('pointerdown', e => {
