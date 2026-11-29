@@ -179,27 +179,51 @@ function mastFig(o = {}) {
   if (o.mast !== false) s += seg(P(m.x, m.y), P(m.x, m.y - 46), 'ln') + seg(P(m.x - 14, m.y), P(m.x, m.y - 46), 'thin') + seg(P(m.x + 14, m.y), P(m.x, m.y - 46), 'thin') + dot(P(m.x, m.y - 50), 7);
   return s;
 }
-// Folie 2 baut sich in Schritten auf: 1 Verbindungslinie AB, 2 Mitte, 3 Mittelsenkrechte, 4 ein Punkt darauf mit beiden Abständen.
-const MAB = mid(V[0], V[1]), WAB = dirOf(V[0], V[1]), PAB = pol(150, WAB + 90, MAB);
-function abFig(k) {
+// Folien 2 bis 4 bauen sich in Schritten auf. Je Seite: 1 Verbindungslinie, 2 Mitte, 3 Mittelsenkrechte mit rechtem Winkel.
+// done: Seiten, die schon fertig sind. nw: Seite, die gerade entsteht, k: wie weit.
+const SIDE = { AB: [0, 1], BC: [1, 2], AC: [0, 2] };
+function sideFig(id, k) {
+  const [a, b] = SIDE[id], m = mid(V[a], V[b]), w = dirOf(V[a], V[b]);
   let s = '';
-  if (k >= 3) s += msLine(V[0], V[1]) + rightMark(MAB, WAB);
-  if (k >= 1) s += seg(V[0], V[1], 'thin');
-  if (k >= 4) s += seg(PAB, V[0], 'da') + seg(PAB, V[1], 'da');
-  s += house(V[0], 'A', 34) + house(V[1], 'B', 34) + house(V[2], 'C');
-  if (k >= 2) s += dot(MAB, 8);
-  if (k >= 4) s += dot(PAB, 10) + text(P(PAB.x + 28, PAB.y - 18), 'P');
+  if (k >= 3) s += msLine(V[a], V[b]) + rightMark(m, w);
+  if (k >= 1) s += seg(V[a], V[b], 'thin');
+  return [s, k >= 2 ? dot(m, 8) : ''];
+}
+function buildFig(done, nw, k, o = {}) {
+  const parts = done.map(id => sideFig(id, 3)).concat(nw ? [sideFig(nw, k)] : []);
+  let s = parts.map(p => p[0]).join('');
+  if (o.p) s += seg(o.p, V[o.to[0]], 'da') + seg(o.p, V[o.to[1]], 'da') + (o.to[2] !== undefined ? seg(o.p, V[o.to[2]], 'da') : '');
+  s += house(V[0], 'A', 34) + house(V[1], 'B', 34) + house(V[2], 'C') + parts.map(p => p[1]).join('');
+  if (o.p) s += dot(o.p, 10) + text(P(o.p.x + 28, o.p.y - 18), o.l);
+  if (o.u) s += dot(VU, 10) + text(P(VU.x + 28, VU.y - 18), 'U');
   return s;
 }
+const MAB = mid(V[0], V[1]), PAB = pol(150, dirOf(V[0], V[1]) + 90, MAB);
+const abFig = k => buildFig([], 'AB', Math.min(k, 3), k >= 4 ? { p: PAB, to: [0, 1], l: 'P' } : {});
+const bcFig = k => buildFig(['AB'], 'BC', Math.min(k, 3), k >= 4 ? { p: VU, to: [0, 1, 2], l: 'U' } : {});
+const acFig = k => buildFig(['AB', 'BC'], 'AC', k, { u: true });
 const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, i) => `${l}: ${km(dist(m, V[i]))} km`).join(' &nbsp;&nbsp; '); };
 
 // ---------- Dreieck zum Ziehen ----------
-const T = [P(170, 430), P(630, 430), P(360, 110)];
+// Start so, dass der Umkreis ganz ins Bild passt: Ecken auf einem Kreis um (400, 262) mit Radius 236.
+const T = [P(207, 400), P(593, 400), P(339, 34)];
 let tg = -1;
 function tDown(p) { tg = -1; let best = 90; T.forEach((q, i) => { const d = dist(p, q); if (d < best) { best = d; tg = i; } }); return tg >= 0; }
+// Auf der Umkreis-Folie zoomt das Bild heraus, wenn der Umkreis größer wird (umVb). Damit es nicht winzig wird, ist sein Radius auf 400 begrenzt.
+function kreisPasst(ps) { return dist(ccenter(...ps), ps[0]) <= 400; }
+function umVb() {
+  const U = ccenter(...T), r = dist(U, T[0]) + 16;
+  const x0 = Math.min(U.x - r, ...T.map(q => q.x - 40)), x1 = Math.max(U.x + r, ...T.map(q => q.x + 40));
+  const y0 = Math.min(U.y - r, ...T.map(q => q.y - 40)), y1 = Math.max(U.y + r, ...T.map(q => q.y + 40));
+  // Passt alles in den normalen Ausschnitt, bleibt er. Sonst nur so weit herauszoomen, wie der Kreis es braucht.
+  if (x0 >= 0 && x1 <= 800 && y0 >= 0 && y1 <= 520) return '0 0 800 520';
+  const w = Math.max(800, x1 - x0, (y1 - y0) * 800 / 520), h = w * 520 / 800;
+  const cy = (y0 + y1) / 2;
+  return `${f((x0 + x1) / 2 - w / 2)} ${f(cy - h / 2)} ${f(w)} ${f(h)}`;
+}
 function tDrag(w, p) {
   const ps = T.map(q => P(q.x, q.y)); ps[tg] = P(clamp(p.x, 30, 770), clamp(p.y, 30, 490));
-  if (sideOf(ps[2], ps[0], ps[1]) === sideOf(T[2], T[0], T[1]) && minAng(ps) >= 15) ps.forEach((q, i) => { T[i].x = q.x; T[i].y = q.y; });
+  if (sideOf(ps[2], ps[0], ps[1]) === sideOf(T[2], T[0], T[1]) && minAng(ps) >= 15 && (STEPS[step].fig !== umFig || kreisPasst(ps))) ps.forEach((q, i) => { T[i].x = q.x; T[i].y = q.y; });
 }
 function umFig() {
   const U = ccenter(...T);
@@ -253,9 +277,10 @@ const STEPS = [
   // Umkreis
   { t: 'Gleich weit von A und B', rv: 4, fig: () => abFig(sub), txt: () => sub >= 4 ? 'Auf der Mittelsenkrechten von AB ist es von A und B gleich weit.' : '',
     eq: () => sub >= 4 ? `PA = ${km(dist(PAB, V[0]))} km &nbsp;&nbsp; PB = ${km(dist(PAB, V[1]))} km` : '' },
-  { t: 'Gleich weit von B und C', fig: () => mastFig({ ms: 2, mast: false }), txt: 'Der Schnittpunkt U ist von A, B und C gleich weit weg.' },
-  { t: 'Die dritte Mittelsenkrechte', fig: () => mastFig({ ms: 3, mast: false }), txt: 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' },
-  { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
+  { t: 'Gleich weit von B und C', rv: 4, fig: () => bcFig(sub), txt: () => sub >= 4 ? 'Der Schnittpunkt U ist von A, B und C gleich weit weg.' : '',
+    eq: () => sub >= 4 ? ['A', 'B', 'C'].map((l, i) => `U${l} = ${km(dist(VU, V[i]))} km`).join(' &nbsp;&nbsp; ') : '' },
+  { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
+  { t: 'Der Umkreis', ...TD, vb: umVb, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
   { t: 'Zurück zum Funkmast', rv: 1, fig: () => mastFig({ ms: shown ? 2 : 0, sol: shown, mast: shown }),
     txt: () => shown ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => shown ? mastEq(true) : '' },
@@ -314,6 +339,7 @@ const grow = () => BOX.forEach(id => { const e = $(id), h = e.offsetHeight; if (
 function render() {
   const st = STEPS[step];
   if (shownStep !== step) reserve(st);
+  $('fig').setAttribute('viewBox', (typeof st.vb === 'function' ? st.vb() : st.vb) || '0 0 800 520');
   $('fig').innerHTML = st.fig();
   put(st); grow();
   if (shownStep !== step) {
@@ -354,8 +380,9 @@ document.addEventListener('keydown', e => {
 const fig = $('fig'); let down = false, pend = null;
 // Zeigerposition in Bildkoordinaten, auch wenn das Bild mit Rand eingepasst ist.
 function svgPt(e) {
-  const r = fig.getBoundingClientRect(), sc = Math.min(r.width / 800, r.height / 520);
-  return P((e.clientX - r.left - (r.width - 800 * sc) / 2) / sc, (e.clientY - r.top - (r.height - 520 * sc) / 2) / sc);
+  const q = fig.createSVGPoint(); q.x = e.clientX; q.y = e.clientY;
+  const r = q.matrixTransform(fig.getScreenCTM().inverse());
+  return P(r.x, r.y);
 }
 const ctr = st => typeof st.c === 'function' ? st.c() : st.c || M;
 fig.addEventListener('pointerdown', e => {
