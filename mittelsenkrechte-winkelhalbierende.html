@@ -304,11 +304,14 @@ function geoMs() {
 }
 // Winkelhalbierende: Nullpunkt auf S, Zeichenkante auf dem unteren Schenkel.
 const GS = P(400, 440), GU2 = 40;
+// Schritt 4: Das Geodreieck liegt mit der langen Kante durch S und die Markierung, die Linie wird daran entlang gezeichnet.
+// Es ist dafür ein Stück an der Kante entlang verschoben, damit es ins Bild passt.
 function geoWh() {
   let s = '';
-  if (sub === 3) s += seg(GS, pol(560, BW, GS), 'hi');
-  if (sub >= 1) s += geoTri(GS, GU2, sub === 3 ? { at: BW, good: 'out' } : { at: W, good: 'out' });
-  if (sub === 3) s += dot(pol((GRo + 0.35) * GU2, BW, GS), 8, 'mk');
+  const mk = pol((GRo + 0.35) * GU2, BW, GS), C = pol(200, BW, GS);
+  if (sub === 4) s += `<g transform="rotate(${-BW} ${f(C.x)} ${f(C.y)})">${geoTri(C, GU2, {})}</g>` + seg(GS, pol(560, BW, GS), 'hi');
+  if (sub >= 1 && sub <= 3) s += geoTri(GS, GU2, sub === 3 ? { at: BW, good: 'out' } : { at: W, good: 'out' });
+  if (sub >= 3) s += dot(mk, 8, 'mk');
   return s + seg(GS, P(790, GS.y)) + seg(GS, pol(340, W, GS)) + dot(GS) + text(P(GS.x - 28, GS.y + 10), 'S');
 }
 
@@ -357,7 +360,7 @@ const STEPS = [
     txt: () => shown ? 'Alle diese Punkte liegen auf der Winkelhalbierenden. Sie teilt den Winkel in zwei gleich große Teile.' : 'Er soll von beiden Zäunen gleich weit weg stehen. Wo geht das?',
     eq: () => shown ? `${W}° : 2 = ${kz('c1', BW)}` : `Abstand unten: ${cm(d1(Q))} cm &nbsp;&nbsp; oben: ${cm(d2(Q))} cm` },
   whStep(1), whStep(2), whStep(3),
-  { t: 'Winkelhalbierende mit dem Geodreieck', vb: '40 110 760 360', rv: 3, fig: geoWh, eq: () => lines([`Winkel messen: ${W}°`, `Halbieren: ${W}° : 2 = ${kz('c1', BW)}`, `${kz('c1', BW)} antragen und Linie zeichnen`], sub) },
+  { t: 'Winkelhalbierende mit dem Geodreieck', vb: '40 56 760 420', rv: 4, fig: geoWh, eq: () => lines([`Winkel messen: ${W}°`, `Halbieren: ${W}° : 2 = ${kz('c1', BW)}`, `${kz('c1', BW)} markieren`, 'Linie von S durch die Markierung zeichnen'], sub) },
   // Aufgabe
   { t: 'Aufgabe', enter: newTk, fig: tkFig, txt: () => TKQ[tk.k],
     btns: [{ l: 'Auflösen', f: () => { tk.show = !tk.show; } }, { l: 'Neue Aufgabe', f: newTk }], eq: tkEq,
