@@ -179,6 +179,18 @@ function mastFig(o = {}) {
   if (o.mast !== false) s += seg(P(m.x, m.y), P(m.x, m.y - 46), 'ln') + seg(P(m.x - 14, m.y), P(m.x, m.y - 46), 'thin') + seg(P(m.x + 14, m.y), P(m.x, m.y - 46), 'thin') + dot(P(m.x, m.y - 50), 7);
   return s;
 }
+// Folie 2 baut sich in Schritten auf: 1 Verbindungslinie AB, 2 Mitte, 3 Mittelsenkrechte, 4 ein Punkt darauf mit beiden Abständen.
+const MAB = mid(V[0], V[1]), WAB = dirOf(V[0], V[1]), PAB = pol(150, WAB + 90, MAB);
+function abFig(k) {
+  let s = '';
+  if (k >= 3) s += msLine(V[0], V[1]) + rightMark(MAB, WAB);
+  if (k >= 1) s += seg(V[0], V[1], 'thin');
+  if (k >= 4) s += seg(PAB, V[0], 'da') + seg(PAB, V[1], 'da');
+  s += house(V[0], 'A', 34) + house(V[1], 'B', 34) + house(V[2], 'C');
+  if (k >= 2) s += dot(MAB, 8);
+  if (k >= 4) s += dot(PAB, 10) + text(P(PAB.x + 28, PAB.y - 18), 'P');
+  return s;
+}
 const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, i) => `${l}: ${km(dist(m, V[i]))} km`).join(' &nbsp;&nbsp; '); };
 
 // ---------- Dreieck zum Ziehen ----------
@@ -239,7 +251,8 @@ const STEPS = [
   { t: 'Ein Funkmast für drei Dörfer', enter: () => { Mm = P(560, 220); }, drag: (w, p) => { Mm = P(clamp(p.x, 30, 770), clamp(p.y, 60, 490)); },
     fig: () => mastFig(), txt: 'Der Mast soll von allen drei Dörfern gleich weit weg stehen. Wo muss er hin?', eq: () => mastEq(false) },
   // Umkreis
-  { t: 'Gleich weit von A und B', fig: () => mastFig({ ms: 1, mast: false }), txt: 'Auf der Mittelsenkrechten von AB ist es von A und B gleich weit.' },
+  { t: 'Gleich weit von A und B', rv: 4, fig: () => abFig(sub), txt: () => sub >= 4 ? 'Auf der Mittelsenkrechten von AB ist es von A und B gleich weit.' : '',
+    eq: () => sub >= 4 ? `PA = ${km(dist(PAB, V[0]))} km &nbsp;&nbsp; PB = ${km(dist(PAB, V[1]))} km` : '' },
   { t: 'Gleich weit von B und C', fig: () => mastFig({ ms: 2, mast: false }), txt: 'Der Schnittpunkt U ist von A, B und C gleich weit weg.' },
   { t: 'Die dritte Mittelsenkrechte', fig: () => mastFig({ ms: 3, mast: false }), txt: 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
