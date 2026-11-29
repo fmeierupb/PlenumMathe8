@@ -298,13 +298,13 @@ function poolFig(o = {}) {
 function poolDrag(w, p) { const q = dist(p, GW) < 10 ? P(GW.x, GW.y) : p; if (inside(q, G)) Pc = q; }
 
 // ---------- Aufgabe ----------
+// Fünf Beispiele, die in der Stunde vorher nicht vorkommen
 const SIT = [
-  ['Ein Funkmast soll von drei Orten gleich weit weg stehen.', 'u'],
-  ['In eine dreieckige Ecke soll ein möglichst großer runder Tisch.', 'i'],
-  ['Drei Freunde suchen einen Treffpunkt, der für alle gleich weit ist.', 'u'],
-  ['Aus einem dreieckigen Brett soll eine möglichst große runde Scheibe gesägt werden.', 'i'],
-  ['Ein Kreis soll durch alle drei Ecken gehen.', 'u'],
-  ['Ein Kreis soll alle drei Seiten berühren.', 'i']
+  ['Drei Kinder stehen um einen Ball herum. Der Ball soll von allen gleich weit weg liegen.', 'u'],
+  ['Aus einem dreieckigen Stück Stoff soll ein möglichst großer runder Aufnäher geschnitten werden.', 'i'],
+  ['Ein runder Weg soll genau an drei Bäumen vorbeiführen.', 'u'],
+  ['In ein dreieckiges Giebelfenster soll eine möglichst große runde Uhr.', 'i'],
+  ['Ein Zirkuszelt soll so stehen, dass sein runder Rand durch drei Pfosten geht.', 'u']
 ];
 let sq = [], sit = null, sitShow = false;
 function newSit() { if (!sq.length) sq = SIT.slice().sort(() => Math.random() - 0.5); sit = sq.pop(); sitShow = false; }
