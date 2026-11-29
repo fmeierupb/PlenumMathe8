@@ -64,6 +64,7 @@ svg .ip{fill:var(--c2)}
 svg .hs{fill:var(--mut);opacity:.55}
 svg .pool{fill:var(--c1);opacity:.25;stroke:var(--c1);stroke-width:3}
 /* Steinrand um den Goldfischteich. Der Rand berührt den Zaun, das Wasser liegt innen. */
+svg .scherbe{fill:var(--mut);opacity:.3;stroke:var(--fg);stroke-width:2}
 svg .prand{fill:var(--mut);opacity:.35;stroke:var(--mut);stroke-width:2}
 svg .grass{fill:var(--c3);opacity:.12}
 svg .fence{stroke:#8a5a2b;stroke-width:7;stroke-linejoin:round;fill:none}
@@ -206,14 +207,22 @@ const MAB = mid(V[0], V[1]), PAB = pol(150, dirOf(V[0], V[1]) + 90, MAB);
 const abFig = k => buildFig([], 'AB', Math.min(k, 3), k >= 4 ? { p: PAB, to: [0, 1], l: 'P' } : {});
 const bcFig = k => buildFig(['AB'], 'BC', Math.min(k, 3), k >= 4 ? { p: VU, to: [0, 1, 2], l: 'U' } : {});
 const acFig = k => buildFig(['AB', 'BC'], 'AC', k, { u: true });
-// Folie 6 baut sich auf: 1 Mittelsenkrechte AB, 2 Mittelsenkrechte BC, 3 Schnittpunkt U, 4 Mast auf U mit den Abständen, 5 Umkreis.
-const mastSym = m => seg(P(m.x, m.y), P(m.x, m.y - 46), 'ln') + seg(P(m.x - 14, m.y), P(m.x, m.y - 46), 'thin') + seg(P(m.x + 14, m.y), P(m.x, m.y - 46), 'thin') + dot(P(m.x, m.y - 50), 7);
-function funkFig(k) {
-  let s = k >= 5 ? circ(VU, dist(VU, V[0]), 'ucirc') : '';
-  if (k === 0) s += buildFig([], null, 0);
-  else if (k === 1) s += buildFig([], 'AB', 3);
-  else s += buildFig(['AB', 'BC'], null, 0, k >= 4 ? { p: VU, to: [0, 1, 2], l: 'U' } : { u: k >= 3 });
-  return s + (k >= 4 ? mastSym(VU) : '');
+// Folie 6: Ein zerbrochener Teller. Aus drei Punkten auf dem Rand findet man mit zwei Mittelsenkrechten den Mittelpunkt.
+// Teller: Mittelpunkt (400, 310), Radius 200 Bildpunkte, 16 Bildpunkte sind 1 cm. Aufbau: 1 Mittelsenkrechte AB, 2 Mittelsenkrechte BC, 3 Mittelpunkt, 4 ganzer Teller.
+const TM = P(400, 310), TR = 200, TP = [pol(TR, 140, TM), pol(TR, 97, TM), pol(TR, 52, TM)];
+function tellerFig(k) {
+  let sh = '';
+  for (let a = 150; a >= 40; a -= 5) { const q = pol(TR, a, TM); sh += (sh ? 'L' : 'M') + f(q.x) + ' ' + f(q.y); }
+  [[40, 150], [55, 118], [72, 142], [90, 112], [108, 138], [126, 116], [150, 140]].forEach(([a, r]) => { const q = pol(r, a, TM); sh += 'L' + f(q.x) + ' ' + f(q.y); });
+  let s = k >= 4 ? circ(TM, TR, 'ucirc') : '';
+  s += `<path class="scherbe" d="${sh}Z"/>`;
+  const side = (a, b) => { const m = mid(TP[a], TP[b]), w = dirOf(TP[a], TP[b]); return seg(TP[a], TP[b], 'thin') + msLine(TP[a], TP[b]) + rightMark(m, innen(m, w, TM)) + dot(m, 8); };
+  if (k >= 1) s += side(0, 1);
+  if (k >= 2) s += side(1, 2);
+  s += TP.map((q, i) => dot(q, 9) + text(pol(TR + 30, [140, 97, 52][i], TM), 'ABC'[i])).join('');
+  if (k >= 3) s += dot(TM, 10) + text(P(TM.x + 28, TM.y - 18), 'U');
+  if (k >= 4) s += seg(TM, TP[2], 'da');
+  return s;
 }
 const mastEq = sol => { const m = sol ? VU : Mm; return ['A', 'B', 'C'].map((l, i) => `${l}: ${km(dist(m, V[i]))} km`).join(' &nbsp;&nbsp; '); };
 
@@ -283,9 +292,9 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  // Eigener Bildausschnitt, damit der Umkreis am Ende ganz zu sehen ist (er reicht bis y = 624).
-  { t: 'Zurück zum Funkmast', vb: '60 36 680 610', rv: 5, fig: () => funkFig(sub),
-    txt: () => sub >= 5 ? 'Der Mast steht auf U, dem Mittelpunkt des Umkreises.' : 'Wo muss der Mast hin?', eq: () => sub >= 4 ? mastEq(true) : '' },
+  { t: 'Ein zerbrochener Teller', rv: 4, fig: () => tellerFig(sub),
+    txt: () => sub >= 4 ? 'U ist der Mittelpunkt des Tellers. Der Teller ist der Umkreis von A, B und C.' : 'Von einem runden Teller ist nur eine Scherbe übrig. Wie groß war er?',
+    eq: () => sub >= 4 ? `Radius: ${(TR / 16).toFixed(1).replace('.', ',')} cm` : '' },
   // Inkreis
   { t: 'Ein Goldfischteich im Garten', enter: () => { Pc = P(260, 380); }, drag: poolDrag, fig: () => poolFig(),
     txt: 'Der Teich soll so groß wie möglich werden. Wo muss er hin?', eq: () => `Radius: ${cm(poolR(Pc))} m` },
