@@ -306,16 +306,22 @@ const SIT = [
   ['In ein dreieckiges Giebelfenster soll eine möglichst große runde Uhr.', 'i'],
   ['Ein Zirkuszelt soll so stehen, dass sein runder Rand durch drei Pfosten geht.', 'u']
 ];
-// Jedes Beispiel kommt genau einmal, in zufälliger Reihenfolge. Danach ist Neue Aufgabe gesperrt. Zurückblättern zeigt wieder dasselbe Beispiel.
-let sq = null, sit = null, sitShow = false;
-function newSit() { if (!sq) sq = SIT.slice().sort(() => Math.random() - 0.5); if (!sq.length) return; sit = sq.pop(); sitShow = false; }
-const ST = [P(170, 430), P(630, 430), P(360, 110)];
-function sitFig() {
+// Jede Aufgabe bekommt eine eigene Folie mit eigenem Dreieck. Antippen deckt die Lösung auf.
+const STS = [
+  [P(190, 370), P(610, 370), P(370, 40)],
+  [P(130, 400), P(680, 450), P(470, 120)],
+  [P(210, 400), P(620, 340), P(330, 50)],
+  [P(110, 440), P(690, 440), P(400, 150)],
+  [P(250, 440), P(650, 300), P(200, 120)]
+];
+function sitFig(i) {
+  const [x, k] = SIT[i], T3 = STS[i];
   let s = '';
-  if (sitShow && sit[1] === 'u') { const U = ccenter(...ST); s += circ(U, dist(U, ST[0]), 'ucirc') + dot(U, 9); }
-  if (sitShow && sit[1] === 'i') { const W = icenter(...ST); s += circ(W, dline(W, ST[0], ST[1]), 'ucirc') + dot(W, 9); }
-  return s + poly(ST);
+  if (shown && k === 'u') { const U = ccenter(...T3); s += circ(U, dist(U, T3[0]), 'ucirc') + dot(U, 9); }
+  if (shown && k === 'i') { const W = icenter(...T3); s += circ(W, dline(W, T3[0], T3[1]), 'ucirc') + dot(W, 9); }
+  return s + poly(T3);
 }
+const sitEq = i => !shown ? '' : SIT[i][1] === 'u' ? 'Umkreis: Schnittpunkt der Mittelsenkrechten' : 'Inkreis: Schnittpunkt der Winkelhalbierenden';
 
 const TD = { down: tDown, drag: tDrag };
 const STEPS = [
@@ -345,10 +351,7 @@ const STEPS = [
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
   // Aufgabe
-  { t: 'Aufgabe: Umkreis oder Inkreis?', enter: () => { if (!sit) newSit(); }, fig: sitFig, txt: () => sit[0],
-    btns: [{ l: 'Auflösen', f: () => { sitShow = !sitShow; } }, { l: 'Neue Aufgabe', f: newSit, dis: () => !!sq && !sq.length }],
-    eq: () => !sitShow ? '' : sit[1] === 'u' ? 'Umkreis: Schnittpunkt der Mittelsenkrechten' : 'Inkreis: Schnittpunkt der Winkelhalbierenden',
-    each: m => { const s = sitShow; sitShow = true; SIT.forEach(x => m({ txt: x[0] })); sitShow = s; } }
+  ...SIT.map((x, i) => ({ t: `Umkreis oder Inkreis? (${i + 1})`, rv: 1, fig: () => sitFig(i), txt: x[0], eq: () => sitEq(i) }))
 ];
 
 // ---------- Ablauf ----------
