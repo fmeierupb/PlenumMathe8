@@ -213,7 +213,7 @@ function msDown(p, k) {
   CZ = ca <= cb ? CA : CB;
 }
 const msStep = k => ({ t: 'Mittelsenkrechte mit dem Zirkel', vb: '50 100 700 400', grp: 'ms', fig: () => msCon(k), eq: () => lines(MSL, k),
-  down: p => msDown(p, k), drag: (w, p) => { CR = clamp(Math.round(dist(p, CZ)), 60, 235); } });
+  down: p => k ? msDown(p, k) : false, drag: (w, p) => { CR = clamp(Math.round(dist(p, CZ)), 60, 235); } });
 
 // ---------- Gartenecke ----------
 const S = P(120, 440), W = 70, EW = P(Math.cos(rad(W)), -Math.sin(rad(W))), BW = W / 2;
@@ -348,7 +348,7 @@ const STEPS = [
     eq: () => `PA = ${m(dist(Pp, A))} m &nbsp;&nbsp; PB = ${m(dist(Pp, B))} m` },
   { t: 'Die Mittelsenkrechte', fig: () => msFig({ line: 1, mid: 1, pt: false }),
     txt: 'Sie geht durch die Mitte M von AB und steht senkrecht auf AB.', eq: () => `AM = MB = ${m(MX - A.x)} m` },
-  msStep(1), msStep(2), msStep(3),
+  msStep(0), msStep(1), msStep(2), msStep(3),
   { t: 'Mittelsenkrechte mit dem Geodreieck', vb: '0 0 760 520', rv: 3, fig: geoMs, eq: () => lines(['AB messen: 6 cm', 'Mitte markieren: 6 cm : 2 = 3 cm', 'Senkrechte durch M zeichnen'], sub) },
   // Die Antwort
   { t: 'Zurück zur Bushaltestelle', rv: 1, fig: () => busFig(shown),
@@ -359,7 +359,7 @@ const STEPS = [
     fig: () => whFig({ line: shown }),
     txt: () => shown ? 'Alle diese Punkte liegen auf der Winkelhalbierenden. Sie teilt den Winkel in zwei gleich große Teile.' : 'Er soll von beiden Zäunen gleich weit weg stehen. Wo geht das?',
     eq: () => shown ? `${W}° : 2 = ${kz('c1', BW)}` : `Abstand unten: ${cm(d1(Q))} cm &nbsp;&nbsp; oben: ${cm(d2(Q))} cm` },
-  whStep(1), whStep(2), whStep(3),
+  whStep(0), whStep(1), whStep(2), whStep(3),
   { t: 'Winkelhalbierende mit dem Geodreieck', vb: '40 56 760 420', rv: 4, fig: geoWh, eq: () => lines([`Winkel messen: ${W}°`, `Halbieren: ${W}° : 2 = ${kz('c1', BW)}`, `${kz('c1', BW)} markieren`, 'Linie von S durch die Markierung zeichnen'], sub) },
   // Aufgabe
   { t: 'Aufgabe', enter: newTk, fig: tkFig, txt: () => TKQ[tk.k],
