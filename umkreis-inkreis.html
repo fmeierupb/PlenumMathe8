@@ -38,13 +38,17 @@ html.fs #fs .fo{display:inline}
 footer{flex-wrap:wrap;row-gap:8px}
 #extras{flex-wrap:wrap;justify-content:center}
 #extras:empty{display:none}
-/* Folien mit eng: Der Ausschnitt sitzt eng um die Figur. Linien und Kreise laufen darüber hinaus und verschwinden erst hinter Überschrift, Text und Knöpfen. */
-body.eng #fig{overflow:visible;position:relative;z-index:0}
-body.eng h1,body.eng #txt,body.eng #eq,body.eng footer{position:relative;z-index:1;background:var(--bg)}
-/* Der Rand oben und unten gehört hier zu Überschrift und Knopfleiste, damit dort keine Linien hervorschauen. */
-body.eng{padding-top:0;padding-bottom:0}
-body.eng h1{padding-top:12px}
-body.eng footer{margin-top:0;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+/* Folien mit eng: Die Zeichnung reicht von der Überschrift bis zur Knopfleiste. Text und Schritte liegen unten darüber.
+   Linien und Kreise verschwinden nur direkt hinter Überschrift, Textzeilen und Knopfleiste. */
+body.eng{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-top:0;padding-bottom:0}
+body.eng>*{grid-column:1}
+body.eng h1{grid-row:1;position:relative;z-index:1;background:var(--bg);padding-top:12px}
+body.eng #fig{grid-row:2/5;height:100%;overflow:visible;position:relative;z-index:0}
+body.eng #txt{grid-row:3;position:relative;z-index:1}
+body.eng #eq{grid-row:4;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
+body.eng #txt:empty{display:none}
+body.eng #eq>div{background:var(--bg);padding:0 12px}
+body.eng footer{grid-row:5;position:relative;z-index:1;background:var(--bg);margin-top:0;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 /* Handy hochkant: Zusatzknöpfe in eine eigene Zeile, Zurück nur als Pfeil. Was trotzdem nicht passt, bricht um, statt aus dem Bild zu rutschen. */
 @media (max-width:700px){#extras{order:9;flex-basis:100%;margin:0}#next{margin-left:auto}footer{gap:8px}button,#menu{padding:10px 12px}#cnt{min-width:0}}
 @media (max-width:420px){#prev .lbl{display:none}}
@@ -453,7 +457,7 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  { t: 'Umkreis konstruieren', eng: true, vb: '115 0 570 375', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
+  { t: 'Umkreis konstruieren', eng: true, vb: '85 -15 630 415', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
   { t: 'Ein zerbrochener Teller', rv: 4, fig: () => tellerFig(sub),
     txt: () => sub >= 4 ? 'U ist der Mittelpunkt des Tellers. Der Teller ist der Umkreis von A, B und C.' : 'Von einem runden Teller ist nur eine Scherbe übrig. Wie groß war er?',
     eq: () => sub >= 4 ? `Radius: ${(TR / 16).toFixed(1).replace('.', ',')} cm` : '' },
@@ -465,7 +469,7 @@ const STEPS = [
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Inkreis konstruieren', eng: true, vb: '35 90 730 375', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
+  { t: 'Inkreis konstruieren', eng: true, vb: '30 85 740 380', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
   { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
@@ -508,6 +512,15 @@ function reserve(st) {
 }
 // Was trotzdem größer wird, behält seinen Platz bis zur nächsten Folie.
 const grow = () => BOX.forEach(id => { const e = $(id), h = e.offsetHeight; if (h > parseFloat(e.style.minHeight || 0)) e.style.minHeight = h + 'px'; });
+// Folien mit eng: Die Zeichnung reicht bis zur Knopfleiste. Der Ausschnitt vb kommt ganz über die Schritte darunter,
+// der übrige Platz zeigt, was über den Ausschnitt hinausläuft.
+function engVb(st) {
+  const g = $('fig').getBoundingClientRect(), unten = ($('txt').offsetHeight ? $('txt') : $('eq')).getBoundingClientRect().top;
+  const [x, y, w, h] = st.vb.split(' ').map(Number), sc = Math.min(g.width / w, (unten - g.top - 6) / h);
+  if (!(sc > 0)) return;
+  const W = g.width / sc, H = g.height / sc;
+  $('fig').setAttribute('viewBox', `${f(x - (W - w) / 2)} ${f(y)} ${f(W)} ${f(H)}`);
+}
 function render() {
   const st = STEPS[step];
   if (shownStep !== step) { document.body.classList.toggle('eng', !!st.eng); reserve(st); }
@@ -517,6 +530,7 @@ function render() {
   // Vollflächiger Hintergrund als erstes Element: Safari auf dem iPad zeichnet so bei jedem Schritt das ganze Bild neu und lässt keine Reste stehen.
   $('fig').innerHTML = '<rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--bg)"/>' + st.fig();
   put(st); grow();
+  if (st.eng) engVb(st);
   if (shownStep !== step) {
     shownStep = step;
     $('extras').innerHTML = (st.btns || []).map((b, i) => `<button data-b="${i}">${b.l}</button>`).join('');
