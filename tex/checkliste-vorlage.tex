@@ -1,5 +1,5 @@
-% Vorlage zur Checkliste Klausur Geometrie (Mathe 8, Grundkurs) für den Studientag.
-% Die Schüler schreiben zu jedem Thema selbst auf, was man können muss.
+% Leere Checkliste zur Klausur Geometrie (Mathe 8, Grundkurs) für den Studientag.
+% Gleicher Aufbau wie die fertige Checkliste. Die Schüler tragen Themen, Aufgaben, Hilfen und Buchseiten selbst ein.
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -8,10 +8,11 @@
 \usepackage{amsmath,amssymb}
 \usepackage{sansmath}
 \sansmath
-\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
 \usepackage{array,longtable}
 \usepackage[table]{xcolor}
 \usepackage{tikz}
+\usetikzlibrary{calc}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000
@@ -19,32 +20,47 @@
 
 % Nur Schwarz und Grau, die Blätter werden schwarz-weiß kopiert.
 \definecolor{kopf}{gray}{0.88}
+\newcommand\gesicht[1]{\tikz[baseline=-0.6ex,line width=0.45pt]{\draw (0,0) circle (1.6mm);
+  \fill (-0.55mm,0.5mm) circle (0.2mm); \fill (0.55mm,0.5mm) circle (0.2mm); #1}}
+\newcommand\froh{\gesicht{\draw (-0.85mm,-0.35mm) .. controls (-0.4mm,-1.05mm) and (0.4mm,-1.05mm) .. (0.85mm,-0.35mm);}}
+\newcommand\naja{\gesicht{\draw (-0.8mm,-0.7mm) -- (0.8mm,-0.7mm);}}
+\newcommand\traurig{\gesicht{\draw (-0.85mm,-1.0mm) .. controls (-0.4mm,-0.3mm) and (0.4mm,-0.3mm) .. (0.85mm,-1.0mm);}}
+\newcommand\selbst{\begin{tabular}[t]{@{}c@{\ \ }c@{}}$\square$ & \froh\\[2.2mm] $\square$ & \naja\\[2.2mm] $\square$ & \traurig\end{tabular}}
+% Winkelbogen mit Namen: \wb{Scheitel}{von}{bis}{Radius}{Name}
+\newcommand\wb[5]{\draw[line width=0.4pt] ($(#1)+(#2:#4)$) arc[start angle=#2,end angle=#3,radius=#4];
+  \node[inner sep=0pt,font=\footnotesize] at ($(#1)+({(#2+#3)/2}:{#4+0.25})$) {#5};}
 
-\setlength{\tabcolsep}{6pt}
+\setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.15}
-\newcolumntype{T}{>{\raggedright\arraybackslash}p{4.6cm}}
-\newcolumntype{K}{>{\raggedright\arraybackslash}p{12.5cm}}
-% Schreiblinien: erste Zeile beginnt mit "Ich kann …"
-\newcommand\linien[1]{\rule{0pt}{5mm}Ich kann \dots\par\foreach \i in {1,...,#1}{\par\rule{0pt}{6.8mm}\rule{\linewidth}{0.4pt}}\par\rule{0pt}{2mm}}
+\newcolumntype{A}{>{\raggedright\arraybackslash}p{8.0cm}}
+\newcolumntype{H}{>{\raggedright\arraybackslash\footnotesize}p{4.3cm}}
+\newcolumntype{S}{>{\centering\arraybackslash}p{1.5cm}}
+\newcolumntype{U}{>{\raggedright\arraybackslash}p{2.7cm}}
+% Aufgabe: Nummer, fett gedruckter Satz, darunter die Beispielaufgaben
+\newcommand\auf[2]{\begin{tabular}[t]{@{}p{0.45cm}@{}>{\raggedright\arraybackslash}p{7.55cm}@{}}\textbf{#1} & \textbf{#2}\end{tabular}}
+\newcommand\teil[1]{\par\smallskip\hspace*{0.45cm}\parbox[t]{7.55cm}{\raggedright #1}}
+\newcommand\platz[1]{\par\rule{0pt}{#1}}
 
 \begin{document}
 
 {\LARGE\bfseries Checkliste Klausur Mathe 8.1 2026 GK - Winkel und Dreiecke\par}
 \vspace{0.35cm}
-{\large Schreibe zu jedem Thema auf, was man dafür können muss. Beginne mit „Ich kann …“.\par}
-\vspace{0.3cm}
+Geh deine Hefte und Blätter durch. Trage für jedes Thema ein, was du können musst, und schreibe eine Beispielaufgabe dazu. Notiere, was dir dabei hilft und wo du im Buch üben kannst.
+\vspace{0.5cm}
 
-{\large
-\begin{tabular}{|T|K|}
+\begin{longtable}{|A|H|S|U|}
 \hline
-\rowcolor{kopf}\rule{0pt}{5mm}\textbf{Thema} & \textbf{Das muss ich können}\\\hline
-\textbf{1\ \ Winkel zeichnen und messen} & \linien{3}\\\hline
-\textbf{2\ \ Nebenwinkel und Scheitelwinkel} & \linien{3}\\\hline
-\textbf{3\ \ Stufenwinkel und Wechselwinkel} & \linien{3}\\\hline
-\textbf{4\ \ Winkelsumme im Dreieck und Viereck} & \linien{3}\\\hline
-\textbf{5\ \ Mittelsenkrechte und Winkelhalbierende} & \linien{3}\\\hline
-\textbf{6\ \ Umkreis und Inkreis} & \linien{3}\\\hline
-\textbf{7\ \ Koordinatensystem und Dreiecke zeichnen} & \linien{3}\\\hline
-\end{tabular}}
+\rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Aufgabe} & \normalsize\textbf{Hilfestellung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline
+\endhead
+\rule[-5.0cm]{0pt}{5.0cm}\textbf{1} & & \selbst & \\\hline
+\rule[-5.0cm]{0pt}{5.0cm}\textbf{2} & & \selbst & \\\hline
+\rule[-5.0cm]{0pt}{5.0cm}\textbf{3} & & \selbst & \\\hline
+\rule[-5.0cm]{0pt}{5.0cm}\textbf{4} & & \selbst & \\\hline
+\pagebreak
+\rule[-5.85cm]{0pt}{5.85cm}\textbf{5} & & \selbst & \\\hline
+\rule[-5.85cm]{0pt}{5.85cm}\textbf{6} & & \selbst & \\\hline
+\rule[-5.85cm]{0pt}{5.85cm}\textbf{7} & & \selbst & \\\hline
+\rule[-5.85cm]{0pt}{5.85cm}\textbf{8} & & \selbst & \\\hline
+\end{longtable}
 
 \end{document}
