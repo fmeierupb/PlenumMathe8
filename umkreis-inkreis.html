@@ -268,21 +268,6 @@ function bogen(c, r, a1, a2, cls = 'zk') {
 }
 // Bogen um c, der durch den Punkt z geht, 22 Grad zu beiden Seiten.
 const bogenDurch = (c, z, w = 22, cls = 'zk') => bogen(c, dist(c, z), dirOf(c, z) - w, dirOf(c, z) + w, cls);
-// Mittelsenkrechte von pq: Kreise um p und q mit dem Radius r, die beiden Schnittpunkte, die Gerade.
-// Ist r nicht größer als die halbe Strecke, schneiden sich die Kreise nicht. Dann gibt es auch keine Gerade.
-// kurz: von den Kreisen bleiben nur kurze Bögen an den beiden Kreuzungen stehen.
-function msZirkel(p, q, k, r, cp, cq, kurz = false) {
-  const m = mid(p, q), h = dist(p, q) / 2, w = dirOf(p, q) + 90;
-  let s = '';
-  if (k >= 1 && !(kurz && r > h)) s += circ(p, r, cp) + circ(q, r, cq);
-  if (r > h) {
-    const e = Math.sqrt(r * r - h * h), z1 = pol(e, w, m), z2 = pol(e, w + 180, m);
-    if (k >= 1 && kurz) s += bogenDurch(p, z1, 18, cp) + bogenDurch(p, z2, 18, cp) + bogenDurch(q, z1, 18, cq) + bogenDurch(q, z2, 18, cq);
-    if (k >= 1) s += dot(z1, 7) + dot(z2, 7);
-    if (k >= 2) s += msLine(p, q);
-  }
-  return s;
-}
 // Winkelhalbierende bei v zwischen den Seiten zu p und q: Bogen um v mit r1, Bögen mit r2 um die beiden Schnittpunkte, die Gerade bis zur Gegenseite.
 function whTeile(v, p, q, r1, r2) {
   const a = pol(r1, dirOf(v, p), v), b = pol(r1, dirOf(v, q), v), m = mid(a, b), h = dist(a, b) / 2, bd = bisDir(v, p, q);
@@ -311,27 +296,43 @@ function zDown(cands, p) {
 function zDrag(w, p) { if (zg) zg.set(dist(p, zg.m)); }
 const UT = [P(140, 350), P(660, 350), P(340, 40)], UU = ccenter(...UT);
 const UKL = ['1. Mittelsenkrechten von zwei Seiten zeichnen', '2. Ihr Schnittpunkt ist U', '3. Kreis um U durch eine Ecke'];
-// Radius der Kreise um A und B und der Kreise um B und C. Beide Kreise eines Paars haben immer denselben Radius.
-const UH = [dist(UT[0], UT[1]) / 2, dist(UT[1], UT[2]) / 2], ukR = [UH[0] * 1.2, UH[1] * 1.55];
-// Schritte: 1 Kreise um A und B, 2 Mittelsenkrechte AB, 3 Kreise um B und C, 4 Mittelsenkrechte BC, 5 U, 6 Umkreis
+// Drei Kreise um A, B und C mit demselben Radius. A und B liefern die Mittelsenkrechte von AB, B und C die von BC.
+const UH = [dist(UT[0], UT[1]) / 2, dist(UT[1], UT[2]) / 2], UR = dist(UU, UT[0]);
+let ukR = 330;
+// Kreuzungen der Kreise um p und q, leer wenn sie sich nicht schneiden.
+function kreuz(p, q, r) {
+  const m = mid(p, q), h = dist(p, q) / 2, w = dirOf(p, q) + 90;
+  if (r <= h) return [];
+  const e = Math.sqrt(r * r - h * h);
+  return [pol(e, w, m), pol(e, w + 180, m)];
+}
+// Schritte: 1 Kreise um A und B, 2 Mittelsenkrechte AB, 3 Kreis um C, 4 Mittelsenkrechte BC, 5 U, 6 Umkreis
+// Ein fertiger Kreis schrumpft auf kurze Bögen an seinen Kreuzungen: A ab Schritt 3, B und C ab Schritt 5.
 function ukFig(k) {
+  const kAB = kreuz(UT[0], UT[1], ukR), kBC = kreuz(UT[1], UT[2], ukR);
   // U und der Umkreis erst, wenn beide Mittelsenkrechten da sind.
-  if (ukR[0] <= UH[0] || ukR[1] <= UH[1]) k = Math.min(k, 4);
+  if (!kAB.length || !kBC.length) k = Math.min(k, 4);
+  const kreis = (m, voll, ks, cl) => voll || !ks.length ? circ(m, ukR, cl) : ks.map(z => bogenDurch(m, z, 18, cl)).join('');
   let s = '';
-  if (k >= 6) s += circ(UU, dist(UU, UT[0]), 'ucirc') + seg(UU, UT[0], 'da');
-  s += msZirkel(UT[0], UT[1], Math.min(k, 2), ukR[0], 'zA', 'zB', k >= 3) + msZirkel(UT[1], UT[2], Math.max(0, Math.min(k - 2, 2)), ukR[1], 'zB', 'zC', k >= 5);
+  if (k >= 6) s += circ(UU, UR, 'ucirc') + seg(UU, UT[0], 'da');
+  if (k >= 1) s += kreis(UT[0], k < 3, kAB, 'zA') + kreis(UT[1], k < 5, kAB.concat(k >= 3 ? kBC : []), 'zB');
+  if (k >= 3) s += kreis(UT[2], k < 5, kBC, 'zC');
+  if (k >= 1) s += kAB.map(z => dot(z, 7)).join('');
+  if (k >= 3) s += kBC.map(z => dot(z, 7)).join('');
+  if (k >= 2 && kAB.length) s += msLine(UT[0], UT[1]);
+  if (k >= 4 && kBC.length) s += msLine(UT[1], UT[2]);
   s += poly(UT) + UT.map((q, i) => dot(q, 8, 'f' + 'ABC'[i])).join('') + labT(UT, 'ABC', ['fA', 'fB', 'fC']);
   if (k >= 5) s += dot(UU, 10) + text(P(UU.x + 28, UU.y - 18), 'U');
   return s;
 }
+// Ziehen an einem ganzen Kreis ändert den gemeinsamen Radius. Ist er gleich dem Umkreisradius, fallen die Kreuzungen auf U.
+// Ein Band von 30 Bildpunkten darum wird deshalb übersprungen.
 function ukDown(p) {
-  const c = [];
-  // Ist der Radius gleich dem Umkreisradius, fällt eine Kreuzung genau auf U. Ein Band von 30 Bildpunkten darum wird übersprungen.
-  const UR = dist(UU, UT[0]), weg = v => Math.abs(v - UR) < 30 ? UR + (v < UR ? -30 : 30) : v;
-  const paar = (i, ps) => ps.forEach(m => c.push({ m, r: () => ukR[i], set: v => { ukR[i] = clamp(weg(v), UH[i] * 0.5, UH[i] * 1.9); } }));
-  if (sub >= 1 && sub < 3) paar(0, [UT[0], UT[1]]);
-  if (sub >= 3 && sub < 5) paar(1, [UT[1], UT[2]]);
-  return zDown(c, p);
+  if (sub < 1 || sub >= 5) return false;
+  const weg = v => Math.abs(v - UR) < 30 ? UR + (v < UR ? -30 : 30) : v;
+  const set = v => { ukR = clamp(weg(v), 130, 420); };
+  const ms = sub < 3 ? [UT[0], UT[1]] : [UT[1], UT[2]];
+  return zDown(ms.map(m => ({ m, r: () => ukR, set })), p);
 }
 const ukEq = k => k === 0 ? '' : lines(UKL, k <= 4 ? 1 : k - 3);
 const IT = [P(120, 460), P(690, 460), P(330, 60)], IW = icenter(...IT), IF = footOn(IW, IT[0], IT[1]);
