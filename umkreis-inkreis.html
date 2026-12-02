@@ -39,16 +39,15 @@ footer{flex-wrap:wrap;row-gap:8px}
 #extras{flex-wrap:wrap;justify-content:center}
 #extras:empty{display:none}
 /* Folien mit eng: Die Zeichnung reicht von der Überschrift bis zur Knopfleiste. Text und Schritte liegen unten darüber.
-   Linien und Kreise verschwinden nur direkt hinter Überschrift, Textzeilen und Knopfleiste. */
+   Linien und Kreise laufen ungeschnitten unter Überschrift, Textzeilen und Knopfleiste durch. */
 body.eng{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-top:0;padding-bottom:0}
 body.eng>*{grid-column:1}
-body.eng h1{grid-row:1;position:relative;z-index:1;background:var(--bg);padding-top:12px}
+body.eng h1{grid-row:1;position:relative;z-index:1;padding-top:12px}
 body.eng #fig{grid-row:2/5;height:100%;overflow:visible;position:relative;z-index:0}
 body.eng #txt{grid-row:3;position:relative;z-index:1}
 body.eng #eq{grid-row:4;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
 body.eng #txt:empty{display:none}
-body.eng #eq>div{background:var(--bg);padding:0 12px}
-body.eng footer{grid-row:5;position:relative;z-index:1;background:var(--bg);margin-top:0;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+body.eng footer{grid-row:5;position:relative;z-index:1;margin-top:0;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 /* Handy hochkant: Zusatzknöpfe in eine eigene Zeile, Zurück nur als Pfeil. Was trotzdem nicht passt, bricht um, statt aus dem Bild zu rutschen. */
 @media (max-width:700px){#extras{order:9;flex-basis:100%;margin:0}#next{margin-left:auto}footer{gap:8px}button,#menu{padding:10px 12px}#cnt{min-width:0}}
 @media (max-width:420px){#prev .lbl{display:none}}
