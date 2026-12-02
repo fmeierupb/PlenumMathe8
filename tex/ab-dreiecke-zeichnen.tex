@@ -38,29 +38,29 @@
 \begin{document}
 
 {\LARGE\bfseries Dreiecke zeichnen\par}
-\vspace{0.8cm}
+\vspace{0.45cm}
 
 \block{Koordinatensystem}{%
 Die $x$-Achse geht nach rechts, die $y$-Achse nach oben. Sie schneiden sich im Ursprung $O(0\,|\,0)$.\par\smallskip
 Eine Einheit ist 1\,cm, also zwei Kästchen.}{%
-\begin{tikzpicture}[scale=0.95]
+\begin{tikzpicture}[scale=0.72]
   \ks{6}{4}
   \fill (0,0) circle (2pt); \node[above left] at (0,0) {$O$};
 \end{tikzpicture}}
 
-\vspace{0.8cm}
+\vspace{0.45cm}
 
 \block{Punkt eintragen}{%
 Bei $P(4\,|\,3)$ geht es erst 4 nach rechts, dann 3 nach oben.\par\smallskip
 Zuerst steht immer der $x$-Wert, dann der $y$-Wert. $R(2\,|\,5)$ und $S(5\,|\,2)$ sind verschiedene Punkte.}{%
-\begin{tikzpicture}[scale=0.95]
+\begin{tikzpicture}[scale=0.72]
   \ks{6}{4}
   \draw[-{Stealth[length=2.5mm]}, line width=1.6pt, black!55] (0,0) -- (4,0);
   \draw[-{Stealth[length=2.5mm]}, line width=1.6pt, black!55] (4,0) -- (4,3);
   \fill (4,3) circle (2.5pt) node[above right] {$P$};
 \end{tikzpicture}}
 
-\vspace{0.8cm}
+\vspace{0.45cm}
 
 \block{Dreieck zeichnen}{%
 $A(1\,|\,1)$, $B(8\,|\,1)$, $C(3\,|\,6)$\par\smallskip
@@ -69,27 +69,44 @@ $A(1\,|\,1)$, $B(8\,|\,1)$, $C(3\,|\,6)$\par\smallskip
 2. & Alle Punkte eintragen\\
 3. & Punkte mit dem Geodreieck verbinden
 \end{tabular}}{%
-\begin{tikzpicture}[scale=0.72]
+\begin{tikzpicture}[scale=0.58]
   \ks{8}{6}
   \draw[thick] (1,1) -- (8,1) -- (3,6) -- cycle;
   \fill (1,1) circle (3pt) node[below left] {$A$}; \fill (8,1) circle (3pt) node[below right] {$B$}; \fill (3,6) circle (3pt) node[above] {$C$};
 \end{tikzpicture}}
 
-\vspace{0.8cm}
+\vspace{0.45cm}
 
 {\Large\bfseries Aufgaben\par}
 \medskip
-Zeichne jeweils ein Koordinatensystem und trage das Dreieck ein.\par\smallskip
-\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
-a)\ \ $A(1\,|\,1)$, $B(6\,|\,1)$, $C(2\,|\,5)$ & b)\ \ $A(0\,|\,2)$, $B(7\,|\,0)$, $C(5\,|\,6)$\\[4pt]
-c)\ \ $D(2\,|\,1)$, $E(9\,|\,3)$, $F(4\,|\,7)$ & d)\ \ $K(3\,|\,0)$, $L(8\,|\,4)$, $M(1\,|\,6)$
+\begin{tabular}{@{}l@{\ \ }>{\raggedright\arraybackslash}p{0.93\linewidth}@{}}
+1. & Zeichne in Koordinatensystem 1 die Strecke von $A(1\,|\,2)$ nach $B(7\,|\,5)$. Konstruiere die Mittelsenkrechte.\\[3pt]
+2. & Trage in Koordinatensystem 2 den Punkt $S(1\,|\,1)$ ein. Zeichne von $S$ aus einen Winkel von $70^\circ$, ein Schenkel geht waagerecht nach rechts. Konstruiere die Winkelhalbierende.\\[3pt]
+3. & Zeichne ein eigenes Koordinatensystem und das Dreieck $A(2\,|\,2)$, $B(8\,|\,3)$, $C(4\,|\,8)$. Konstruiere den Umkreis.\\[3pt]
+4. & Zeichne ein eigenes Koordinatensystem und das Dreieck $D(1\,|\,1)$, $E(9\,|\,1)$, $F(4\,|\,6)$. Konstruiere den Inkreis.
 \end{tabular}
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 
 {\Large\bfseries Aufgaben im Heft\par}
 \medskip
 Buch S.\,\rule{1.5cm}{0.4pt} Nr.\,\rule{5cm}{0.4pt}
 
-\kaestchen
+\newpage\null
+\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)}]
+  \draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);
+  \draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);
+  % Koordinatensystem 1 und 2, je 1 cm pro Einheit
+  \foreach \ox/\xm/\nr in {2/8/1, 11.5/7/2} {
+    \begin{scope}[shift={(\ox cm,18.5cm)}]
+      \node[anchor=south west, inner sep=2pt, font=\Large\bfseries] at (-0.9,9.0) {\nr};
+      \draw[-{Stealth[length=2.2mm]}, thick] (-0.3,0) -- (\xm+0.6,0) node[below] {$x$};
+      \draw[-{Stealth[length=2.2mm]}, thick] (0,-0.3) -- (0,8.6) node[left] {$y$};
+      \foreach \i in {1,...,\xm} \draw (\i,0.1) -- (\i,-0.1) node[below, font=\small] {\i};
+      \foreach \j in {1,...,8} \draw (0.1,\j) -- (-0.1,\j) node[left, font=\small] {\j};
+      \node[below left, font=\small] at (0,0) {0};
+    \end{scope}}
+\end{scope}
+\end{tikzpicture}
 \end{document}
