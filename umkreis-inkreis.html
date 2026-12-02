@@ -283,16 +283,17 @@ function whTeile(v, p, q, r1, r2) {
   const a = pol(r1, dirOf(v, p), v), b = pol(r1, dirOf(v, q), v), m = mid(a, b), h = dist(a, b) / 2, bd = bisDir(v, p, q);
   return { a, b, h, bd, z: r2 > h ? pol(Math.sqrt(r2 * r2 - h * h), bd, m) : null };
 }
+// Wie beim Umkreis: Der Kreis, an dem gerade gearbeitet wird, ist ganz zu sehen. Ist er fertig, bleiben nur kurze Bögen an seinen Kreuzungen.
+// Schritt 1: ganzer Kreis um v. Schritt 2: Kreis um v nur noch an a und b, ganze Kreise um a und b. Schritt 3: Gerade, die Kreise um a und b nur noch an z.
 function whZirkel(v, p, q, k, r1, r2, cl) {
   const t = whTeile(v, p, q, r1, r2);
   let s = '';
-  if (k >= 1) { let a1 = dirOf(v, p), a2 = dirOf(v, q); if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1]; s += bogen(v, r1, a1 - 8, a2 + 8, cl) + dot(t.a, 7) + dot(t.b, 7); }
-  if (k >= 2) {
-    // Ohne Schnittpunkt zeigen die Bögen dorthin, wo er liegen würde.
-    const ziel = t.z || pol(r1 * 1.5, t.bd, v);
-    s += bogen(t.a, r2, dirOf(t.a, ziel) - 28, dirOf(t.a, ziel) + 28, cl) + bogen(t.b, r2, dirOf(t.b, ziel) - 28, dirOf(t.b, ziel) + 28, cl);
-    if (t.z) s += dot(t.z, 7);
-  }
+  if (k === 1) s += circ(v, r1, cl);
+  if (k >= 2) s += bogenDurch(v, t.a, 14, cl) + bogenDurch(v, t.b, 14, cl);
+  if (k === 2 || (k >= 3 && !t.z)) s += circ(t.a, r2, cl) + circ(t.b, r2, cl);
+  if (k >= 3 && t.z) s += bogenDurch(t.a, t.z, 18, cl) + bogenDurch(t.b, t.z, 18, cl);
+  if (k >= 1) s += dot(t.a, 7) + dot(t.b, 7);
+  if (k >= 2 && t.z) s += dot(t.z, 7);
   if (k >= 3 && t.z) s += bisLine(v, p, q);
   return s;
 }
@@ -362,8 +363,8 @@ function ikFig(k) {
 function ikDown(p) {
   const c = [];
   const ecke = (i, v, p1, q1, k) => {
-    if (k >= 1) c.push({ m: v, r: () => ikR[i][0], set: x => { ikR[i][0] = Math.max(10, x); } });
-    if (k >= 2) { const t = whTeile(v, p1, q1, ...ikR[i]); [t.a, t.b].forEach(m => c.push({ m, r: () => ikR[i][1], set: x => { ikR[i][1] = Math.max(10, x); } })); }
+    if (k === 1) c.push({ m: v, r: () => ikR[i][0], set: x => { ikR[i][0] = Math.max(10, x); } });
+    if (k === 2) { const t = whTeile(v, p1, q1, ...ikR[i]); [t.a, t.b].forEach(m => c.push({ m, r: () => ikR[i][1], set: x => { ikR[i][1] = Math.max(10, x); } })); }
   };
   ecke(0, IT[0], IT[1], IT[2], Math.min(sub, 3));
   ecke(1, IT[1], IT[2], IT[0], Math.max(0, Math.min(sub - 3, 3)));
@@ -466,7 +467,7 @@ const STEPS = [
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Inkreis konstruieren', eng: true, vb: '-5 60 810 415', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
+  { t: 'Inkreis konstruieren', eng: true, vb: '40 105 720 350', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
   { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
