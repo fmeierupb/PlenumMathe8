@@ -1,4 +1,4 @@
-% Checkliste zur Klausur Geometrie (Mathe 8, Grundkurs)
+% Fertige Checkliste zur Klausur (Mathe 8, Grundkurs), passend zur Vorlage checkliste-vorlage mit den Infoseiten S. 14, 46, 48, 52, 56, 57
 % Aufbau wie die Checkliste Terme und Gleichungen: Aufgabe, Hilfestellung, Selbsteinschätzung, Übungsaufgaben im Buch.
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -43,82 +43,85 @@
 
 \begin{document}
 
-{\LARGE\bfseries Checkliste Klausur Mathe 8.1 2026 GK - Winkel und Dreiecke\par}
-\vspace{0.7cm}
+{\LARGE\bfseries Checkliste Klausur Mathe 8.1 2026 GK\par}
+\vspace{0.6cm}
 
 \begin{longtable}{|A|H|S|U|}
 \hline
 \rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Aufgabe} & \normalsize\textbf{Hilfestellung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline
 \endhead
-\auf{1}{Ich kann Winkel mit dem Geodreieck messen und zeichnen.}
+\auf{1}{Ich kann Klammern ausmultiplizieren und gemeinsame Faktoren ausklammern.}
+\teil{Multipliziere aus.}
+\teil{a)\enspace $3 \cdot (x + 4)$ \hspace{1.6cm} b)\enspace $2 \cdot (5a - 3)$}
+\platz{1.3cm}
+\teil{Klammere aus.}
+\teil{c)\enspace $6x + 9$ \hspace{2.15cm} d)\enspace $10a - 15b$}
+\platz{1.3cm}
+&
+Ausmultiplizieren: Die Zahl vor der Klammer mit jedem Teil in der Klammer malnehmen.\newline $2 \cdot (x + 3) = 2x + 6$\par\smallskip
+Ausklammern ist der umgekehrte Weg: Die Zahl, die in allen Teilen steckt, vor die Klammer schreiben.
+& \selbst & Infoseite S. 14\\\hline
+
+\auf{2}{Ich kann parallele und senkrechte Geraden zeichnen und Winkel messen und zeichnen.}
 \teil{a)\enspace Miss den Winkel $\alpha$.}
-\par\smallskip\hspace*{0.8cm}\begin{tikzpicture}\coordinate (S) at (0,0); \draw (S) -- (0:4.5); \draw (S) -- (50:4.0); \fill (S) circle (0.5mm); \wb{S}{0}{50}{0.6}{$\alpha$}\end{tikzpicture}
-\teil{b)\enspace Zeichne einen Winkel von 130° und einen von 250°.}
-\platz{1.8cm}
+\par\smallskip\hspace*{0.8cm}\begin{tikzpicture}\coordinate (S) at (0,0); \draw (S) -- (0:4.2); \draw (S) -- (50:3.6); \fill (S) circle (0.5mm); \wb{S}{0}{50}{0.6}{$\alpha$}\end{tikzpicture}
+\teil{b)\enspace Zeichne einen Winkel von 130°.}
+\teil{c)\enspace Zeichne eine Gerade $g$, dazu eine Parallele $h$ und eine Senkrechte $j$.}
+\platz{1.6cm}
 &
 Den Mittelpunkt des Geodreiecks auf den Scheitel legen. Die lange Kante liegt auf einem Schenkel.\par\smallskip
 Auf der Skala ablesen, die an diesem Schenkel bei 0 beginnt.\par\smallskip
-Über 180°: erst 180° abtragen, dann den Rest.
-& \selbst & Blatt Winkel zeichnen\\\hline
+Senkrecht: Die Mittellinie des Geodreiecks liegt auf $g$.\newline Parallel: Eine Hilfslinie des Geodreiecks liegt auf $g$.
+& \selbst & Infoseite S. 46\newline S. 225 Nr. 74\newline S. 232 Nr. 92, 93, 94\newline S. 233 Nr. 95, 96\\\hline
 
-\auf{2}{Ich kann Nebenwinkel und Scheitelwinkel an einer Geradenkreuzung berechnen.}
-\teil{Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$. Begründe mit Nebenwinkel oder Scheitelwinkel.}
-\par\smallskip\hspace*{1.2cm}\begin{tikzpicture}[scale=1.45]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
+\auf{3}{Ich kann Nebenwinkel, Scheitelwinkel, Stufenwinkel und Wechselwinkel erkennen und berechnen.}
+\teil{a)\enspace Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$.}
+\par\smallskip\hspace*{1.4cm}\begin{tikzpicture}[scale=1.0]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
   \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}
-\platz{1.7cm}
-&
-Nebenwinkel liegen nebeneinander an einer Geraden. Sie sind zusammen 180° groß.\par\smallskip
-Scheitelwinkel liegen sich gegenüber. Sie sind gleich groß.\par\smallskip
-$\beta$ = 180° $-$ $\alpha$
-& \selbst & S. 49 Nr. 2, 3, 4, 5\newline S. 50 Nr. 1, 2, 3\\\hline
-
-\auf{3}{Ich kann Stufenwinkel und Wechselwinkel an parallelen Geraden erkennen und berechnen.}
-\teil{Die Geraden $g$ und $h$ sind parallel. Es ist $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe jeweils.}
-\par\smallskip\hspace*{0.9cm}\begin{tikzpicture}[scale=1.35]
+\teil{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}
+\par\smallskip\hspace*{1.1cm}\begin{tikzpicture}[scale=1.0]
   \coordinate (S1) at (0,0); \coordinate (S2) at ($(S1)+(250:1.7)$);
   \draw (-2.2,0) -- (2.4,0) node[above left,inner sep=1pt,font=\footnotesize] {$g$};
   \draw ($(S2)+(-1.6,0)$) -- ($(S2)+(3.0,0)$) node[above left,inner sep=1pt,font=\footnotesize] {$h$};
   \draw ($(S1)+(70:0.7)$) -- ($(S2)+(250:0.8)$) node[right,inner sep=2pt,font=\footnotesize] {$f$};
   \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}
-\platz{1.7cm}
+\platz{0.6cm}
 &
-Stufenwinkel liegen an beiden Kreuzungen an derselben Stelle.\par\smallskip
-Wechselwinkel liegen auf verschiedenen Seiten von $f$ und an verschiedenen Parallelen.\par\smallskip
-Stufenwinkel und Wechselwinkel an Parallelen sind gleich groß.
-& \selbst & S. 49 Nr. 6, 7, 8, 9, 10, 11\newline S. 50 Nr. 7, 8, 9, 10, 11\\\hline
-
+Nebenwinkel liegen nebeneinander an einer Geraden und sind zusammen 180° groß.\par\smallskip
+Scheitelwinkel liegen sich gegenüber und sind gleich groß.\par\smallskip
+An Parallelen sind Stufenwinkel und Wechselwinkel gleich groß. Stufenwinkel liegen an beiden Kreuzungen an derselben Stelle. Wechselwinkel liegen auf verschiedenen Seiten von $f$.
+& \selbst & Infoseite S. 48\newline S. 49 Nr. 2 bis 11\newline S. 50 Nr. 1, 2, 3, 7 bis 11\\\hline
 \pagebreak
 \auf{4}{Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.}
 \teil{a)\enspace Im Dreieck $ABC$ ist $\alpha$ = 50° und $\beta$ = 70°. Berechne $\gamma$.}
-\platz{1.2cm}
+\platz{1.8cm}
 \teil{b)\enspace Im Viereck $ABCD$ ist $\alpha$ = 80°, $\beta$ = 100° und $\gamma$ = 70°. Berechne $\delta$.}
-\platz{0.6cm}
+\platz{1.8cm}
 &
 Im Dreieck sind alle Winkel zusammen 180° groß, im Viereck 360°.\par\smallskip
 Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$ = 180° $-$ $\alpha$ $-$ $\beta$
-& \selbst & S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
+& \selbst & Infoseite S. 52\newline S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
 
-\auf{5}{Ich kann die Mittelsenkrechte und die Winkelhalbierende mit dem Zirkel konstruieren.}
-\teil{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6 cm. Konstruiere die Mittelsenkrechte. Prüfe mit dem Geodreieck.}
-\platz{2.8cm}
-\teil{b)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende. Prüfe mit dem Geodreieck.}
-\platz{2.8cm}
+\auf{5}{Ich kann die Mittelsenkrechte und den Umkreis konstruieren.}
+\teil{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6 cm. Konstruiere die Mittelsenkrechte.}
+\platz{2.6cm}
+\teil{b)\enspace Zeichne das Dreieck $A(2\,|\,2)$, $B(8\,|\,3)$, $C(4\,|\,8)$ in ein Koordinatensystem. Konstruiere den Umkreis.}
+\platz{2.6cm}
 &
 Mittelsenkrechte: Kreise um $A$ und $B$ mit gleichem Radius, größer als die halbe Strecke. Gerade durch beide Schnittpunkte.\par\smallskip
-Winkelhalbierende: Bogen um $S$. Um beide Schnittpunkte Bögen mit gleichem Radius. Gerade von $S$ durch deren Schnittpunkt.
-& \selbst & S. 58 Nr. 1, 2, 5, 6\newline S. 59 Nr. 1, 2, 3, 5, 6, 7, 8\newline S. 60 Nr. 1, 2, 3, 4, 6, 7, 8, 9\\\hline
+Umkreis: Mittelsenkrechten von zwei Seiten. Ihr Schnittpunkt $U$ ist der Mittelpunkt. Kreis um $U$ durch eine Ecke.\par\smallskip
+Punkt eintragen: erst $x$ nach rechts, dann $y$ nach oben.
+& \selbst & Infoseite S. 56\newline S. 58 Nr. 1, 2, 4\newline S. 59 Nr. 1, 2, 3, 4\newline S. 60 Nr. 1, 2, 3, 4, 5, 6\\\hline
 
-\auf{6}{Ich kann den Umkreis und den Inkreis eines Dreiecks konstruieren und entscheiden, welchen Kreis ich brauche.}
-\teil{a)\enspace Zeichne das Dreieck mit $A(1|1)$, $B(8|1)$ und $C(3|6)$ in ein Koordinatensystem (1 cm pro Einheit). Konstruiere den Umkreis und den Inkreis.}
-\platz{2.3cm}
-\teil{b)\enspace Umkreis oder Inkreis?}
-\teil{Ein Rasensprenger soll drei Beete gleich gut erreichen.\newline\rule{0pt}{7mm}\rule{6.5cm}{0.4pt}}
-\teil{Aus einem dreieckigen Brett soll ein möglichst großes rundes Schild werden.\newline\rule{0pt}{7mm}\rule{6.5cm}{0.4pt}}
-\platz{0.3cm}
+\auf{6}{Ich kann die Winkelhalbierende und den Inkreis konstruieren.}
+\teil{a)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.}
+\platz{2.6cm}
+\teil{b)\enspace Zeichne das Dreieck $D(1\,|\,1)$, $E(9\,|\,1)$, $F(4\,|\,6)$ in ein Koordinatensystem. Konstruiere den Inkreis.}
+\platz{2.6cm}
 &
-Der Umkreis geht durch die drei Ecken. Mittelpunkt $U$ ist der Schnittpunkt der Mittelsenkrechten.\par\smallskip
-Der Inkreis berührt die drei Seiten. Mittelpunkt $W$ ist der Schnittpunkt der Winkelhalbierenden. Der Radius ist die Senkrechte von $W$ auf eine Seite.
-& \selbst & S. 58 Nr. 4, 8\newline S. 59 Nr. 4, 9\newline S. 60 Nr. 5, 10\\\hline
+Winkelhalbierende: Bogen um den Scheitel. Um beide Schnittpunkte Bögen mit gleichem Radius. Gerade vom Scheitel durch deren Schnittpunkt.\par\smallskip
+Inkreis: Winkelhalbierende von zwei Winkeln. Ihr Schnittpunkt $W$ ist der Mittelpunkt. Der Radius ist die Senkrechte von $W$ auf eine Seite.
+& \selbst & Infoseite S. 57\newline S. 58 Nr. 5, 6, 8\newline S. 59 Nr. 5 bis 9\newline S. 60 Nr. 6 bis 10\\\hline
 \end{longtable}
 
 \end{document}
