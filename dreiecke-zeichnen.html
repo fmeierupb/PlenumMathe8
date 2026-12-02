@@ -38,6 +38,7 @@ html.fs #fs .fo{display:inline}
 footer{flex-wrap:wrap;row-gap:8px}
 #extras{flex-wrap:wrap;justify-content:center}
 #extras:empty{display:none}
+body.ohnetxt #txt{display:none}
 /* Folien mit eng: Die Zeichnung reicht von der Überschrift bis zur Knopfleiste. Text und Schritte liegen unten darüber.
    Linien und Kreise laufen ungeschnitten unter Überschrift, Textzeilen und Knopfleiste durch. */
 body.eng{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-top:0;padding-bottom:0}
@@ -297,34 +298,33 @@ const STEPS = [
 // ---------- Wo sind wir? ----------
 // Luftbild der Gesamtschule Salzkotten aus Google Maps. Kartenpunkte in Bildpunkten des Luftbilds, geschätzt 0,185 m pro Bildpunkt.
 // Die Schule liegt bei 51,661250° N und 8,602274° O (Google Maps). Eine Tausendstel Grad Länge sind hier etwa 69 m, eine Tausendstel Grad Breite etwa 111 m.
-const MK = (x, y) => P(6 + 0.37 * x, -54 + 0.37 * y);
+// Ausschnitt des Luftbilds in Bildpunkten, im Bild 0,5 Einheiten pro Bildpunkt
+const MK = (x, y) => P(0.5 * x, 0.5 * y), KX = [250, 2126], KY = [230, 1330];
 const SCH = [1104, 778], LON0 = 8.602274, LAT0 = 51.66125, MPX = 0.185;
 const lonX = lon => SCH[0] + (lon - LON0) * 69000 / MPX, latY = lat => SCH[1] - (lat - LAT0) * 111200 / MPX;
-const zug = (pts, cl) => `<polyline class="${cl}" points="${pts.map(([x, y]) => { const q = MK(x, y); return f(q.x) + ',' + f(q.y); }).join(' ')}"/>`;
-const flaeche = (pts, cl) => poly(pts.map(([x, y]) => MK(x, y)), cl);
-const rechteck = (x1, y1, x2, y2, cl = 'geb') => flaeche([[x1, y1], [x2, y1], [x2, y2], [x1, y2]], cl);
 const komma = (v, n) => v.toFixed(n).replace('.', ',');
 function schulkarte(k) {
-  // Luftbild aus Google Maps, 2126 x 1492 Bildpunkte
-  const o = MK(0, 0);
-  let s = `<image href="img/schule-karte.jpg" x="${f(o.x)}" y="${f(o.y)}" width="${f(2126 * 0.37)}" height="${f(1492 * 0.37)}"/>`;
-  s += text(P(o.x + 786 - 4, o.y + 552 + 22), 'Bild: Google Maps', 'ts').replace('text-anchor="middle"', 'text-anchor="end"');
+  // Luftbild aus Google Maps, 2126 x 1492 Bildpunkte, auf den Ausschnitt KX, KY beschnitten
+  const o = MK(0, 0), a0 = MK(KX[0], KY[0]), a1 = MK(KX[1], KY[1]);
+  let s = `<clipPath id="ka"><rect x="${f(a0.x)}" y="${f(a0.y)}" width="${f(a1.x - a0.x)}" height="${f(a1.y - a0.y)}"/></clipPath>`;
+  s += `<image href="img/schule-karte.jpg" clip-path="url(#ka)" x="${f(o.x)}" y="${f(o.y)}" width="${f(2126 * 0.5)}" height="${f(1492 * 0.5)}"/>`;
+  s += `<text x="${f(a1.x - 10)}" y="${f(a0.y + 26)}" text-anchor="end" style="fill:#fff;font:600 20px system-ui,sans-serif;opacity:.85">Bild: Google Maps</text>`;
   const S = MK(...SCH);
   if (k >= 1) {
-    for (let lon = 8.600; lon <= 8.6051; lon += 0.001) { const a = MK(lonX(lon), 146), b = MK(lonX(lon), 1492); s += seg(a, b, 'grad') + text(P(a.x, b.y + 50), komma(lon, 3) + '°', 'tx tc1'); }
-    for (let lat = 51.6605; lat <= 51.66221; lat += 0.0005) { const a = MK(-30, latY(lat)), b = MK(2126, latY(lat)); a.x = -10; s += seg(a, b, 'grad') + text(P(-75, a.y), komma(lat, 4) + '°', 'tx tc3'); }
+    // Echte Achsen am linken und unteren Bildrand: x-Achse ist die Länge, y-Achse die Breite.
+    s += pfeil(P(a0.x - 10, a1.y), P(a1.x + 46, a1.y), 'ax', 'axf') + pfeil(P(a0.x, a1.y + 10), P(a0.x, a0.y - 40), 'ax', 'axf');
+    s += text(P(a1.x + 46, a1.y - 26), 'Länge', 'tx tc1').replace('text-anchor="middle"', 'text-anchor="end"');
+    s += text(P(a0.x + 16, a0.y - 44), 'Breite', 'tx tc3').replace('text-anchor="middle"', 'text-anchor="start"');
+    for (let lon = 8.600; lon <= 8.6051; lon += 0.001) { const x = MK(lonX(lon), 0).x; if (x < a0.x + 5 || x > a1.x - 30) continue; s += seg(P(x, a0.y), P(x, a1.y), 'grad') + seg(P(x, a1.y - 9), P(x, a1.y + 9), 'ax') + text(P(x, a1.y + 30), komma(lon, 3) + '°', 'tx tc1'); }
+    for (let lat = 51.6605; lat <= 51.66221; lat += 0.0005) { const y = MK(0, latY(lat)).y; if (y < a0.y || y > a1.y - 5) continue; s += seg(P(a0.x, y), P(a1.x, y), 'grad') + seg(P(a0.x - 9, y), P(a0.x + 9, y), 'ax') + text(P(a0.x - 76, y), komma(lat, 4) + '°', 'tx tc3'); }
   }
-  if (k >= 2) s += seg(S, MK(SCH[0], 1492), 'gradw') + seg(S, P(-10, S.y), 'gradw');
+  if (k >= 2) s += seg(S, P(S.x, a1.y), 'gradw') + seg(S, P(a0.x, S.y), 'gradw');
   s += `<path class="pin" d="M${f(S.x)} ${f(S.y)} l-13 -26 a15 15 0 1 1 26 0 z"/>` + dot(P(S.x, S.y - 33), 5, 'axf');
   return s;
 }
-const ORT = [
-  'Auch für die Erde gibt es ein Koordinatensystem. Wo liegt unsere Schule?',
-  'Die senkrechten Linien zeigen die Länge, sie wächst nach rechts (Osten). Die waagerechten Linien zeigen die Breite, sie wächst nach oben (Norden).',
-  'Die Schule liegt etwas rechts von 8,602° und etwas über 51,661°.',
-  'Google Maps schreibt 51.661250, 8.602274, also zuerst die Breite und dann die Länge. Das ist anders herum als bei x und y.'];
-STEPS.push({ t: 'Wo sind wir gerade?', vb: '-150 -20 950 600', rv: 3, fig: () => schulkarte(sub), txt: () => ORT[sub],
-  eq: () => sub >= 2 ? `Länge ${kg('c1', '8,602274°')} &nbsp;&nbsp; Breite ${kg('c3', '51,661250°')}` : '' });
+const ORT = ['Wo liegt unsere Schule auf der Erde?', `${kg('c1', 'Länge')} nach rechts, ${kg('c3', 'Breite')} nach oben`,
+  `Länge ${kg('c1', '8,602274°')} &nbsp;&nbsp; Breite ${kg('c3', '51,661250°')}`, 'Google nennt zuerst die Breite, dann die Länge'];
+STEPS.push({ t: 'Wo sind wir gerade?', vb: '-25 60 1135 665', rv: 3, fig: () => schulkarte(sub), eq: () => ORT[sub] });
 
 // ---------- Ablauf ----------
 // sub zählt bei Folien mit rv: n die schon aufgedeckten Schritte (1 bis n).
@@ -372,7 +372,7 @@ function engVb(st) {
 }
 function render() {
   const st = STEPS[step];
-  if (shownStep !== step) { document.body.classList.toggle('eng', !!st.eng); reserve(st); }
+  if (shownStep !== step) { document.body.classList.toggle('eng', !!st.eng); document.body.classList.toggle('ohnetxt', !st.txt); reserve(st); }
   $('fig').setAttribute('viewBox', (typeof st.vb === 'function' ? st.vb() : st.vb) || '0 0 800 520');
   // Beim Folienwechsel das Bild ganz leeren und neu aufbauen lassen. Safari auf dem iPad lässt sonst Reste der vorigen Folie stehen.
   if (shownStep !== step) { const g = $('fig'); g.innerHTML = ''; g.style.display = 'none'; void g.offsetHeight; g.style.display = ''; }
