@@ -40,11 +40,13 @@ html.fs.wide img{height:auto;background:#fff;margin-bottom:12px}
 <main id="pages"><img id="img" alt=""><img id="img2" alt="Seite 2"></main>
 <script>
 'use strict';
-const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zeichnen", "ab-winkel-geradenkreuzungen": "Winkel an Geradenkreuzungen", "ab-stufenwinkel-wechselwinkel": "Stufenwinkel und Wechselwinkel", "ab-ueben-winkel": "Wiederholung Winkel", "ab-winkelsumme": "Winkelsumme im Dreieck und Viereck", "ab-mittelsenkrechte-winkelhalbierende": "Mittelsenkrechte und Winkelhalbierende", "ab-umkreis-inkreis": "Umkreis und Inkreis", "ab-dreiecke-konstruieren": "Dreiecke konstruieren: SSS, SWS, WSW", "checkliste-klausur": "Checkliste zur Klausur"};
+const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zeichnen", "ab-winkel-geradenkreuzungen": "Winkel an Geradenkreuzungen", "ab-stufenwinkel-wechselwinkel": "Stufenwinkel und Wechselwinkel", "ab-ueben-winkel": "Wiederholung Winkel", "ab-winkelsumme": "Winkelsumme im Dreieck und Viereck", "ab-mittelsenkrechte-winkelhalbierende": "Mittelsenkrechte und Winkelhalbierende", "ab-umkreis-inkreis": "Umkreis und Inkreis", "ab-dreiecke-konstruieren": "Dreiecke konstruieren: SSS, SWS, WSW", "checkliste-klausur": "Checkliste zur Klausur", "checkliste-klausur-loesungen": "Lösungen zur Checkliste"};
 const q = new URLSearchParams(location.search).get('n'), n = AB[q] ? q : Object.keys(AB)[0];
 document.getElementById('img').src = 'ab/' + n + '.svg';
 // Seite 2: eigene Rückseite, sonst Kästchen
 document.getElementById('img2').src = ['ab-winkel-zeichnen', 'ab-mittelsenkrechte-winkelhalbierende', 'ab-umkreis-inkreis', 'checkliste-klausur'].includes(n) ? 'ab/' + n + '-2.svg' : 'ab/kaestchen.svg';
+// Blätter mit nur einer Seite
+if (['checkliste-klausur-loesungen'].includes(n)) document.getElementById('img2').style.display = 'none';
 document.getElementById('img').alt = AB[n];
 document.getElementById('pdf').href = 'ab/' + n + '.pdf';
 document.getElementById('t').textContent = AB[n];

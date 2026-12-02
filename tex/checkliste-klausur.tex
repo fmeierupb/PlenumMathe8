@@ -1,149 +1,133 @@
-% !TeX program = xelatex
 % Checkliste zur Klausur Geometrie (Mathe 8, Grundkurs)
-% Aufbau wie die Checkliste Zuordnungen aus Mathe 7, Beispielaufgaben selbst erstellt.
-\documentclass{article}
-\usepackage[a4paper,landscape,top=12.7mm,bottom=7.5mm,left=12.7mm,right=12.7mm]{geometry}
-\usepackage{fontspec}
+% Aufbau wie die Checkliste Terme und Gleichungen: Aufgabe, Hilfestellung, Selbsteinschätzung, Übungsaufgaben im Buch.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{sansmath}
+\sansmath
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{array,longtable}
 \usepackage[table]{xcolor}
-\usepackage{array,multirow,graphicx,enumitem,hhline}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,bending,calc}
+\usetikzlibrary{calc}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
-\emergencystretch=3em
-\setmainfont{texgyreadventor}[Path=fonts/, Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
-\newfontfamily\comic{ComicRelief}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold]
-\newcommand\gross{\fontsize{12}{14.5}\selectfont}
-\newcommand\mittel{\fontsize{10}{12}\selectfont}
-\newcommand\klein{\fontsize{9}{11}\selectfont}
-\definecolor{grau}{HTML}{BFBFBF}
-\definecolor{titel}{HTML}{BFBFBF}
-\definecolor{gruen}{HTML}{1EDC3C}
-\definecolor{gelb}{HTML}{E6C841}
-\definecolor{rot}{HTML}{D00E1D}
-\definecolor{kopf}{HTML}{E2E2E2}
-\definecolor{feld}{HTML}{D4D4D4}
 
-% Smileys für die Selbsteinschätzung
-\newcommand\gesicht[2]{\tikz[baseline=-0.7ex,line width=0.8pt,draw=#1,fill=#1]{\draw (0,0) circle (2.4mm);
-  \fill (-0.85mm,0.75mm) circle (0.32mm); \fill (0.85mm,0.75mm) circle (0.32mm); #2}}
-\newcommand\froh{\gesicht{gruen}{\draw (-1.3mm,-0.5mm) .. controls (-0.6mm,-1.6mm) and (0.6mm,-1.6mm) .. (1.3mm,-0.5mm);}}
-\newcommand\mittelgut{\gesicht{gelb}{\draw (-1.2mm,-1mm) -- (1.2mm,-1mm);}}
-\newcommand\traurig{\gesicht{rot}{\draw (-1.3mm,-1.5mm) .. controls (-0.6mm,-0.4mm) and (0.6mm,-0.4mm) .. (1.3mm,-1.5mm);}}
-
-% Spalten: Ich kann (grau), Beispielaufgaben, drei Smiley-Spalten, Erklärungen im Buch
-\setlength{\tabcolsep}{1.6mm}
-\setlength{\arrayrulewidth}{0.6pt}
-\newcolumntype{I}{>{\columncolor{grau}\centering\arraybackslash\mittel}m{7.3cm}}
-\newcolumntype{B}{>{\raggedright\arraybackslash\klein}m{9.7cm}}
-\newcolumntype{S}{>{\centering\arraybackslash}m{0.95cm}}
-\newcolumntype{E}{>{\centering\arraybackslash\mittel}m{5.22cm}}
-
-% Beispielzelle: Feld 9,7 cm breit und #1 hoch, Inhalt als TikZ in cm, (0,0) oben links.
-% Senkrechte Trennlinien zwischen Teilaufgaben wie in der Vorlage: \trenn{x}{Höhe}
-\newcommand\bsp[2]{\begin{tikzpicture}[line width=0.6pt,font=\klein]
-  \useasboundingbox (0,0) rectangle (9.7,-#1); #2\end{tikzpicture}}
-% Tabellenzeile: alle Zellen gleich hoch und mittig, damit Text, Aufgaben und Buchseiten auf einer Höhe stehen
-% \zeile{Höhe}{Ich kann}{Inhalt der Beispielzelle}{Buchseiten}
-\newcommand\zeile[4]{\parbox[c][#1cm][c]{\linewidth}{\centering #2} & \parbox[c][#1cm][c]{\linewidth}{\bsp{#1}{#3}} & & & & \parbox[c][#1cm][c]{\linewidth}{\centering #4}\\ \hline}
-\newcommand\trenn[2]{\draw[line width=0.6pt] (#1,0) -- (#1,-#2);}
-% Text oben links in einem Feld: \auftrag[Abstand von oben]{x}{Breite}{Text}
-\newcommand\auftrag[4][0.14]{\node[anchor=north west,inner sep=0pt,text width=#3cm,align=left] at ({#2+0.12},-#1) {#4};}
-
+% Nur Schwarz und Grau, die Blätter werden schwarz-weiß kopiert.
+\definecolor{kopf}{gray}{0.88}
+\newcommand\gesicht[1]{\tikz[baseline=-0.6ex,line width=0.45pt]{\draw (0,0) circle (1.6mm);
+  \fill (-0.55mm,0.5mm) circle (0.2mm); \fill (0.55mm,0.5mm) circle (0.2mm); #1}}
+\newcommand\froh{\gesicht{\draw (-0.85mm,-0.35mm) .. controls (-0.4mm,-1.05mm) and (0.4mm,-1.05mm) .. (0.85mm,-0.35mm);}}
+\newcommand\naja{\gesicht{\draw (-0.8mm,-0.7mm) -- (0.8mm,-0.7mm);}}
+\newcommand\traurig{\gesicht{\draw (-0.85mm,-1.0mm) .. controls (-0.4mm,-0.3mm) and (0.4mm,-0.3mm) .. (0.85mm,-1.0mm);}}
+\newcommand\selbst{\begin{tabular}[t]{@{}c@{\ \ }c@{}}$\square$ & \froh\\[2.2mm] $\square$ & \naja\\[2.2mm] $\square$ & \traurig\end{tabular}}
 % Winkelbogen mit Namen: \wb{Scheitel}{von}{bis}{Radius}{Name}
-\newcommand\wb[5]{\draw[line width=0.5pt] ($(#1)+(#2:#4)$) arc[start angle=#2,end angle=#3,radius=#4];
-  \node[inner sep=0pt] at ($(#1)+({(#2+#3)/2}:{#4+0.3})$) {#5};}
-\newcommand\buch[1]{\textbf{#1}}
+\newcommand\wb[5]{\draw[line width=0.4pt] ($(#1)+(#2:#4)$) arc[start angle=#2,end angle=#3,radius=#4];
+  \node[inner sep=0pt,font=\footnotesize] at ($(#1)+({(#2+#3)/2}:{#4+0.25})$) {#5};}
+
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{A}{>{\raggedright\arraybackslash}p{8.0cm}}
+\newcolumntype{H}{>{\raggedright\arraybackslash\footnotesize}p{4.3cm}}
+\newcolumntype{S}{>{\centering\arraybackslash}p{1.5cm}}
+\newcolumntype{U}{>{\raggedright\arraybackslash}p{2.7cm}}
+% Aufgabe: Nummer, fett gedruckter Satz, darunter die Beispielaufgaben
+\newcommand\auf[2]{\begin{tabular}[t]{@{}p{0.45cm}@{}>{\raggedright\arraybackslash}p{7.55cm}@{}}\textbf{#1} & \textbf{#2}\end{tabular}}
+\newcommand\teil[1]{\par\smallskip\hspace*{0.45cm}\parbox[t]{7.55cm}{\raggedright #1}}
+\newcommand\platz[1]{\par\rule{0pt}{#1}}
 
 \begin{document}
-\gross
-% Kopf
-\begin{minipage}[t]{11.2cm}\vspace{3mm}Name: \rule[-0.6mm]{7cm}{0.4pt}\hspace{3mm}Klasse: \rule[-0.6mm]{0.8cm}{0.4pt}\end{minipage}%
-\hfill
-\begin{minipage}[t]{5.3cm}\vspace{4mm}\centering{\comic\bfseries\color{titel}\fontsize{26}{30}\selectfont Checkliste}\end{minipage}%
-\hfill
-\begin{minipage}[t]{8.5cm}\vspace{0pt}\raggedleft
-\fbox{\parbox[t][1.15cm][t]{4.3cm}{\vspace{0.5mm}\hspace{1mm}Termin Klausur}}\end{minipage}
 
-\vspace{1mm}
-\begin{minipage}[t]{23cm}\raggedright
-\hspace*{2.3cm}Diese Tabelle hilft dir einzuschätzen, wie gut du die Inhalte dieser Unterrichtsreihe verstanden hast.
+{\LARGE\bfseries Checkliste Klausur Mathe 8.1 2026 GK - Winkel und Dreiecke\par}
+\vspace{0.7cm}
 
-\vspace{2.5mm}
-\begin{enumerate}[label=\arabic*),leftmargin=2.2cm,labelsep=4mm,itemsep=0pt,topsep=0pt,parsep=0pt]
-\item Bearbeite zunächst die \textbf{Beispielaufgaben} im Heft.
-\item Fülle die \textbf{Selbsteinschätzung} aus und unterschreibe.
-\item Lass die Checkliste auch von deinen \textbf{Eltern unterschreiben}.
-\item Erledige zu den Aufgaben, die dir noch Probleme bereiten, weitere \textbf{Übungsaufgaben} auf den angegebenen Seiten in der Tabelle.
-\end{enumerate}
-
-\vspace{1.5mm}
-\centering Wenn du alles erledigt hast, dann bist du bestimmt fit für die Klausur.
-\end{minipage}%
-\hfill
-\begin{minipage}[t]{3.6cm}\vspace{-1mm}\centering\includegraphics[height=3.1cm,angle=-23.3]{checkliste-blume.png}\end{minipage}
-
-\vspace{1.5mm}
-% Seite 1: Winkel
-\begin{tabular}{|I|B|S|S|S|E|}
+\begin{longtable}{|A|H|S|U|}
 \hline
-\cellcolor{grau}\raggedright\textbf{Ich kann …} & \cellcolor{grau}\centering\mittel\textbf{Beispielaufgaben} &
-\multicolumn{3}{@{}c@{}|}{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}%
-  \begin{tabular}{@{}>{\centering\arraybackslash}p{\dimexpr0.95cm+3.2mm\relax}|>{\centering\arraybackslash}p{\dimexpr0.95cm+3.2mm\relax}|>{\centering\arraybackslash}p{\dimexpr0.95cm+3.2mm\relax}@{}}
-  \multicolumn{3}{@{}>{\columncolor{grau}}c@{}}{\rule{0pt}{4.5mm}\textbf{\mittel Selbsteinschätzung}\rule[-1.8mm]{0pt}{0pt}}\\ \hline
-  \rule[-2.2mm]{0pt}{7.5mm}\froh & \rule[-2.2mm]{0pt}{7.5mm}\mittelgut & \rule[-2.2mm]{0pt}{7.5mm}\traurig
-  \end{tabular}} &
-\cellcolor{grau}\textbf{Erklärungen im Buch}\par\textit{Übungsaufgaben}\\ \hhline{------}
-\zeile{3.3}{… Winkel mit dem Geodreieck messen und zeichnen.}{\auftrag{0}{4.6}{a)\enspace Miss den Winkel $\alpha$.}
-   \coordinate (S) at (0.7,-2.95); \draw (S) -- ++(0:3.4); \draw (S) -- ++(50:3.2); \fill (S) circle (0.6mm);
-   \wb{S}{0}{50}{0.7}{$\alpha$}
-   \auftrag{5.0}{4.5}{b)\enspace Zeichne einen Winkel von 130° und einen Winkel von 250°.}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}}
-\zeile{3.3}{… Nebenwinkel und Scheitelwinkel an einer Geradenkreuzung berechnen.}{\auftrag{0}{4.6}{Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$. Begründe mit Nebenwinkel oder Scheitelwinkel.}
-   \coordinate (S) at (7.0,-1.65); \draw (S) -- ++(0:2.3); \draw (S) -- ++(180:2.3); \draw (S) -- ++(40:2.2); \draw (S) -- ++(220:2.2);
-   \wb{S}{0}{40}{0.6}{$\alpha$} \wb{S}{40}{180}{0.45}{$\beta$} \wb{S}{180}{220}{0.6}{$\gamma$} \wb{S}{220}{360}{0.45}{$\delta$}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. 49 Nr. 2, 3, 4, 5\\ S. 50 Nr. 1, 2, 3}}
-\zeile{3.3}{… Stufenwinkel und Wechselwinkel an parallelen Geraden erkennen und berechnen.}{\auftrag{0}{4.6}{Die Geraden $g$ und $h$ sind parallel. Es ist $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe jeweils.}
-   \coordinate (S1) at (7.25,-0.75); \coordinate (S2) at ($(S1)+(250:1.6)$);
-   \draw (4.9,-0.75) -- (9.5,-0.75) node[above left,inner sep=1pt] {$g$}; \draw (4.9,-2.25) -- (9.5,-2.25) node[above left,inner sep=1pt] {$h$};
-   \draw ($(S1)+(70:0.55)$) -- ($(S2)+(250:0.75)$) node[right,inner sep=2pt] {$f$};
-   \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. 49 Nr. 6, 7, 8, 9, 10, 11\\ S. 50 Nr. 7, 8, 9, 10, 11}}
-\end{tabular}
+\rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Aufgabe} & \normalsize\textbf{Hilfestellung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline
+\endhead
+\auf{1}{Ich kann Winkel mit dem Geodreieck messen und zeichnen.}
+\teil{a)\enspace Miss den Winkel $\alpha$.}
+\par\smallskip\hspace*{0.8cm}\begin{tikzpicture}\coordinate (S) at (0,0); \draw (S) -- (0:3.5); \draw (S) -- (50:3.2); \fill (S) circle (0.5mm); \wb{S}{0}{50}{0.6}{$\alpha$}\end{tikzpicture}
+\teil{b)\enspace Zeichne einen Winkel von 130° und einen von 250°.}
+\platz{0.9cm}
+&
+Den Mittelpunkt des Geodreiecks auf den Scheitel legen. Die lange Kante liegt auf einem Schenkel.\par\smallskip
+Auf der Skala ablesen, die an diesem Schenkel bei 0 beginnt.\par\smallskip
+Über 180°: erst 180° abtragen, dann den Rest.
+& \selbst & Blatt Winkel zeichnen\\\hline
 
-\newpage
-% Seite 2: Konstruieren
-\begin{tabular}{|I|B|S|S|S|E|}
-\hline
-\zeile{2.7}{… fehlende Winkel im Dreieck und im Viereck berechnen.}{\auftrag{0}{9.4}{a)\enspace Im Dreieck $ABC$ ist $\alpha$ = 50° und $\beta$ = 70°. Berechne $\gamma$.}
-   \auftrag[1.0]{0}{9.4}{b)\enspace Im Viereck $ABCD$ ist $\alpha$ = 80°, $\beta$ = 100° und $\gamma$ = 70°. Berechne $\delta$.}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. 65 Nr. 1, 2, 3\\ S. 66 Nr. 1, 2, 3, 4\\ S. 67 Nr. 1, 2, 3, 4, 5}}
-\zeile{3.0}{… Dreiecke nach SSS, SWS und WSW konstruieren.}{\auftrag{0}{9.4}{Konstruiere das Dreieck im Heft.}
-   \auftrag[0.62]{0}{9.4}{a)\enspace $a$ = 5\,cm, $b$ = 4\,cm, $c$ = 6\,cm}
-   \auftrag[1.15]{0}{9.4}{b)\enspace $c$ = 6\,cm, $\alpha$ = 50°, $b$ = 4\,cm}
-   \auftrag[1.68]{0}{9.4}{c)\enspace $c$ = 7\,cm, $\alpha$ = 40°, $\beta$ = 60°}
-   \auftrag[2.21]{0}{9.4}{Schreib zu jedem Dreieck, ob es SSS, SWS oder WSW ist.}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. \rule[-0.6mm]{0.8cm}{0.4pt} Nr. \rule[-0.6mm]{2cm}{0.4pt}}}
-\zeile{3.0}{… die Mittelsenkrechte und die Winkelhalbierende mit dem Zirkel konstruieren.}{\auftrag{0}{9.4}{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6\,cm. Konstruiere die Mittelsenkrechte.}
-   \auftrag[1.15]{0}{9.4}{b)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.}
-   \auftrag[2.21]{0}{9.4}{Prüfe beide Konstruktionen mit dem Geodreieck.}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. 58 Nr. 1, 2, 5, 6\\ S. 59 Nr. 1, 2, 3, 5, 6, 7, 8\\ S. 60 Nr. 1, 2, 3, 4, 6, 7, 8, 9}}
-\zeile{3.0}{… den Umkreis und den Inkreis eines Dreiecks konstruieren und entscheiden, welchen Kreis ich brauche.}{\auftrag{0}{9.4}{a)\enspace Konstruiere zum Dreieck aus a) oben den Umkreis und den Inkreis.}
-   \auftrag[1.15]{0}{9.4}{b)\enspace Umkreis oder Inkreis? Ein Rasensprenger soll drei Beete gleich gut erreichen. Aus einem dreieckigen Brett soll ein möglichst großes rundes Schild werden.}}
- {\buch{Buch S. \rule[-0.6mm]{1cm}{0.4pt}}\par\smallskip{\klein\itshape S. 58 Nr. 4, 8\\ S. 59 Nr. 4, 9\\ S. 60 Nr. 5, 10}}
-\end{tabular}
+\auf{2}{Ich kann Nebenwinkel und Scheitelwinkel an einer Geradenkreuzung berechnen.}
+\teil{Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$. Begründe mit Nebenwinkel oder Scheitelwinkel.}
+\par\smallskip\hspace*{2cm}\begin{tikzpicture}\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
+  \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}
+\platz{0.8cm}
+&
+Nebenwinkel liegen nebeneinander an einer Geraden. Sie sind zusammen 180° groß.\par\smallskip
+Scheitelwinkel liegen sich gegenüber. Sie sind gleich groß.\par\smallskip
+$\beta$ = 180° $-$ $\alpha$
+& \selbst & S. 49 Nr. 2, 3, 4, 5\newline S. 50 Nr. 1, 2, 3\\\hline
 
-\vspace{6mm}
-\mittel
-Nutze deine Aufzeichnungen aus den Unterrichtsstunden und die Blätter. Viele Aufgaben hast du bereits bearbeitet und kannst so die Lösungen kontrollieren.
+\auf{3}{Ich kann Stufenwinkel und Wechselwinkel an parallelen Geraden erkennen und berechnen.}
+\teil{Die Geraden $g$ und $h$ sind parallel. Es ist $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe jeweils.}
+\par\smallskip\hspace*{1.6cm}\begin{tikzpicture}
+  \coordinate (S1) at (0,0); \coordinate (S2) at ($(S1)+(250:1.7)$);
+  \draw (-2.2,0) -- (2.4,0) node[above left,inner sep=1pt,font=\footnotesize] {$g$};
+  \draw ($(S2)+(-1.6,0)$) -- ($(S2)+(3.0,0)$) node[above left,inner sep=1pt,font=\footnotesize] {$h$};
+  \draw ($(S1)+(70:0.7)$) -- ($(S2)+(250:0.8)$) node[right,inner sep=2pt,font=\footnotesize] {$f$};
+  \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}
+\platz{0.8cm}
+&
+Stufenwinkel liegen an beiden Kreuzungen an derselben Stelle.\par\smallskip
+Wechselwinkel liegen auf verschiedenen Seiten von $f$ und an verschiedenen Parallelen.\par\smallskip
+Stufenwinkel und Wechselwinkel an Parallelen sind gleich groß.
+& \selbst & S. 49 Nr. 6, 7, 8, 9, 10, 11\newline S. 50 Nr. 7, 8, 9, 10, 11\\\hline
 
-\vspace{2.5mm}
-\textbf{Lösungen der Beispielaufgaben:} Winkel messen $\alpha$ = 50°. Geradenkreuzung $\beta$ = 140°, $\gamma$ = 40°, $\delta$ = 140°. Parallelen $\alpha_2$ = 70° (Stufenwinkel), $\gamma_2$ = 70° (Wechselwinkel), $\beta_2$ = 110° (Nebenwinkel). Dreieck $\gamma$ = 60°, Viereck $\delta$ = 110°. Konstruktionen a) SSS, b) SWS, c) WSW. Mittelsenkrechte durch die Mitte bei 3\,cm, Winkelhalbierende teilt in 40° und 40°. Rasensprenger Umkreis, Schild Inkreis.
+\auf{4}{Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.}
+\teil{a)\enspace Im Dreieck $ABC$ ist $\alpha$ = 50° und $\beta$ = 70°. Berechne $\gamma$.}
+\platz{1.7cm}
+\teil{b)\enspace Im Viereck $ABCD$ ist $\alpha$ = 80°, $\beta$ = 100° und $\gamma$ = 70°. Berechne $\delta$.}
+\platz{1.2cm}
+&
+Im Dreieck sind alle Winkel zusammen 180° groß, im Viereck 360°.\par\smallskip
+Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$ = 180° $-$ $\alpha$ $-$ $\beta$
+& \selbst & S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
+\pagebreak
 
-\vspace{12mm}
-Datum: \rule[-0.6mm]{2.6cm}{0.4pt}\hspace{1.6cm}Deine Unterschrift: \rule[-0.6mm]{3.4cm}{0.4pt}\hspace{1.6cm}Unterschrift eines Erziehungsberechtigten: \rule[-0.6mm]{6cm}{0.4pt}
+\auf{5}{Ich kann Dreiecke nach SSS, SWS und WSW konstruieren.}
+\teil{Konstruiere im Heft und schreib dazu, ob es SSS, SWS oder WSW ist.}
+\teil{a)\enspace $a$ = 5 cm, $b$ = 4 cm, $c$ = 6 cm}
+\teil{b)\enspace $c$ = 6 cm, $\alpha$ = 50°, $b$ = 4 cm}
+\teil{c)\enspace $c$ = 7 cm, $\alpha$ = 40°, $\beta$ = 60°}
+\platz{3.5cm}
+&
+Erst eine Skizze machen und die gegebenen Stücke markieren.\par\smallskip
+Mit der Seite $c$ beginnen.\par\smallskip
+SSS: Kreise um $A$ und $B$.\newline SWS und WSW: Winkel mit dem Geodreieck antragen.
+& \selbst & Blatt Dreiecke konstruieren\\\hline
+
+\auf{6}{Ich kann die Mittelsenkrechte und die Winkelhalbierende mit dem Zirkel konstruieren.}
+\teil{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6 cm. Konstruiere die Mittelsenkrechte.}
+\teil{b)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.}
+\teil{Prüfe beide mit dem Geodreieck.}
+\platz{5cm}
+&
+Mittelsenkrechte: Kreise um $A$ und $B$ mit gleichem Radius, größer als die halbe Strecke. Gerade durch beide Schnittpunkte.\par\smallskip
+Winkelhalbierende: Bogen um $S$. Um beide Schnittpunkte Bögen mit gleichem Radius. Gerade von $S$ durch deren Schnittpunkt.
+& \selbst & S. 58 Nr. 1, 2, 5, 6\newline S. 59 Nr. 1, 2, 3, 5, 6, 7, 8\newline S. 60 Nr. 1, 2, 3, 4, 6, 7, 8, 9\\\hline
+
+\auf{7}{Ich kann den Umkreis und den Inkreis eines Dreiecks konstruieren und entscheiden, welchen Kreis ich brauche.}
+\teil{a)\enspace Konstruiere zum Dreieck aus Aufgabe 5 a) den Umkreis und den Inkreis.}
+\teil{b)\enspace Umkreis oder Inkreis?\newline Ein Rasensprenger soll drei Beete gleich gut erreichen.\newline Aus einem dreieckigen Brett soll ein möglichst großes rundes Schild werden.}
+\platz{5cm}
+&
+Der Umkreis geht durch die drei Ecken. Mittelpunkt $U$ ist der Schnittpunkt der Mittelsenkrechten.\par\smallskip
+Der Inkreis berührt die drei Seiten. Mittelpunkt $W$ ist der Schnittpunkt der Winkelhalbierenden. Der Radius ist die Senkrechte von $W$ auf eine Seite.
+& \selbst & S. 58 Nr. 4, 8\newline S. 59 Nr. 4, 9\newline S. 60 Nr. 5, 10\\\hline
+\end{longtable}
 
 \end{document}

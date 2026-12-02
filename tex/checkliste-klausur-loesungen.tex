@@ -1,0 +1,41 @@
+% Musterlösung zur Checkliste Klausur Geometrie (Mathe 8, Grundkurs)
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{sansmath}
+\sansmath
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+
+% Nur Schwarz und Grau, die Blätter werden schwarz-weiß kopiert.
+\definecolor{kopf}{gray}{0.88}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.4}
+\newcolumntype{N}{>{\centering\arraybackslash\bfseries}p{0.8cm}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{5.3cm}}
+
+\begin{document}
+
+{\Large\bfseries Musterlösung Checkliste Winkel und Dreiecke\par}
+\vspace{0.6cm}
+
+\begin{tabular}{|N|L|L|L|}
+\hline
+\rowcolor{kopf}Nr. & \textbf{a)} & \textbf{b)} & \textbf{c)}\\\hline
+1 & $\alpha$ = 50° & 250° = 180° + 70°\newline Erst 180° abtragen, dann 70° & \\\hline
+2 & $\beta$ = 180° $-$ 40° = 140°\newline Nebenwinkel zu $\alpha$ & $\gamma$ = 40°\newline Scheitelwinkel zu $\alpha$ & $\delta$ = 140°\newline Scheitelwinkel zu $\beta$\\\hline
+3 & $\alpha_2$ = 70°\newline Stufenwinkel zu $\alpha_1$ & $\beta_2$ = 180° $-$ 70° = 110°\newline Nebenwinkel zu $\alpha_2$ & $\gamma_2$ = 70°\newline Wechselwinkel zu $\alpha_1$\\\hline
+4 & $\gamma$ = 180° $-$ 50° $-$ 70° = 60° & $\delta$ = 360° $-$ 80° $-$ 100° $-$ 70° = 110° & \\\hline
+5 & SSS\newline Kontrolle: $\gamma$ ist etwa 83° & SWS\newline Kontrolle: $a$ ist etwa 4,6 cm & WSW\newline Kontrolle: $\gamma$ = 80°, $a$ ist etwa 4,6 cm\\\hline
+6 & Die Mittelsenkrechte schneidet $\overline{AB}$ bei 3 cm im rechten Winkel. & Die Winkelhalbierende teilt den Winkel in zweimal 40°. & \\\hline
+7 & Umkreis: Radius etwa 3,0 cm\newline Inkreis: Radius etwa 1,3 cm & Rasensprenger: Umkreis\newline Schild: Inkreis & \\\hline
+\end{tabular}
+
+\end{document}
