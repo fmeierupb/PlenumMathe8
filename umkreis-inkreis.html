@@ -268,48 +268,93 @@ function bogen(c, r, a1, a2, cls = 'zk') {
 }
 // Bogen um c, der durch den Punkt z geht, 22 Grad zu beiden Seiten.
 const bogenDurch = (c, z, w = 22, cls = 'zk') => bogen(c, dist(c, z), dirOf(c, z) - w, dirOf(c, z) + w, cls);
-// Mittelsenkrechte von pq: Kreise um p und q mit gleichem Radius, die beiden Schnittpunkte, die Gerade.
-function msZirkel(p, q, k, fr = 1.2, cp = 'zk', cq = 'zk') {
-  const m = mid(p, q), h = dist(p, q) * 0.5, r = h * fr, e = Math.sqrt(r * r - h * h), w = dirOf(p, q) + 90;
-  const z1 = pol(e, w, m), z2 = pol(e, w + 180, m);
+// Mittelsenkrechte von pq: Kreise um p und q mit dem Radius r, die beiden Schnittpunkte, die Gerade.
+// Ist r nicht größer als die halbe Strecke, schneiden sich die Kreise nicht. Dann gibt es auch keine Gerade.
+function msZirkel(p, q, k, r, cp, cq) {
+  const m = mid(p, q), h = dist(p, q) / 2, w = dirOf(p, q) + 90;
   let s = '';
-  if (k >= 1) s += bogenDurch(p, z1, 22, cp) + bogenDurch(p, z2, 22, cp) + bogenDurch(q, z1, 22, cq) + bogenDurch(q, z2, 22, cq) + dot(z1, 7) + dot(z2, 7);
-  if (k >= 2) s += msLine(p, q);
+  if (k >= 1) s += circ(p, r, cp) + circ(q, r, cq);
+  if (r > h) {
+    const e = Math.sqrt(r * r - h * h), z1 = pol(e, w, m), z2 = pol(e, w + 180, m);
+    if (k >= 1) s += dot(z1, 7) + dot(z2, 7);
+    if (k >= 2) s += msLine(p, q);
+  }
   return s;
 }
-// Winkelhalbierende bei v zwischen den Seiten zu p und q: Bogen um v, zwei Bögen um die Schnittpunkte, die Gerade bis zur Gegenseite.
-function whZirkel(v, p, q, k, cl = 'zk') {
-  const r1 = 150, a = pol(r1, dirOf(v, p), v), b = pol(r1, dirOf(v, q), v), m = mid(a, b), h = dist(a, b) / 2, r2 = 125;
-  const z = pol(Math.sqrt(r2 * r2 - h * h), bisDir(v, p, q), m);
+// Winkelhalbierende bei v zwischen den Seiten zu p und q: Bogen um v mit r1, Bögen mit r2 um die beiden Schnittpunkte, die Gerade bis zur Gegenseite.
+function whTeile(v, p, q, r1, r2) {
+  const a = pol(r1, dirOf(v, p), v), b = pol(r1, dirOf(v, q), v), m = mid(a, b), h = dist(a, b) / 2, bd = bisDir(v, p, q);
+  return { a, b, h, bd, z: r2 > h ? pol(Math.sqrt(r2 * r2 - h * h), bd, m) : null };
+}
+function whZirkel(v, p, q, k, r1, r2, cl) {
+  const t = whTeile(v, p, q, r1, r2);
   let s = '';
-  if (k >= 1) { let a1 = dirOf(v, p), a2 = dirOf(v, q); if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1]; s += bogen(v, r1, a1 - 8, a2 + 8, cl) + dot(a, 7) + dot(b, 7); }
-  if (k >= 2) s += bogenDurch(a, z, 28, cl) + bogenDurch(b, z, 28, cl) + dot(z, 7);
-  if (k >= 3) s += bisLine(v, p, q);
+  if (k >= 1) { let a1 = dirOf(v, p), a2 = dirOf(v, q); if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1]; s += bogen(v, r1, a1 - 8, a2 + 8, cl) + dot(t.a, 7) + dot(t.b, 7); }
+  if (k >= 2) {
+    // Ohne Schnittpunkt zeigen die Bögen dorthin, wo er liegen würde.
+    const ziel = t.z || pol(r1 * 1.5, t.bd, v);
+    s += bogen(t.a, r2, dirOf(t.a, ziel) - 28, dirOf(t.a, ziel) + 28, cl) + bogen(t.b, r2, dirOf(t.b, ziel) - 28, dirOf(t.b, ziel) + 28, cl);
+    if (t.z) s += dot(t.z, 7);
+  }
+  if (k >= 3 && t.z) s += bisLine(v, p, q);
   return s;
 }
+// Ziehen beginnt nur nahe an einem sichtbaren Kreis oder Bogen. Dann folgt sein Radius dem Finger.
+let zg = null;
+function zDown(cands, p) {
+  let best = 45; zg = null;
+  cands.forEach(c => { const d = Math.abs(dist(p, c.m) - c.r()); if (d < best) { best = d; zg = c; } });
+  return zg ? undefined : false;
+}
+function zDrag(w, p) { if (zg) zg.set(dist(p, zg.m)); }
 const UT = [P(190, 370), P(610, 370), P(370, 40)], UU = ccenter(...UT);
 const UKL = ['1. Mittelsenkrechten von zwei Seiten zeichnen', '2. Ihr Schnittpunkt ist U', '3. Kreis um U durch eine Ecke'];
-// Schritte: 1 Bögen um A und B, 2 Mittelsenkrechte AB, 3 Bögen um B und C, 4 Mittelsenkrechte BC, 5 U, 6 Umkreis
+// Radius der Kreise um A und B und der Kreise um B und C. Beide Kreise eines Paars haben immer denselben Radius.
+const UH = [dist(UT[0], UT[1]) / 2, dist(UT[1], UT[2]) / 2], ukR = [UH[0] * 1.2, UH[1] * 1.55];
+// Schritte: 1 Kreise um A und B, 2 Mittelsenkrechte AB, 3 Kreise um B und C, 4 Mittelsenkrechte BC, 5 U, 6 Umkreis
 function ukFig(k) {
+  // U und der Umkreis erst, wenn beide Mittelsenkrechten da sind.
+  if (ukR[0] <= UH[0] || ukR[1] <= UH[1]) k = Math.min(k, 4);
   let s = '';
   if (k >= 6) s += circ(UU, dist(UU, UT[0]), 'ucirc') + seg(UU, UT[0], 'da');
-  s += msZirkel(UT[0], UT[1], Math.min(k, 2), 1.2, 'zA', 'zB') + msZirkel(UT[1], UT[2], Math.max(0, Math.min(k - 2, 2)), 1.55, 'zB', 'zC');
+  s += msZirkel(UT[0], UT[1], Math.min(k, 2), ukR[0], 'zA', 'zB') + msZirkel(UT[1], UT[2], Math.max(0, Math.min(k - 2, 2)), ukR[1], 'zB', 'zC');
   s += poly(UT) + UT.map((q, i) => dot(q, 8, 'f' + 'ABC'[i])).join('') + labT(UT, 'ABC', ['fA', 'fB', 'fC']);
   if (k >= 5) s += dot(UU, 10) + text(P(UU.x + 28, UU.y - 18), 'U');
   return s;
 }
+function ukDown(p) {
+  const c = [];
+  const paar = (i, ps) => ps.forEach(m => c.push({ m, r: () => ukR[i], set: v => { ukR[i] = clamp(v, UH[i] * 0.5, UH[i] * 1.9); } }));
+  if (sub >= 1) paar(0, [UT[0], UT[1]]);
+  if (sub >= 3) paar(1, [UT[1], UT[2]]);
+  return zDown(c, p);
+}
 const ukEq = k => k === 0 ? '' : lines(UKL, k <= 4 ? 1 : k - 3);
 const IT = [P(120, 460), P(690, 460), P(330, 60)], IW = icenter(...IT), IF = footOn(IW, IT[0], IT[1]);
 const IKL = ['1. Winkelhalbierende von zwei Winkeln zeichnen', '2. Ihr Schnittpunkt ist W', '3. Senkrechte von W auf eine Seite: das ist der Radius', '4. Kreis um W'];
+// Radien bei A und bei B: erster Bogen um die Ecke, dann die Bögen um die beiden Schnittpunkte.
+const ikR = [[150, 125], [150, 125]];
 // Schritte: 1 bis 3 Winkelhalbierende bei A, 4 bis 6 bei B, 7 W, 8 Senkrechte auf AB, 9 Inkreis
 function ikFig(k) {
+  // W und der Inkreis erst, wenn beide Winkelhalbierenden da sind.
+  if (!whTeile(IT[0], IT[1], IT[2], ...ikR[0]).z || !whTeile(IT[1], IT[2], IT[0], ...ikR[1]).z) k = Math.min(k, 6);
   let s = '';
   if (k >= 9) s += circ(IW, dline(IW, IT[0], IT[1]), 'ucirc');
-  s += whZirkel(IT[0], IT[1], IT[2], Math.min(k, 3), 'zA') + whZirkel(IT[1], IT[2], IT[0], Math.max(0, Math.min(k - 3, 3)), 'zB');
+  s += whZirkel(IT[0], IT[1], IT[2], Math.min(k, 3), ...ikR[0], 'zA') + whZirkel(IT[1], IT[2], IT[0], Math.max(0, Math.min(k - 3, 3)), ...ikR[1], 'zB');
   if (k >= 8) s += seg(IW, IF, 'thin') + rightMark(IF, dirOf(IF, IT[1]));
   s += poly(IT) + IT.map((q, i) => dot(q, 8, i < 2 ? 'f' + 'AB'[i] : 'pt')).join('') + labT(IT, 'ABC', ['fA', 'fB', 'tx']);
   if (k >= 7) s += dot(IW, 10) + text(P(IW.x + 28, IW.y - 20), 'W');
   return s;
+}
+function ikDown(p) {
+  const c = [];
+  const ecke = (i, v, p1, q1, k) => {
+    if (k >= 1) c.push({ m: v, r: () => ikR[i][0], set: x => { ikR[i][0] = clamp(x, 70, 260); } });
+    if (k >= 2) { const t = whTeile(v, p1, q1, ...ikR[i]); [t.a, t.b].forEach(m => c.push({ m, r: () => ikR[i][1], set: x => { ikR[i][1] = clamp(x, 40, 260); } })); }
+  };
+  ecke(0, IT[0], IT[1], IT[2], Math.min(sub, 3));
+  ecke(1, IT[1], IT[2], IT[0], Math.max(0, Math.min(sub - 3, 3)));
+  return zDown(c, p);
 }
 const ikEq = k => k === 0 ? '' : lines(IKL, k <= 6 ? 1 : k - 5);
 
@@ -396,7 +441,7 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  { t: 'Umkreis konstruieren', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub) },
+  { t: 'Umkreis konstruieren', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
   { t: 'Ein zerbrochener Teller', rv: 4, fig: () => tellerFig(sub),
     txt: () => sub >= 4 ? 'U ist der Mittelpunkt des Tellers. Der Teller ist der Umkreis von A, B und C.' : 'Von einem runden Teller ist nur eine Scherbe übrig. Wie groß war er?',
     eq: () => sub >= 4 ? `Radius: ${(TR / 16).toFixed(1).replace('.', ',')} cm` : '' },
@@ -408,7 +453,7 @@ const STEPS = [
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Inkreis konstruieren', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub) },
+  { t: 'Inkreis konstruieren', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
   { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
