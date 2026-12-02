@@ -1,0 +1,53 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{sansmath}
+\sansmath
+\usepackage[a4paper,top=1.5cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{tikz}
+\usepackage{array}
+\usepackage{amssymb}
+\pagestyle{empty}
+% Zweite Seite: 5-mm-Kästchen, 1 cm Rand
+\newcommand{\kaestchen}{\newpage\null\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)}]\draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);\draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);\end{scope}
+\end{tikzpicture}}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+
+% Nur Schwarz und Grau, die Blätter werden schwarz-weiß kopiert.
+% Ein Thema: Titel mit Ankreuzfeldern, Leitfrage, Fundstellen, drei Schreiblinien.
+\newcommand{\zeile}[1][1.05cm]{\par\nointerlineskip\vspace{#1}\noindent\rule{\textwidth}{0.4pt}}
+\newcommand{\thema}[3]{%
+{\large\bfseries #1}\hfill{\normalsize sicher $\square$\quad unsicher $\square$}\par\smallskip
+{\normalsize #2\par}
+{\normalsize\color{black!65} #3\par}
+\zeile[0.9cm]\zeile\zeile\par\vspace{0.6cm}}
+
+\begin{document}
+
+{\LARGE\bfseries Checkliste Klausur\par}
+\medskip
+{\normalsize Schreib zu jedem Thema auf, was man dafür können muss. Beginne jeden Satz mit „Ich kann …“. Denk dir zu jedem Thema eine Aufgabe aus und löse sie auf der letzten Seite.\par}
+\vspace{0.3cm}
+
+\thema{Winkel zeichnen und messen}{Wie misst du einen Winkel mit dem Geodreieck, und wie zeichnest du einen Winkel?}{Blatt Winkel zeichnen}
+
+\thema{Winkel an Geradenkreuzungen}{Welche Winkel an einer Kreuzung sind gleich groß, und welche sind zusammen $180^\circ$ groß?}{Blatt Winkel an Geradenkreuzungen, Buch S.\,49 Nr.\,2 bis 5, S.\,50 Nr.\,1 bis 3}
+
+\thema{Stufenwinkel und Wechselwinkel}{Welche Winkel sind an zwei parallelen Geraden gleich groß?}{Blatt Stufenwinkel und Wechselwinkel, Buch S.\,49 Nr.\,6 bis 11, S.\,50 Nr.\,7 bis 11}
+
+\thema{Winkelsumme im Dreieck und Viereck}{Wie groß sind alle Innenwinkel zusammen, und wie berechnest du einen fehlenden Winkel?}{Blatt Winkelsumme, Buch S.\,65 bis 67}
+
+\newpage
+\thema{Dreiecke konstruieren}{Was musst du von einem Dreieck kennen, und in welcher Reihenfolge zeichnest du bei SSS, SWS und WSW?}{Blatt Dreiecke konstruieren}
+
+\thema{Mittelsenkrechte und Winkelhalbierende}{Welche Punkte sind von $A$ und $B$ gleich weit weg, welche von zwei Schenkeln? Wie zeichnest du die Linien mit dem Zirkel?}{Blatt Mittelsenkrechte und Winkelhalbierende, Buch S.\,58 bis 60}
+
+\thema{Umkreis und Inkreis}{Wann brauchst du den Umkreis, wann den Inkreis, und wie findest du jeweils den Mittelpunkt?}{Blatt Umkreis und Inkreis, Buch S.\,58 bis 60}
+
+\kaestchen
+\end{document}
