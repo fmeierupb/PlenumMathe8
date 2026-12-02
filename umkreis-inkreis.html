@@ -309,7 +309,7 @@ function zDown(cands, p) {
   return zg ? undefined : false;
 }
 function zDrag(w, p) { if (zg) zg.set(dist(p, zg.m)); }
-const UT = [P(190, 370), P(610, 370), P(370, 40)], UU = ccenter(...UT);
+const UT = [P(140, 350), P(660, 350), P(340, 40)], UU = ccenter(...UT);
 const UKL = ['1. Mittelsenkrechten von zwei Seiten zeichnen', '2. Ihr Schnittpunkt ist U', '3. Kreis um U durch eine Ecke'];
 // Radius der Kreise um A und B und der Kreise um B und C. Beide Kreise eines Paars haben immer denselben Radius.
 const UH = [dist(UT[0], UT[1]) / 2, dist(UT[1], UT[2]) / 2], ukR = [UH[0] * 1.2, UH[1] * 1.55];
@@ -443,7 +443,7 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  { t: 'Umkreis konstruieren', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
+  { t: 'Umkreis konstruieren', vb: '-40 0 880 572', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
   { t: 'Ein zerbrochener Teller', rv: 4, fig: () => tellerFig(sub),
     txt: () => sub >= 4 ? 'U ist der Mittelpunkt des Tellers. Der Teller ist der Umkreis von A, B und C.' : 'Von einem runden Teller ist nur eine Scherbe übrig. Wie groß war er?',
     eq: () => sub >= 4 ? `Radius: ${(TR / 16).toFixed(1).replace('.', ',')} cm` : '' },
