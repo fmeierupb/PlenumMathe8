@@ -107,7 +107,8 @@ svg .hof{fill:#cfc6b0;opacity:.8}
 svg .wald{fill:#3f8f4e;opacity:.45}
 svg .bahn{fill:#d0573c;opacity:.7}
 svg .rasen{fill:#4caf50;opacity:.55}
-svg .grad{stroke:var(--fg);stroke-width:2;opacity:.55;stroke-dasharray:8 6}
+svg .grad{stroke:#fff;stroke-width:2.5;opacity:.85;stroke-dasharray:8 6}
+svg .gradw{stroke:#ffd84d;stroke-width:4;stroke-dasharray:12 8}
 svg .pin{fill:#d81e1e;stroke:#fff;stroke-width:3}
 svg .sn{fill:var(--fg);font:600 22px system-ui,sans-serif;opacity:.75}
 svg .ms{stroke:var(--c3);stroke-width:4;fill:none}
@@ -294,32 +295,26 @@ const STEPS = [
 ];
 
 // ---------- Wo sind wir? ----------
-// Schematische Karte der Gesamtschule Salzkotten nach einem Luftbild. Kartenpunkte in Bildpunkten des Luftbilds, etwa 0,185 m pro Bildpunkt.
+// Luftbild der Gesamtschule Salzkotten aus Google Maps. Kartenpunkte in Bildpunkten des Luftbilds, geschätzt 0,185 m pro Bildpunkt.
 // Die Schule liegt bei 51,661250° N und 8,602274° O (Google Maps). Eine Tausendstel Grad Länge sind hier etwa 69 m, eine Tausendstel Grad Breite etwa 111 m.
 const MK = (x, y) => P(6 + 0.37 * x, -54 + 0.37 * y);
-const SCH = [1070, 760], LON0 = 8.602274, LAT0 = 51.66125, MPX = 0.185;
+const SCH = [1104, 778], LON0 = 8.602274, LAT0 = 51.66125, MPX = 0.185;
 const lonX = lon => SCH[0] + (lon - LON0) * 69000 / MPX, latY = lat => SCH[1] - (lat - LAT0) * 111200 / MPX;
 const zug = (pts, cl) => `<polyline class="${cl}" points="${pts.map(([x, y]) => { const q = MK(x, y); return f(q.x) + ',' + f(q.y); }).join(' ')}"/>`;
 const flaeche = (pts, cl) => poly(pts.map(([x, y]) => MK(x, y)), cl);
 const rechteck = (x1, y1, x2, y2, cl = 'geb') => flaeche([[x1, y1], [x2, y1], [x2, y2], [x1, y2]], cl);
 const komma = (v, n) => v.toFixed(n).replace('.', ',');
 function schulkarte(k) {
-  let s = flaeche([[760, 200], [1780, 200], [1760, 520], [1100, 560], [780, 590]], 'wald');
-  s += zug([[640, 150], [660, 600], [700, 1000], [740, 1560]], 'strasse');
-  s += zug([[0, 505], [640, 470]], 'strasse') + zug([[660, 610], [1060, 600], [1740, 560], [1760, 520]], 'strasse') + zug([[0, 1080], [690, 1030]], 'strasse');
-  s += flaeche([[860, 820], [1000, 790], [1070, 930], [1010, 1030], [880, 1020]], 'hof');
-  [[1080, 760, 1230, 950], [1140, 800, 1300, 1100], [900, 1030, 1300, 1560], [1330, 600, 1640, 880], [1380, 920, 1610, 1260], [1300, 1260, 1420, 1560]].forEach(r => { s += rechteck(...r); });
-  [[0, 540, 200, 700], [330, 650, 570, 780], [0, 880, 170, 1030], [40, 1150, 330, 1290], [500, 1120, 620, 1240]].forEach(r => { s += rechteck(...r); });
-  s += rechteck(1930, 640, 2200, 1560, 'bahn') + rechteck(2000, 840, 2200, 1560, 'rasen');
-  const t1 = MK(280, 450), t2 = MK(1300, 540), t3 = MK(380, 1010), t4 = MK(690, 800);
-  s += text(t1, 'Theodor-Hürth-Straße', 'sn') + text(t2, 'Theodor-Hürth-Straße', 'sn') + text(t3, 'Westerhudestraße', 'sn');
-  s += `<text class="sn" x="${f(t4.x + 22)}" y="${f(t4.y)}" text-anchor="middle" dominant-baseline="central" transform="rotate(84 ${f(t4.x + 22)} ${f(t4.y)})">Upsprunger Straße</text>`;
+  // Luftbild aus Google Maps, 2126 x 1492 Bildpunkte
+  const o = MK(0, 0);
+  let s = `<image href="img/schule-karte.jpg" x="${f(o.x)}" y="${f(o.y)}" width="${f(2126 * 0.37)}" height="${f(1492 * 0.37)}"/>`;
+  s += text(P(o.x + 786 - 4, o.y + 552 + 22), 'Bild: Google Maps', 'ts').replace('text-anchor="middle"', 'text-anchor="end"');
   const S = MK(...SCH);
   if (k >= 1) {
-    for (let lon = 8.600; lon <= 8.6051; lon += 0.001) { const a = MK(lonX(lon), 160), b = MK(lonX(lon), 1520); s += seg(a, b, 'grad') + text(P(a.x, 498), komma(lon, 3) + '°', 'tx tc1'); }
-    for (let lat = 51.6605; lat <= 51.66221; lat += 0.0005) { const a = MK(-30, latY(lat)), b = MK(2200, latY(lat)); a.x = -10; s += seg(a, b, 'grad') + text(P(-75, a.y), komma(lat, 4) + '°', 'tx tc3'); }
+    for (let lon = 8.600; lon <= 8.6051; lon += 0.001) { const a = MK(lonX(lon), 146), b = MK(lonX(lon), 1492); s += seg(a, b, 'grad') + text(P(a.x, b.y + 50), komma(lon, 3) + '°', 'tx tc1'); }
+    for (let lat = 51.6605; lat <= 51.66221; lat += 0.0005) { const a = MK(-30, latY(lat)), b = MK(2126, latY(lat)); a.x = -10; s += seg(a, b, 'grad') + text(P(-75, a.y), komma(lat, 4) + '°', 'tx tc3'); }
   }
-  if (k >= 2) s += seg(S, P(S.x, 478), 'da') + seg(S, P(-10, S.y), 'da');
+  if (k >= 2) s += seg(S, MK(SCH[0], 1492), 'gradw') + seg(S, P(-10, S.y), 'gradw');
   s += `<path class="pin" d="M${f(S.x)} ${f(S.y)} l-13 -26 a15 15 0 1 1 26 0 z"/>` + dot(P(S.x, S.y - 33), 5, 'axf');
   return s;
 }
@@ -328,7 +323,7 @@ const ORT = [
   'Die senkrechten Linien zeigen die Länge, sie wächst nach rechts (Osten). Die waagerechten Linien zeigen die Breite, sie wächst nach oben (Norden).',
   'Die Schule liegt etwas rechts von 8,602° und etwas über 51,661°.',
   'Google Maps schreibt 51.661250, 8.602274, also zuerst die Breite und dann die Länge. Das ist anders herum als bei x und y.'];
-STEPS.push({ t: 'Wo sind wir gerade?', vb: '-150 0 950 520', rv: 3, fig: () => schulkarte(sub), txt: () => ORT[sub],
+STEPS.push({ t: 'Wo sind wir gerade?', vb: '-150 -20 950 600', rv: 3, fig: () => schulkarte(sub), txt: () => ORT[sub],
   eq: () => sub >= 2 ? `Länge ${kg('c1', '8,602274°')} &nbsp;&nbsp; Breite ${kg('c3', '51,661250°')}` : '' });
 
 // ---------- Ablauf ----------
