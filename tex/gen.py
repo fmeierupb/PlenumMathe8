@@ -286,8 +286,8 @@ Buch S.\,60 Nr.\,5 & Buch S.\,60 Nr.\,10
   \draw[step=5mm, black!45, line width=0.3pt] (1cm,1cm) grid (20cm,28.5cm);
   \draw[black!45, line width=0.3pt] (1cm,1cm) rectangle (20cm,28.5cm);
   \node[anchor=north west, inner sep=2pt] at (1.2cm,28.3cm) {\Large\bfseries Umkreis};
-  \draw[very thick] (5.5cm,20.3cm) -- (15.5cm,20.3cm) -- (9.35cm,26.27cm) -- cycle;
-  \fill (5.5cm,20.3cm) circle (2pt) node[below left] {$A$}; \fill (15.5cm,20.3cm) circle (2pt) node[below right] {$B$}; \fill (9.35cm,26.27cm) circle (2pt) node[above] {$C$};
+  \draw[very thick] (6.0cm,19.4cm) -- (15.0cm,19.4cm) -- (9.46cm,24.77cm) -- cycle;
+  \fill (6.0cm,19.4cm) circle (2pt) node[below left] {$A$}; \fill (15.0cm,19.4cm) circle (2pt) node[below right] {$B$}; \fill (9.46cm,24.77cm) circle (2pt) node[above] {$C$};
   \node[anchor=north west, inner sep=2pt] at (1.2cm,14.3cm) {\Large\bfseries Inkreis};
   \draw[very thick] (3cm,3.5cm) -- (18cm,3.5cm) -- (8.96cm,10.12cm) -- cycle;
   \fill (3cm,3.5cm) circle (2pt) node[below left] {$A$}; \fill (18cm,3.5cm) circle (2pt) node[below right] {$B$}; \fill (8.96cm,10.12cm) circle (2pt) node[above] {$C$};
