@@ -326,7 +326,9 @@ function ukFig(k) {
 }
 function ukDown(p) {
   const c = [];
-  const paar = (i, ps) => ps.forEach(m => c.push({ m, r: () => ukR[i], set: v => { ukR[i] = clamp(v, UH[i] * 0.5, UH[i] * 1.9); } }));
+  // Ist der Radius gleich dem Umkreisradius, fällt eine Kreuzung genau auf U. Ein Band von 30 Bildpunkten darum wird übersprungen.
+  const UR = dist(UU, UT[0]), weg = v => Math.abs(v - UR) < 30 ? UR + (v < UR ? -30 : 30) : v;
+  const paar = (i, ps) => ps.forEach(m => c.push({ m, r: () => ukR[i], set: v => { ukR[i] = clamp(weg(v), UH[i] * 0.5, UH[i] * 1.9); } }));
   if (sub >= 1 && sub < 3) paar(0, [UT[0], UT[1]]);
   if (sub >= 3 && sub < 5) paar(1, [UT[1], UT[2]]);
   return zDown(c, p);
