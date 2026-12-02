@@ -1,0 +1,73 @@
+% Vorlage zur Checkliste Klausur Geometrie (Mathe 8, Grundkurs) für den Studientag.
+% Die Schüler schreiben selbst auf, was man können muss, und erfinden zu jedem Thema eine Aufgabe.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb}
+\usepackage{sansmath}
+\sansmath
+\usepackage[a4paper,top=1.3cm,bottom=1.3cm,left=1.2cm,right=1.2cm]{geometry}
+\usepackage{array,longtable}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Nur Schwarz und Grau, die Blätter werden schwarz-weiß kopiert.
+\definecolor{kopf}{gray}{0.88}
+\newcommand\gesicht[1]{\tikz[baseline=-0.6ex,line width=0.45pt]{\draw (0,0) circle (1.6mm);
+  \fill (-0.55mm,0.5mm) circle (0.2mm); \fill (0.55mm,0.5mm) circle (0.2mm); #1}}
+\newcommand\froh{\gesicht{\draw (-0.85mm,-0.35mm) .. controls (-0.4mm,-1.05mm) and (0.4mm,-1.05mm) .. (0.85mm,-0.35mm);}}
+\newcommand\naja{\gesicht{\draw (-0.8mm,-0.7mm) -- (0.8mm,-0.7mm);}}
+\newcommand\traurig{\gesicht{\draw (-0.85mm,-1.0mm) .. controls (-0.4mm,-0.3mm) and (0.4mm,-0.3mm) .. (0.85mm,-1.0mm);}}
+\newcommand\selbst{\begin{tabular}[t]{@{}c@{\ \ }c@{}}$\square$ & \froh\\[2.2mm] $\square$ & \naja\\[2.2mm] $\square$ & \traurig\end{tabular}}
+
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{T}{>{\raggedright\arraybackslash}p{3.5cm}}
+\newcolumntype{K}{>{\raggedright\arraybackslash}p{4.7cm}}
+\newcolumntype{B}{>{\raggedright\arraybackslash}p{4.7cm}}
+\newcolumntype{S}{>{\centering\arraybackslash}p{1.6cm}}
+\newcolumntype{U}{>{\raggedright\arraybackslash\footnotesize}p{2.2cm}}
+% Thema: Nummer und Titel fett, darunter die Leitfrage
+\newcommand\thema[3]{\textbf{#1\ \ #2}\par\smallskip{\footnotesize #3}}
+% Schreiblinien für "Ich kann …": erste Zeile mit Anfang, dann leere Linien
+\newcommand\linien[1]{\rule{0pt}{4mm}Ich kann \dots\par\foreach \i in {1,...,#1}{\par\rule{0pt}{8mm}\rule{\linewidth}{0.4pt}}}
+% Zeilenhöhe der Beispielspalte
+\newcommand\hoch[1]{\rule[-#1]{0pt}{#1}}
+
+\begin{document}
+
+{\LARGE\bfseries Checkliste Klausur Mathe 8.1 2026 GK - Winkel und Dreiecke\par}
+\vspace{0.35cm}
+Schreibe zu jedem Thema auf, was man dafür können muss. Beginne mit „Ich kann …“. Die Frage unter dem Thema hilft dir.
+Denk dir zu jedem Thema eine eigene Aufgabe aus und löse sie. Nutze dafür deine Hefte und die Blätter.
+Kreuze danach an, wie sicher du bist. Wo du unsicher bist, übst du mit den Aufgaben aus dem Buch.
+\vspace{0.4cm}
+
+\begin{longtable}{|T|K|B|S|U|}
+\hline
+\rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Thema} & \textbf{Das muss ich können} & \textbf{Meine Aufgabe mit Lösung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline
+\endhead
+\thema{1}{Winkel zeichnen und messen}{Wie misst du einen Winkel mit dem Geodreieck? Wie zeichnest du einen Winkel über 180°?}
+& \linien{6} & \hoch{5.0cm} & \selbst & Blatt Winkel zeichnen\\\hline
+\thema{2}{Nebenwinkel und Scheitelwinkel}{Welche Winkel an einer Geradenkreuzung sind gleich groß? Welche sind zusammen 180° groß?}
+& \linien{6} & \hoch{5.0cm} & \selbst & S. 49 Nr. 2, 3, 4, 5\newline S. 50 Nr. 1, 2, 3\\\hline
+\thema{3}{Stufenwinkel und Wechselwinkel}{Welche Winkel an zwei parallelen Geraden sind gleich groß? Woran erkennst du sie?}
+& \linien{6} & \hoch{5.0cm} & \selbst & S. 49 Nr. 6, 7, 8, 9, 10, 11\newline S. 50 Nr. 7, 8, 9, 10, 11\\\hline
+\thema{4}{Winkelsumme im Dreieck und Viereck}{Wie groß sind alle Winkel zusammen? Wie berechnest du einen fehlenden Winkel?}
+& \linien{6} & \hoch{5.0cm} & \selbst & S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
+\pagebreak
+\thema{5}{Mittelsenkrechte und Winkelhalbierende}{Welche Punkte sind von zwei Punkten gleich weit weg, welche von zwei Schenkeln? Wie konstruierst du die Linien mit dem Zirkel?}
+& \linien{9} & \hoch{7.4cm} & \selbst & S. 58 Nr. 1, 2, 5, 6\newline S. 59 Nr. 1, 2, 3, 5, 6, 7, 8\newline S. 60 Nr. 1, 2, 3, 4, 6, 7, 8, 9\\\hline
+\thema{6}{Umkreis und Inkreis}{Wann brauchst du den Umkreis, wann den Inkreis? Wie findest du jeweils den Mittelpunkt und den Radius?}
+& \linien{9} & \hoch{7.4cm} & \selbst & S. 58 Nr. 4, 8\newline S. 59 Nr. 4, 9\newline S. 60 Nr. 5, 10\\\hline
+\thema{7}{Koordinatensystem und Dreiecke zeichnen}{Wie trägst du einen Punkt ein? Was kommt zuerst, $x$ oder $y$?}
+& \linien{9} & \hoch{7.4cm} & \selbst & Blatt Dreiecke zeichnen\\\hline
+\end{longtable}
+
+\end{document}
