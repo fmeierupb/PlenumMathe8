@@ -416,32 +416,6 @@ function poolFig(o = {}) {
 }
 function poolDrag(w, p) { const q = dist(p, GW) < 10 ? P(GW.x, GW.y) : p; if (inside(q, G)) Pc = q; }
 
-// ---------- Aufgabe ----------
-// Fünf Beispiele, die in der Stunde vorher nicht vorkommen
-const SIT = [
-  ['Drei Kinder stehen um einen Ball herum. Der Ball soll von allen gleich weit weg liegen.', 'u'],
-  ['Aus einem dreieckigen Stück Stoff soll ein möglichst großer runder Aufnäher geschnitten werden.', 'i'],
-  ['Ein runder Weg soll genau an drei Bäumen vorbeiführen.', 'u'],
-  ['In ein dreieckiges Giebelfenster soll eine möglichst große runde Uhr.', 'i'],
-  ['Ein Zirkuszelt soll so stehen, dass sein runder Rand durch drei Pfosten geht.', 'u']
-];
-// Jede Aufgabe bekommt eine eigene Folie mit eigenem Dreieck. Antippen deckt die Lösung auf.
-const STS = [
-  [P(190, 370), P(610, 370), P(370, 40)],
-  [P(130, 400), P(680, 450), P(470, 120)],
-  [P(210, 400), P(620, 340), P(330, 50)],
-  [P(110, 440), P(690, 440), P(400, 150)],
-  [P(250, 440), P(650, 300), P(200, 120)]
-];
-function sitFig(i) {
-  const [x, k] = SIT[i], T3 = STS[i];
-  let s = '';
-  if (shown && k === 'u') { const U = ccenter(...T3); s += circ(U, dist(U, T3[0]), 'ucirc') + dot(U, 9); }
-  if (shown && k === 'i') { const W = icenter(...T3); s += circ(W, dline(W, T3[0], T3[1]), 'ucirc') + dot(W, 9); }
-  return s + poly(T3);
-}
-const sitEq = i => !shown ? '' : SIT[i][1] === 'u' ? 'Umkreis: Schnittpunkt der Mittelsenkrechten' : 'Inkreis: Schnittpunkt der Winkelhalbierenden';
-
 const TD = { down: tDown, drag: tDrag };
 const STEPS = [
   // Die Frage
@@ -471,8 +445,6 @@ const STEPS = [
   { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
-  // Aufgabe
-  ...SIT.map((x, i) => ({ t: `Umkreis oder Inkreis? (${i + 1})`, rv: 1, fig: () => sitFig(i), txt: x[0], eq: () => sitEq(i) }))
 ];
 
 // ---------- Ablauf ----------
