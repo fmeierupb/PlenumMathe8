@@ -335,12 +335,10 @@ function ukFig(k) {
   if (k >= 5) s += dot(UU, 10) + text(P(UU.x + 28, UU.y - 18), 'U');
   return s;
 }
-// Ziehen an einem ganzen Kreis ändert den gemeinsamen Radius. Ist er gleich dem Umkreisradius, fallen die Kreuzungen auf U.
-// Ein Band von 30 Bildpunkten darum wird deshalb übersprungen.
+// Ziehen an einem ganzen Kreis ändert den gemeinsamen Radius, in beliebiger Größe.
 function ukDown(p) {
   if (sub < 1 || sub >= 5) return false;
-  const weg = v => Math.abs(v - UR) < 30 ? UR + (v < UR ? -30 : 30) : v;
-  const set = v => { ukR = clamp(weg(v), 130, 420); };
+  const set = v => { ukR = Math.max(10, v); };
   const ms = sub < 3 ? [UT[0], UT[1]] : [UT[1], UT[2]];
   return zDown(ms.map(m => ({ m, r: () => ukR, set })), p);
 }
@@ -364,8 +362,8 @@ function ikFig(k) {
 function ikDown(p) {
   const c = [];
   const ecke = (i, v, p1, q1, k) => {
-    if (k >= 1) c.push({ m: v, r: () => ikR[i][0], set: x => { ikR[i][0] = clamp(x, 70, 260); } });
-    if (k >= 2) { const t = whTeile(v, p1, q1, ...ikR[i]); [t.a, t.b].forEach(m => c.push({ m, r: () => ikR[i][1], set: x => { ikR[i][1] = clamp(x, 40, 260); } })); }
+    if (k >= 1) c.push({ m: v, r: () => ikR[i][0], set: x => { ikR[i][0] = Math.max(10, x); } });
+    if (k >= 2) { const t = whTeile(v, p1, q1, ...ikR[i]); [t.a, t.b].forEach(m => c.push({ m, r: () => ikR[i][1], set: x => { ikR[i][1] = Math.max(10, x); } })); }
   };
   ecke(0, IT[0], IT[1], IT[2], Math.min(sub, 3));
   ecke(1, IT[1], IT[2], IT[0], Math.max(0, Math.min(sub - 3, 3)));
