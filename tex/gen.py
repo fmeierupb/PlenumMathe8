@@ -297,73 +297,68 @@ Buch S.\,60 Nr.\,5 & Buch S.\,60 Nr.\,10
 """
 
 # ---------- Dreiecke konstruieren ----------
-files['ab-dreiecke-konstruieren'] = PRE + r"""
-\renewcommand{\bl}{0.48}
-\newcommand{\basis}{\draw[thick] (0,0) -- (6,0); \fill (0,0) circle (2.5pt) node[below left] {$A$}; \fill (6,0) circle (2.5pt) node[below right] {$B$}; \node[below] at (3,0) {$c$};}
+files['ab-dreiecke-zeichnen'] = PRE + r"""
+\renewcommand{\bl}{0.46}
+\usetikzlibrary{arrows.meta}
+% Koordinatensystem in cm: \ks{x bis}{y bis}
+\newcommand{\ks}[2]{%
+  \draw[step=5mm, black!20, line width=0.3pt] (-0.4,-0.4) grid (#1+0.4,#2+0.4);
+  \draw[-{Stealth[length=2.2mm]}, thick] (-0.3,0) -- (#1+0.5,0) node[below] {$x$};
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,-0.3) -- (0,#2+0.5) node[left] {$y$};
+  \foreach \i in {1,...,#1} \draw (\i,0.08) -- (\i,-0.08) node[below, font=\small] {\i};
+  \foreach \j in {1,...,#2} \draw (0.08,\j) -- (-0.08,\j) node[left, font=\small] {\j};
+  \node[below left, font=\small] at (0,0) {0};}
 \begin{document}
 
-{\LARGE\bfseries Dreiecke konstruieren\par}
+{\LARGE\bfseries Dreiecke zeichnen\par}
+\vspace{0.8cm}
+
+\block{Koordinatensystem}{%
+Die $x$-Achse geht nach rechts, die $y$-Achse nach oben. Sie schneiden sich im Ursprung $O(0\,|\,0)$.\par\smallskip
+Eine Einheit ist 1\,cm, also zwei Kästchen.}{%
+\begin{tikzpicture}[scale=0.95]
+  \ks{6}{4}
+  \fill (0,0) circle (2pt); \node[above left] at (0,0) {$O$};
+\end{tikzpicture}}
+
+\vspace{0.8cm}
+
+\block{Punkt eintragen}{%
+Bei $P(4\,|\,3)$ geht es erst 4 nach rechts, dann 3 nach oben.\par\smallskip
+Zuerst steht immer der $x$-Wert, dann der $y$-Wert. $R(2\,|\,5)$ und $S(5\,|\,2)$ sind verschiedene Punkte.}{%
+\begin{tikzpicture}[scale=0.95]
+  \ks{6}{4}
+  \draw[-{Stealth[length=2.5mm]}, line width=1.6pt, black!55] (0,0) -- (4,0);
+  \draw[-{Stealth[length=2.5mm]}, line width=1.6pt, black!55] (4,0) -- (4,3);
+  \fill (4,3) circle (2.5pt) node[above right] {$P$};
+\end{tikzpicture}}
+
+\vspace{0.8cm}
+
+\block{Dreieck zeichnen}{%
+$A(1\,|\,1)$, $B(8\,|\,1)$, $C(3\,|\,6)$\par\smallskip
+\begin{tabular}{@{}l@{\ }>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
+1. & Koordinatensystem zeichnen\\
+2. & Alle Punkte eintragen\\
+3. & Punkte mit dem Geodreieck verbinden
+\end{tabular}}{%
+\begin{tikzpicture}[scale=0.72]
+  \ks{8}{6}
+  \draw[thick] (1,1) -- (8,1) -- (3,6) -- cycle;
+  \fill (1,1) circle (3pt) node[below left] {$A$}; \fill (8,1) circle (3pt) node[below right] {$B$}; \fill (3,6) circle (3pt) node[above] {$C$};
+\end{tikzpicture}}
+
+\vspace{0.8cm}
+
+{\Large\bfseries Aufgaben\par}
 \medskip
-Ein Dreieck ist eindeutig festgelegt durch:
-\vspace{0.6cm}
+Zeichne jeweils ein Koordinatensystem und trage das Dreieck ein.\par\smallskip
+\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+a)\ \ $A(1\,|\,1)$, $B(6\,|\,1)$, $C(2\,|\,5)$ & b)\ \ $A(0\,|\,2)$, $B(7\,|\,0)$, $C(5\,|\,6)$\\[4pt]
+c)\ \ $D(2\,|\,1)$, $E(9\,|\,3)$, $F(4\,|\,7)$ & d)\ \ $K(3\,|\,0)$, $L(8\,|\,4)$, $M(1\,|\,6)$
+\end{tabular}
 
-\block{SSS: drei Seiten}{%
-Beispiel: $c = 6$\,cm, $b = 4$\,cm, $a = 5$\,cm\par\smallskip
-\begin{tabular}{@{}l@{\ }>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
-1. & Seite $c$ zeichnen\\
-2. & Kreis um $A$ mit Radius $b$\\
-3. & Kreis um $B$ mit Radius $a$\\
-4. & Der Schnittpunkt ist $C$
-\end{tabular}}{%
-\begin{tikzpicture}[scale=1.15]
-  \draw[gray, thick, dashed] (42:4) arc (42:70:4);
-  \draw[gray, thick, dashed] ([shift={(6,0)}]125:5) arc (125:152:5);
-  \draw[thick] (0,0) -- (2.25,3.307) -- (6,0);
-  \basis
-  \fill (2.25,3.307) circle (2.5pt) node[above] {$C$};
-  \node[left] at (1.1,1.8) {$b$}; \node[right] at (4.2,1.8) {$a$};
-\end{tikzpicture}}
-
-\vspace{1cm}
-
-\block{SWS: zwei Seiten und der Winkel dazwischen}{%
-Beispiel: $c = 6$\,cm, $\alpha = 50^\circ$, $b = 4$\,cm\par\smallskip
-\begin{tabular}{@{}l@{\ }>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
-1. & Seite $c$ zeichnen\\
-2. & Winkel $\alpha$ in $A$ antragen\\
-3. & Auf dem Schenkel $b$ abtragen: das ist $C$\\
-4. & $C$ mit $B$ verbinden
-\end{tabular}}{%
-\begin{tikzpicture}[scale=1.15]
-  \fill[gray!35] (0,0) -- (1,0) arc (0:50:1) -- cycle; \node at (25:1.6) {$\alpha$};
-  \draw[thin] (0,0) -- (50:5.4);
-  \draw[gray, thick, dashed] (44:4) arc (44:56:4);
-  \draw[thick] (0,0) -- (2.571,3.064) -- (6,0);
-  \basis
-  \fill (2.571,3.064) circle (2.5pt) node[above right] {$C$};
-  \node[left] at (1.1,1.8) {$b$};
-\end{tikzpicture}}
-
-\vspace{1cm}
-
-\block{WSW: eine Seite und die beiden Winkel daran}{%
-Beispiel: $c = 6$\,cm, $\alpha = 50^\circ$, $\beta = 60^\circ$\par\smallskip
-\begin{tabular}{@{}l@{\ }>{\raggedright\arraybackslash}p{0.88\linewidth}@{}}
-1. & Seite $c$ zeichnen\\
-2. & Winkel $\alpha$ in $A$ antragen\\
-3. & Winkel $\beta$ in $B$ antragen\\
-4. & Die Schenkel schneiden sich in $C$
-\end{tabular}}{%
-\begin{tikzpicture}[scale=1.15]
-  \fill[gray!35] (0,0) -- (1,0) arc (0:50:1) -- cycle; \node at (25:1.6) {$\alpha$};
-  \fill[gray!35] (6,0) -- ++(180:1) arc (180:120:1) -- cycle; \node at ([shift={(6,0)}]150:1.6) {$\beta$};
-  \draw[thin] (0,0) -- (50:6.3); \draw[thin] (6,0) -- ++(120:5.6);
-  \draw[thick] (0,0) -- (3.555,4.236) -- (6,0);
-  \basis
-  \fill (3.555,4.236) circle (2.5pt) node[above] {$C$};
-\end{tikzpicture}}
-
-\vspace{1cm}
+\vspace{0.8cm}
 
 """ + LUECKE + r"""
 \kaestchen

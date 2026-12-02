@@ -1,11 +1,11 @@
 // Eigener Cache-Präfix, damit andere Werkzeuge unter derselben Adresse unberührt bleiben.
-const CACHE = 'plenum-5cf412ac';
+const CACHE = 'plenum-429a3b45';
 // Alles, was beim ersten Aufruf in den Speicher kommt.
 const FILES = [
   './',
   './ab.html',
-  './ab/ab-dreiecke-konstruieren.pdf',
-  './ab/ab-dreiecke-konstruieren.svg',
+  './ab/ab-dreiecke-zeichnen.pdf',
+  './ab/ab-dreiecke-zeichnen.svg',
   './ab/ab-mittelsenkrechte-winkelhalbierende.pdf',
   './ab/ab-mittelsenkrechte-winkelhalbierende.svg',
   './ab/ab-stufenwinkel-wechselwinkel.pdf',
@@ -31,7 +31,7 @@ const FILES = [
   './ab/ab-winkelsumme.pdf',
   './ab/ab-winkelsumme.svg',
   './ab/kaestchen.svg',
-  './dreiecke-konstruieren.html',
+  './dreiecke-zeichnen.html',
   './einfuehrung-winkel-kreuzungen.html',
   './icon-180.png',
   './icon-192.png',
