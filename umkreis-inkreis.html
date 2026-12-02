@@ -38,6 +38,15 @@ html.fs #fs .fo{display:inline}
 footer{flex-wrap:wrap;row-gap:8px}
 #extras{flex-wrap:wrap;justify-content:center}
 #extras:empty{display:none}
+/* Folien mit side: Im Querformat stehen die Schritte rechts neben der Zeichnung, damit die Zeichnung die ganze Höhe bekommt. */
+@media (min-aspect-ratio:1/1){
+body.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,30%);grid-template-rows:auto minmax(0,1fr) auto;column-gap:20px}
+body.side h1{grid-column:1/3}
+body.side #fig{grid-column:1;grid-row:2;height:100%}
+body.side #txt{display:none}
+body.side #eq{grid-column:2;grid-row:2;align-self:center;text-align:left;font-size:clamp(22px,2.6vw,34px)}
+body.side footer{grid-column:1/3;grid-row:3}
+}
 /* Handy hochkant: Zusatzknöpfe in eine eigene Zeile, Zurück nur als Pfeil. Was trotzdem nicht passt, bricht um, statt aus dem Bild zu rutschen. */
 @media (max-width:700px){#extras{order:9;flex-basis:100%;margin:0}#next{margin-left:auto}footer{gap:8px}button,#menu{padding:10px 12px}#cnt{min-width:0}}
 @media (max-width:420px){#prev .lbl{display:none}}
@@ -446,7 +455,7 @@ const STEPS = [
   { t: 'Die dritte Mittelsenkrechte', rv: 3, fig: () => acFig(sub), txt: () => sub >= 3 ? 'Sie geht auch durch U. Darum reichen zwei Mittelsenkrechten.' : '' },
   { t: 'Der Umkreis', ...TD, fig: umFig, each: m => m({ txt: 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' }),
     txt: () => inside(ccenter(...T), T) ? 'Der Umkreis geht durch alle drei Ecken. Sein Mittelpunkt U ist der Schnittpunkt der Mittelsenkrechten.' : 'Hat das Dreieck einen stumpfen Winkel, liegt U außerhalb.' },
-  { t: 'Umkreis konstruieren', vb: '-40 0 880 572', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
+  { t: 'Umkreis konstruieren', side: true, vb: '100 -20 620 600', rv: 6, fig: () => ukFig(sub), eq: () => ukEq(sub), down: ukDown, drag: zDrag },
   { t: 'Ein zerbrochener Teller', rv: 4, fig: () => tellerFig(sub),
     txt: () => sub >= 4 ? 'U ist der Mittelpunkt des Tellers. Der Teller ist der Umkreis von A, B und C.' : 'Von einem runden Teller ist nur eine Scherbe übrig. Wie groß war er?',
     eq: () => sub >= 4 ? `Radius: ${(TR / 16).toFixed(1).replace('.', ',')} cm` : '' },
@@ -458,7 +467,7 @@ const STEPS = [
   { t: 'Wie groß ist der Radius?', rv: 1, fig: () => inFig({ circle: shown, bad: shown }),
     txt: () => shown ? 'Richtig ist der senkrechte Abstand von W zur Seite. Bis zur Ecke (rot) ist es zu weit.' : 'Der Kreis um W soll alle drei Seiten berühren.' },
   { t: 'Der Inkreis', ...TD, fig: () => inFig(), txt: 'Der Inkreis berührt alle drei Seiten. Sein Mittelpunkt W ist der Schnittpunkt der Winkelhalbierenden.' },
-  { t: 'Inkreis konstruieren', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
+  { t: 'Inkreis konstruieren', side: true, vb: '85 25 640 470', rv: 9, fig: () => ikFig(sub), eq: () => ikEq(sub), down: ikDown, drag: zDrag },
   { t: 'Eine runde Tischplatte', rv: 5, fig: () => brettFig(sub),
     txt: () => sub >= 5 ? 'Die größte Tischplatte ist der Inkreis des Bretts.' : 'Aus dem dreieckigen Brett soll eine möglichst große runde Tischplatte werden.',
     eq: () => sub >= 4 ? `Radius: ${Math.round(BRR / 2)} cm` : '' },
@@ -503,7 +512,7 @@ function reserve(st) {
 const grow = () => BOX.forEach(id => { const e = $(id), h = e.offsetHeight; if (h > parseFloat(e.style.minHeight || 0)) e.style.minHeight = h + 'px'; });
 function render() {
   const st = STEPS[step];
-  if (shownStep !== step) reserve(st);
+  if (shownStep !== step) { document.body.classList.toggle('side', !!st.side); reserve(st); }
   $('fig').setAttribute('viewBox', (typeof st.vb === 'function' ? st.vb() : st.vb) || '0 0 800 520');
   // Beim Folienwechsel das Bild ganz leeren und neu aufbauen lassen. Safari auf dem iPad lässt sonst Reste der vorigen Folie stehen.
   if (shownStep !== step) { const g = $('fig'); g.innerHTML = ''; g.style.display = 'none'; void g.offsetHeight; g.style.display = ''; }
