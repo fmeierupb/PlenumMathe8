@@ -76,10 +76,10 @@
 \auf{1}{Ich kann Klammern ausmultiplizieren und gemeinsame Faktoren ausklammern.}
 \teil{Multipliziere aus.}
 \teil{a)\enspace $3 \cdot (x + 4)$ \hspace{1.6cm} b)\enspace $2 \cdot (5a - 3)$}
-\platz{2.4cm}
+\platz{1.7cm}
 \teil{Klammere aus.}
 \teil{c)\enspace $6x + 9$ \hspace{2.15cm} d)\enspace $10a - 15b$}
-\platz{2.4cm}
+\platz{1.7cm}
 &
 Ausmultiplizieren: Die Zahl vor der Klammer mit jedem Teil in der Klammer malnehmen.\newline $2 \cdot (x + 3) = 2x + 6$\par\smallskip
 Ausklammern ist der umgekehrte Weg: Die Zahl, die in allen Teilen steckt, vor die Klammer schreiben.
@@ -98,17 +98,19 @@ Senkrecht: Die Mittellinie des Geodreiecks liegt auf $g$.\newline Parallel: Eine
 & \selbst & Infoseite S. 46\newline S. 225 Nr. 74\newline S. 232 Nr. 92, 93, 94\newline S. 233 Nr. 95, 96\\\hline
 
 \auf{3}{Ich kann Nebenwinkel, Scheitelwinkel, Stufenwinkel und Wechselwinkel erkennen und berechnen.}
-\neben{a)\enspace Es ist $\alpha$~=~40°. Berechne $\beta$, $\gamma$ und $\delta$.}{\begin{tikzpicture}[scale=0.82]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
-  \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}}
-\platz{0.9cm}
-\neben{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$~=~70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}{\begin{tikzpicture}[scale=0.72]
+\teil{a)\enspace Es ist $\alpha$~=~40°. Berechne $\beta$, $\gamma$ und $\delta$.}
+\par\smallskip\hspace*{1.4cm}\begin{tikzpicture}[scale=0.85]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
+  \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}
+\platz{0.5cm}
+\teil{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$~=~70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}
+\par\smallskip\hspace*{1.1cm}\begin{tikzpicture}[scale=0.85]
   \coordinate (S1) at (0,0); \coordinate (S2) at ($(S1)+(250:1.7)$);
   \draw (-2.2,0) -- (2.4,0) node[above left,inner sep=1pt,font=\footnotesize] {$g$};
   \draw ($(S2)+(-1.6,0)$) -- ($(S2)+(3.0,0)$) node[above left,inner sep=1pt,font=\footnotesize] {$h$};
   \draw ($(S1)+(70:0.7)$) -- ($(S2)+(250:0.8)$) node[right,inner sep=2pt,font=\footnotesize] {$f$};
-  \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}}
-\platz{0.9cm}
-\platz{1.6cm}
+  \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}
+\platz{0.5cm}
+\platz{0.8cm}
 &
 Nebenwinkel liegen nebeneinander an einer Geraden und sind zusammen 180° groß.\par\smallskip
 Scheitelwinkel liegen sich gegenüber und sind gleich groß.\par\smallskip
@@ -127,23 +129,12 @@ An Parallelen sind Stufenwinkel und Wechselwinkel gleich groß. Stufenwinkel lie
 \kopfzeile
 \endhead
 \auf{4}{Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.}
-\neben{a)\enspace Im Dreieck $ABC$ ist $\alpha$~=~50° und $\beta$~=~70°. Berechne $\gamma$.}{\begin{tikzpicture}[scale=0.85]
-  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (2.092,2.493);
-  \draw (A) -- (B) -- (C) -- cycle;
-  \node[below left,font=\footnotesize] at (A) {$A$}; \node[below right,font=\footnotesize] at (B) {$B$}; \node[above,font=\footnotesize] at (C) {$C$};
-  \wb{A}{0}{50}{0.5}{$\alpha$} \wb{B}{110}{180}{0.45}{$\beta$} \wb{C}{230}{290}{0.45}{$\gamma$}\end{tikzpicture}}
-\platz{0.5cm}
-\neben{b)\enspace Im Viereck $ABCD$ ist $\alpha$~=~80°, $\beta$~=~100° und $\gamma$~=~70°. Berechne $\delta$.}{\begin{tikzpicture}[scale=0.75]
-  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3.443,2.511); \coordinate (D) at (0.347,1.970);
-  \draw (A) -- (B) -- (C) -- (D) -- cycle;
-  \node[below left,font=\footnotesize] at (A) {$A$}; \node[below right,font=\footnotesize] at (B) {$B$}; \node[above right,font=\footnotesize] at (C) {$C$}; \node[above left,font=\footnotesize] at (D) {$D$};
-  \wb{A}{0}{80}{0.45}{$\alpha$} \wb{B}{80}{180}{0.4}{$\beta$} \wb{C}{190}{260}{0.45}{$\gamma$} \wb{D}{260}{370}{0.4}{$\delta$}\end{tikzpicture}}
-\platz{0.5cm}
-\neben{c)\enspace Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?}{\begin{tikzpicture}[scale=0.85]
-  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (F) at (1.7,1.426);
-  \fill[black!12] (A) -- (B) -- (F) -- cycle; \draw (A) -- (B) -- (F) -- cycle;
-  \wb{A}{0}{40}{0.6}{\footnotesize 40°} \wb{B}{140}{180}{0.6}{\footnotesize 40°}\end{tikzpicture}}
-\platz{0.5cm}
+\teil{a)\enspace Im Dreieck $ABC$ ist $\alpha$~=~50° und $\beta$~=~70°. Berechne $\gamma$.}
+\platz{2.0cm}
+\teil{b)\enspace Im Viereck $ABCD$ ist $\alpha$~=~80°, $\beta$~=~100° und $\gamma$~=~70°. Berechne $\delta$.}
+\platz{2.0cm}
+\teil{c)\enspace Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?}
+\platz{2.0cm}
 &
 Im Dreieck sind alle Winkel zusammen 180° groß, im Viereck 360°.\par\smallskip
 Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$~=~180° $-$ $\alpha$ $-$ $\beta$
