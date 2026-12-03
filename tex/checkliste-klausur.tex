@@ -33,13 +33,15 @@
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.15}
 \newcolumntype{A}{>{\raggedright\arraybackslash}p{8.0cm}}
-\newcolumntype{H}{>{\raggedright\arraybackslash\footnotesize}p{4.3cm}}
+\newcolumntype{H}{>{\raggedright\arraybackslash\small}p{4.3cm}}
 \newcolumntype{S}{>{\centering\arraybackslash}p{1.5cm}}
 \newcolumntype{U}{>{\raggedright\arraybackslash}p{2.7cm}}
 % Aufgabe: Nummer, fett gedruckter Satz, darunter die Beispielaufgaben
 \newcommand\auf[2]{\begin{tabular}[t]{@{}p{0.45cm}@{}>{\raggedright\arraybackslash}p{7.55cm}@{}}\textbf{#1} & \textbf{#2}\end{tabular}}
 \newcommand\teil[1]{\par\smallskip\hspace*{0.45cm}\parbox[t]{7.55cm}{\raggedright #1}}
 \newcommand\platz[1]{\par\rule{0pt}{#1}}
+% Teilaufgabe links, Skizze rechts daneben
+\newcommand\neben[3][3.4cm]{\par\smallskip\hspace*{0.45cm}\begin{minipage}[t]{\dimexpr7.55cm-#1-0.2cm\relax}\vspace{0pt}\raggedright #2\end{minipage}\hfill\begin{minipage}[t]{#1}\vspace{0pt}\centering #3\end{minipage}}
 
 % Rückseite mit 5-mm-Kästchen, 1 cm Rand. #1 sind die Vorgaben in Seitenkoordinaten (cm, Ursprung unten links).
 \newcommand\rueckseite[1]{\newpage\null\begin{tikzpicture}[remember picture,overlay]
@@ -96,17 +98,16 @@ Senkrecht: Die Mittellinie des Geodreiecks liegt auf $g$.\newline Parallel: Eine
 & \selbst & Infoseite S. 46\newline S. 225 Nr. 74\newline S. 232 Nr. 92, 93, 94\newline S. 233 Nr. 95, 96\\\hline
 
 \auf{3}{Ich kann Nebenwinkel, Scheitelwinkel, Stufenwinkel und Wechselwinkel erkennen und berechnen.}
-\teil{a)\enspace Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$.}
-\par\smallskip\hspace*{1.4cm}\begin{tikzpicture}[scale=0.85]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
-  \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}
-\platz{0.5cm}
-\teil{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}
-\par\smallskip\hspace*{1.1cm}\begin{tikzpicture}[scale=0.85]
+\neben{a)\enspace Es ist $\alpha$~=~40°. Berechne $\beta$, $\gamma$ und $\delta$.}{\begin{tikzpicture}[scale=0.82]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
+  \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}}
+\platz{0.9cm}
+\neben{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$~=~70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}{\begin{tikzpicture}[scale=0.72]
   \coordinate (S1) at (0,0); \coordinate (S2) at ($(S1)+(250:1.7)$);
   \draw (-2.2,0) -- (2.4,0) node[above left,inner sep=1pt,font=\footnotesize] {$g$};
   \draw ($(S2)+(-1.6,0)$) -- ($(S2)+(3.0,0)$) node[above left,inner sep=1pt,font=\footnotesize] {$h$};
   \draw ($(S1)+(70:0.7)$) -- ($(S2)+(250:0.8)$) node[right,inner sep=2pt,font=\footnotesize] {$f$};
-  \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}
+  \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}}
+\platz{0.9cm}
 \teil{c)\enspace Eine Straße kreuzt zwei parallele Bahngleise. Am ersten Gleis bildet sie einen Winkel von 60°. Wie groß ist der Winkel an derselben Stelle am zweiten Gleis? Begründe.}
 \platz{0.6cm}
 &
@@ -127,15 +128,26 @@ An Parallelen sind Stufenwinkel und Wechselwinkel gleich groß. Stufenwinkel lie
 \kopfzeile
 \endhead
 \auf{4}{Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.}
-\teil{a)\enspace Im Dreieck $ABC$ ist $\alpha$ = 50° und $\beta$ = 70°. Berechne $\gamma$.}
-\platz{2.0cm}
-\teil{b)\enspace Im Viereck $ABCD$ ist $\alpha$ = 80°, $\beta$ = 100° und $\gamma$ = 70°. Berechne $\delta$.}
-\platz{2.0cm}
-\teil{c)\enspace Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?}
-\platz{1.8cm}
+\neben{a)\enspace Im Dreieck $ABC$ ist $\alpha$~=~50° und $\beta$~=~70°. Berechne $\gamma$.}{\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (2.092,2.493);
+  \draw (A) -- (B) -- (C) -- cycle;
+  \node[below left,font=\footnotesize] at (A) {$A$}; \node[below right,font=\footnotesize] at (B) {$B$}; \node[above,font=\footnotesize] at (C) {$C$};
+  \wb{A}{0}{50}{0.5}{$\alpha$} \wb{B}{110}{180}{0.45}{$\beta$} \wb{C}{230}{290}{0.45}{$\gamma$}\end{tikzpicture}}
+\platz{0.5cm}
+\neben{b)\enspace Im Viereck $ABCD$ ist $\alpha$~=~80°, $\beta$~=~100° und $\gamma$~=~70°. Berechne $\delta$.}{\begin{tikzpicture}[scale=0.75]
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (3.443,2.511); \coordinate (D) at (0.347,1.970);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \node[below left,font=\footnotesize] at (A) {$A$}; \node[below right,font=\footnotesize] at (B) {$B$}; \node[above right,font=\footnotesize] at (C) {$C$}; \node[above left,font=\footnotesize] at (D) {$D$};
+  \wb{A}{0}{80}{0.45}{$\alpha$} \wb{B}{80}{180}{0.4}{$\beta$} \wb{C}{190}{260}{0.45}{$\gamma$} \wb{D}{260}{370}{0.4}{$\delta$}\end{tikzpicture}}
+\platz{0.5cm}
+\neben{c)\enspace Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?}{\begin{tikzpicture}[scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.4,0); \coordinate (F) at (1.7,1.426);
+  \fill[black!12] (A) -- (B) -- (F) -- cycle; \draw (A) -- (B) -- (F) -- cycle;
+  \wb{A}{0}{40}{0.6}{\footnotesize 40°} \wb{B}{140}{180}{0.6}{\footnotesize 40°}\end{tikzpicture}}
+\platz{0.5cm}
 &
 Im Dreieck sind alle Winkel zusammen 180° groß, im Viereck 360°.\par\smallskip
-Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$ = 180° $-$ $\alpha$ $-$ $\beta$
+Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$~=~180° $-$ $\alpha$ $-$ $\beta$
 & \selbst & Infoseite S. 52\newline S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
 
 \auf{5}{Ich kann die Mittelsenkrechte und den Umkreis konstruieren.}
@@ -143,7 +155,7 @@ Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$ = 180° $-$
 \teil{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6 cm. Konstruiere die Mittelsenkrechte.}
 \teil{b)\enspace Trage das Dreieck $A(2\,|\,2)$, $B(8\,|\,3)$, $C(4\,|\,8)$ in das Koordinatensystem ein. Konstruiere den Umkreis.}
 \teil{c)\enspace Ein Funkmast soll von drei Dörfern gleich weit entfernt sein. Welchen Punkt im Dreieck der Dörfer suchst du? Wie findest du ihn?}
-\platz{2.2cm}
+\platz{0.5cm}
 &
 Mittelsenkrechte: Kreise um $A$ und $B$ mit gleichem Radius, größer als die halbe Strecke. Gerade durch beide Schnittpunkte.\par\smallskip
 Umkreis: Mittelsenkrechten von zwei Seiten. Ihr Schnittpunkt $U$ ist der Mittelpunkt. Kreis um $U$ durch eine Ecke.\par\smallskip
@@ -155,7 +167,7 @@ Punkt eintragen: erst $x$ nach rechts, dann $y$ nach oben.
 \teil{a)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.}
 \teil{b)\enspace Trage das Dreieck $D(1\,|\,1)$, $E(9\,|\,1)$, $F(4\,|\,6)$ in das Koordinatensystem ein. Konstruiere den Inkreis.}
 \teil{c)\enspace Aus einer dreieckigen Holzplatte soll ein möglichst großer runder Tisch gesägt werden. Brauchst du den Umkreis oder den Inkreis? Begründe.}
-\platz{2.2cm}
+\platz{0.5cm}
 &
 Winkelhalbierende: Bogen um den Scheitel. Um beide Schnittpunkte Bögen mit gleichem Radius. Gerade vom Scheitel durch deren Schnittpunkt.\par\smallskip
 Inkreis: Winkelhalbierende von zwei Winkeln. Ihr Schnittpunkt $W$ ist der Mittelpunkt. Der Radius ist die Senkrechte von $W$ auf eine Seite.
