@@ -40,6 +40,7 @@ html.fs.wide img{height:auto;background:#fff;margin-bottom:12px}
 <main id="pages"><img id="img" alt=""><img id="img2" alt="Seite 2"></main>
 <script>
 'use strict';
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zeichnen", "ab-winkel-geradenkreuzungen": "Winkel an Geradenkreuzungen", "ab-stufenwinkel-wechselwinkel": "Stufenwinkel und Wechselwinkel", "ab-ueben-winkel": "Wiederholung Winkel", "ab-winkelsumme": "Winkelsumme im Dreieck und Viereck", "ab-mittelsenkrechte-winkelhalbierende": "Mittelsenkrechte und Winkelhalbierende", "ab-umkreis-inkreis": "Umkreis und Inkreis", "ab-dreiecke-zeichnen": "Dreiecke zeichnen", "checkliste-vorlage": "Checkliste zur Klausur"};
 const q = new URLSearchParams(location.search).get('n'), n = AB[q] ? q : Object.keys(AB)[0];
 document.getElementById('img').src = 'ab/' + n + '.svg';
@@ -49,15 +50,18 @@ document.getElementById('img').alt = AB[n];
 document.getElementById('pdf').href = 'ab/' + n + '.pdf';
 document.getElementById('t').textContent = AB[n];
 document.title = AB[n];
-// PDF: Als App vom Home-Bildschirm hätte ein Link zum PDF keinen Rückweg. Deshalb geht das PDF ins Teilen-Menü
+// PDF: Auf iPhone und iPad hätte ein Link zum PDF als App vom Home-Bildschirm keinen Rückweg. Dort geht das PDF ins Teilen-Menü
 // (In Dateien sichern oder in einer anderen App öffnen). Es wird vorab geladen, weil iOS das Teilen nur direkt nach dem Tippen erlaubt.
+// Android und alle anderen Geräte laden das PDF ganz normal herunter. Sie haben eine Zurück-Taste, und das Teilen-Menü versagt dort teils still.
 (() => {
   const a = document.getElementById('pdf');
+  if (!IOS) return;
   const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
   let datei = null, zustand = 'laden';
-  // laden: Knopf blass und ohne Wirkung. teilen: Teilen-Menü. link: normaler Download im Browser. weg: Knopf ausgeblendet.
-  const setzen = z => { zustand = z; a.style.opacity = z === 'laden' ? '.4' : ''; a.hidden = z === 'weg'; };
-  const ohne = () => setzen(app ? 'weg' : 'link');
+  // laden: Knopf blass und ohne Wirkung. teilen: Teilen-Menü. link: normaler Download im Browser.
+  // fenster: Als App ohne Teilen-Menü öffnet das PDF in einem eigenen Fenster. Das lässt sich schließen, die App bleibt, wo sie war.
+  const setzen = z => { zustand = z; a.style.opacity = z === 'laden' ? '.4' : ''; if (z === 'fenster') { a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; } };
+  const ohne = () => setzen(app ? 'fenster' : 'link');
   if (!navigator.canShare) { ohne(); return; }
   setzen('laden');
   fetch(a.href).then(r => r.ok ? r.blob() : Promise.reject()).then(b => {
@@ -65,7 +69,7 @@ document.title = AB[n];
     if (navigator.canShare({ files: [f] })) { datei = f; setzen('teilen'); } else ohne();
   }).catch(ohne);
   a.addEventListener('click', e => {
-    if (zustand === 'link') return;
+    if (zustand === 'link' || zustand === 'fenster') return;
     e.preventDefault();
     if (zustand === 'teilen') navigator.share({ files: [datei] }).catch(() => {});
   });
@@ -109,10 +113,11 @@ document.getElementById('pages').addEventListener('click', () => { const h = doc
   sync();
 })();
 // App vom Home-Bildschirm: Sie hat keine Zurück-Taste. Links führen deshalb nur zu eigenen Seiten, und die haben alle einen Weg zum Menü.
+// Den PDF-Download sperrt das nur auf iPhone und iPad, Android hat eine Zurück-Taste.
 if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.addEventListener('click', e => {
-  const a = e.target.closest('a[href]'); if (!a) return;
+  const a = e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
   const u = new URL(a.href);
-  if (a.hasAttribute('download') || u.origin !== location.origin || !/(\/|\.html)$/.test(u.pathname)) e.preventDefault();
+  if ((IOS && a.hasAttribute('download')) || u.origin !== location.origin || !/(\/|\.html)$/.test(u.pathname)) e.preventDefault();
 }, true);
 // Offline: Nach dem ersten Aufruf liegen alle Stunden und Arbeitsblätter im Speicher.
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
