@@ -12,7 +12,7 @@
 \usepackage{array,longtable}
 \usepackage[table]{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,arrows.meta}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 \hyphenpenalty=10000
@@ -41,33 +41,52 @@
 \newcommand\teil[1]{\par\smallskip\hspace*{0.45cm}\parbox[t]{7.55cm}{\raggedright #1}}
 \newcommand\platz[1]{\par\rule{0pt}{#1}}
 
+% Rückseite mit 5-mm-Kästchen, 1 cm Rand. #1 sind die Vorgaben in Seitenkoordinaten (cm, Ursprung unten links).
+\newcommand\rueckseite[1]{\newpage\null\begin{tikzpicture}[remember picture,overlay]
+\begin{scope}[shift={(current page.south west)},x=1cm,y=1cm]
+\draw[step=5mm, black!45, line width=0.3pt] (1,1) grid (20,28.5);
+\draw[black!45, line width=0.3pt] (1,1) rectangle (20,28.5);
+#1
+\end{scope}\end{tikzpicture}\newpage}
+% Feldname auf der Rückseite
+\newcommand\feld[2]{\node[anchor=north west, font=\Large\bfseries, fill=white, inner sep=2pt] at (#1) {#2};}
+% Koordinatensystem mit 1 cm pro Einheit: \ks{Ursprung}{x bis}{y bis}
+\newcommand\ks[3]{\begin{scope}[shift={(#1)}]
+  \draw[-{Stealth[length=2.2mm]}, thick] (-0.3,0) -- (#2+0.6,0) node[below] {$x$};
+  \draw[-{Stealth[length=2.2mm]}, thick] (0,-0.3) -- (0,#3+0.6) node[left] {$y$};
+  \foreach \i in {1,...,#2} \draw (\i,0.1) -- (\i,-0.1) node[below, font=\small] {\i};
+  \foreach \j in {1,...,#3} \draw (0.1,\j) -- (-0.1,\j) node[left, font=\small] {\j};
+  \node[below left, font=\small] at (0,0) {0};
+\end{scope}}
+\newcommand\kopfzeile{\hline
+\rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Aufgabe} & \normalsize\textbf{Hilfestellung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline}
+
 \begin{document}
 
 {\LARGE\bfseries Checkliste Klausur Mathe 8.2 2026 GK\par}
 \vspace{0.6cm}
 
 \begin{longtable}{|A|H|S|U|}
-\hline
-\rowcolor{kopf}\rule{0pt}{4.5mm}\textbf{Aufgabe} & \normalsize\textbf{Hilfestellung} & \textbf{Selbstein-\newline schätzung} & \textbf{Übungsaufgaben im Buch}\\\hline
+\kopfzeile
 \endhead
 \auf{1}{Ich kann Klammern ausmultiplizieren und gemeinsame Faktoren ausklammern.}
 \teil{Multipliziere aus.}
 \teil{a)\enspace $3 \cdot (x + 4)$ \hspace{1.6cm} b)\enspace $2 \cdot (5a - 3)$}
-\platz{1.3cm}
+\platz{2.2cm}
 \teil{Klammere aus.}
 \teil{c)\enspace $6x + 9$ \hspace{2.15cm} d)\enspace $10a - 15b$}
-\platz{1.3cm}
+\platz{2.2cm}
 &
 Ausmultiplizieren: Die Zahl vor der Klammer mit jedem Teil in der Klammer malnehmen.\newline $2 \cdot (x + 3) = 2x + 6$\par\smallskip
 Ausklammern ist der umgekehrte Weg: Die Zahl, die in allen Teilen steckt, vor die Klammer schreiben.
 & \selbst & Infoseite S. 14\\\hline
 
 \auf{2}{Ich kann parallele und senkrechte Geraden zeichnen und Winkel messen und zeichnen.}
+\teil{Löse die Aufgaben auf der Rückseite.}
 \teil{a)\enspace Miss den Winkel $\alpha$.}
-\par\smallskip\hspace*{0.8cm}\begin{tikzpicture}\coordinate (S) at (0,0); \draw (S) -- (0:4.2); \draw (S) -- (50:3.6); \fill (S) circle (0.5mm); \wb{S}{0}{50}{0.6}{$\alpha$}\end{tikzpicture}
 \teil{b)\enspace Zeichne einen Winkel von 130°.}
 \teil{c)\enspace Zeichne eine Gerade $g$, dazu eine Parallele $h$ und eine Senkrechte $j$.}
-\platz{1.6cm}
+\platz{1.2cm}
 &
 Den Mittelpunkt des Geodreiecks auf den Scheitel legen. Die lange Kante liegt auf einem Schenkel.\par\smallskip
 Auf der Skala ablesen, die an diesem Schenkel bei 0 beginnt.\par\smallskip
@@ -78,6 +97,7 @@ Senkrecht: Die Mittellinie des Geodreiecks liegt auf $g$.\newline Parallel: Eine
 \teil{a)\enspace Es ist $\alpha$ = 40°. Berechne $\beta$, $\gamma$ und $\delta$.}
 \par\smallskip\hspace*{1.4cm}\begin{tikzpicture}[scale=1.0]\coordinate (S) at (0,0); \draw (180:2) -- (0:2); \draw (220:1.7) -- (40:1.7);
   \wb{S}{0}{40}{0.55}{$\alpha$} \wb{S}{40}{180}{0.4}{$\beta$} \wb{S}{180}{220}{0.55}{$\gamma$} \wb{S}{220}{360}{0.4}{$\delta$}\end{tikzpicture}
+\platz{1.0cm}
 \teil{b)\enspace $g$ und $h$ sind parallel, $\alpha_1$ = 70°. Berechne $\alpha_2$, $\beta_2$ und $\gamma_2$. Begründe.}
 \par\smallskip\hspace*{1.1cm}\begin{tikzpicture}[scale=1.0]
   \coordinate (S1) at (0,0); \coordinate (S2) at ($(S1)+(250:1.7)$);
@@ -85,28 +105,39 @@ Senkrecht: Die Mittellinie des Geodreiecks liegt auf $g$.\newline Parallel: Eine
   \draw ($(S2)+(-1.6,0)$) -- ($(S2)+(3.0,0)$) node[above left,inner sep=1pt,font=\footnotesize] {$h$};
   \draw ($(S1)+(70:0.7)$) -- ($(S2)+(250:0.8)$) node[right,inner sep=2pt,font=\footnotesize] {$f$};
   \wb{S1}{0}{70}{0.4}{$\alpha_1$} \wb{S2}{0}{70}{0.4}{$\alpha_2$} \wb{S2}{70}{180}{0.3}{$\beta_2$} \wb{S2}{180}{250}{0.4}{$\gamma_2$}\end{tikzpicture}
-\platz{0.6cm}
+\platz{1.0cm}
 &
 Nebenwinkel liegen nebeneinander an einer Geraden und sind zusammen 180° groß.\par\smallskip
 Scheitelwinkel liegen sich gegenüber und sind gleich groß.\par\smallskip
 An Parallelen sind Stufenwinkel und Wechselwinkel gleich groß. Stufenwinkel liegen an beiden Kreuzungen an derselben Stelle. Wechselwinkel liegen auf verschiedenen Seiten von $f$.
 & \selbst & Infoseite S. 48\newline S. 49 Nr. 2 bis 11\newline S. 50 Nr. 1, 2, 3, 7 bis 11\\\hline
-\pagebreak
+\end{longtable}
+
+\rueckseite{
+  \feld{1.2,28.3}{2 a)}
+  \coordinate (S) at (2.5,21.5); \draw[thick] (S) -- ++(0:7.5); \draw[thick] (S) -- ++(50:6.5); \fill (S) circle (0.6mm); \wb{S}{0}{50}{0.9}{$\alpha$}
+  \feld{11.2,28.3}{2 b)}
+  \feld{1.2,15.3}{2 c)}
+}
+
+\begin{longtable}{|A|H|S|U|}
+\kopfzeile
+\endhead
 \auf{4}{Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.}
 \teil{a)\enspace Im Dreieck $ABC$ ist $\alpha$ = 50° und $\beta$ = 70°. Berechne $\gamma$.}
-\platz{1.8cm}
+\platz{3.6cm}
 \teil{b)\enspace Im Viereck $ABCD$ ist $\alpha$ = 80°, $\beta$ = 100° und $\gamma$ = 70°. Berechne $\delta$.}
-\platz{1.8cm}
+\platz{3.6cm}
 &
 Im Dreieck sind alle Winkel zusammen 180° groß, im Viereck 360°.\par\smallskip
 Die bekannten Winkel von 180° oder 360° abziehen:\newline $\gamma$ = 180° $-$ $\alpha$ $-$ $\beta$
 & \selbst & Infoseite S. 52\newline S. 65 Nr. 1, 2, 3\newline S. 66 Nr. 1, 2, 3, 4\newline S. 67 Nr. 1, 2, 3, 4, 5\\\hline
 
 \auf{5}{Ich kann die Mittelsenkrechte und den Umkreis konstruieren.}
+\teil{Löse die Aufgaben auf der Rückseite.}
 \teil{a)\enspace Zeichne eine Strecke $\overline{AB}$ mit 6 cm. Konstruiere die Mittelsenkrechte.}
-\platz{2.6cm}
-\teil{b)\enspace Zeichne das Dreieck $A(2\,|\,2)$, $B(8\,|\,3)$, $C(4\,|\,8)$ in ein Koordinatensystem. Konstruiere den Umkreis.}
-\platz{2.6cm}
+\teil{b)\enspace Trage das Dreieck $A(2\,|\,2)$, $B(8\,|\,3)$, $C(4\,|\,8)$ in das Koordinatensystem ein. Konstruiere den Umkreis.}
+\platz{3.7cm}
 &
 Mittelsenkrechte: Kreise um $A$ und $B$ mit gleichem Radius, größer als die halbe Strecke. Gerade durch beide Schnittpunkte.\par\smallskip
 Umkreis: Mittelsenkrechten von zwei Seiten. Ihr Schnittpunkt $U$ ist der Mittelpunkt. Kreis um $U$ durch eine Ecke.\par\smallskip
@@ -114,14 +145,20 @@ Punkt eintragen: erst $x$ nach rechts, dann $y$ nach oben.
 & \selbst & Infoseite S. 56\newline S. 58 Nr. 1, 2, 4\newline S. 59 Nr. 1, 2, 3, 4\newline S. 60 Nr. 1, 2, 3, 4, 5, 6\\\hline
 
 \auf{6}{Ich kann die Winkelhalbierende und den Inkreis konstruieren.}
+\teil{Löse die Aufgaben auf der Rückseite.}
 \teil{a)\enspace Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.}
-\platz{2.6cm}
-\teil{b)\enspace Zeichne das Dreieck $D(1\,|\,1)$, $E(9\,|\,1)$, $F(4\,|\,6)$ in ein Koordinatensystem. Konstruiere den Inkreis.}
-\platz{2.6cm}
+\teil{b)\enspace Trage das Dreieck $D(1\,|\,1)$, $E(9\,|\,1)$, $F(4\,|\,6)$ in das Koordinatensystem ein. Konstruiere den Inkreis.}
+\platz{3.7cm}
 &
 Winkelhalbierende: Bogen um den Scheitel. Um beide Schnittpunkte Bögen mit gleichem Radius. Gerade vom Scheitel durch deren Schnittpunkt.\par\smallskip
 Inkreis: Winkelhalbierende von zwei Winkeln. Ihr Schnittpunkt $W$ ist der Mittelpunkt. Der Radius ist die Senkrechte von $W$ auf eine Seite.
 & \selbst & Infoseite S. 57\newline S. 58 Nr. 5, 6, 8\newline S. 59 Nr. 5 bis 9\newline S. 60 Nr. 6 bis 10\\\hline
 \end{longtable}
 
+\rueckseite{
+  \feld{1.2,28.3}{5 b)} \ks{2.2,17.3}{9}{9}
+  \feld{12.2,28.3}{5 a)}
+  \feld{1.2,14.3}{6 b)} \ks{2.2,3.8}{9}{8}
+  \feld{12.2,14.3}{6 a)}
+}
 \end{document}
