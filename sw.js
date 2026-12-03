@@ -1,5 +1,5 @@
 // Eigener Cache-Präfix, damit andere Werkzeuge unter derselben Adresse unberührt bleiben.
-const CACHE = 'plenum-f2a99c81';
+const CACHE = 'plenum-e5185765';
 // Alles, was beim ersten Aufruf in den Speicher kommt.
 const FILES = [
   './',
