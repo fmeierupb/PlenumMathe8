@@ -267,12 +267,23 @@ function karte(netz) {
 
 // ---------- Dreieck ----------
 const DR = [['A', 1, 1], ['B', 8, 1], ['C', 3, 6]];
+// Mehrere Punkte nacheinander eintragen. Je Punkt drei Schritte: nach rechts, nach oben, Punkt.
+// Die bunten Pfeile stehen nur beim Punkt, der gerade dran ist. Fertige Punkte bleiben als Punkt stehen.
+function punkte(P, k, labs) {
+  const cur = k > 0 && k <= P.length * 3 ? Math.ceil(k / 3) - 1 : -1;
+  return P.map(([l, x, y], i) => {
+    const st = Math.max(0, Math.min(3, k - 3 * i));
+    if (i === cur) return eintragen(x, y, l, st).replace(lab(K(x, y), l), labs ? labs(i, x, y, l) : lab(K(x, y), l));
+    return st >= 3 ? dot(K(x, y), 9) + (labs ? labs(i, x, y, l) : lab(K(x, y), l)) : '';
+  }).join('');
+}
+// Schritte 1 bis 9: A, B und C eintragen. Schritt 10: verbinden.
 function dreieck(k) {
   let s = gitter() + achsen();
-  if (k >= 4) s += poly(DR.map(([, x, y]) => K(x, y)));
-  DR.forEach(([l, x, y], i) => { if (k >= i + 1) s += dot(K(x, y), 9) + lab(K(x, y), l, i === 2 ? 0 : (i ? 24 : -24), i === 2 ? -32 : 30); });
-  return s;
+  if (k >= 10) s += poly(DR.map(([, x, y]) => K(x, y)));
+  return s + punkte(DR, k, (i, x, y, l) => lab(K(x, y), l, i === 2 ? 0 : (i ? 24 : -24), i === 2 ? -32 : 30));
 }
+const RS = [['R', 2, 5], ['S', 5, 2]];
 
 const AXT = ['Die x-Achse geht nach rechts.', 'Auf ihr stehen die Zahlen in gleichen Abständen. Eine Einheit sind 1 cm, also zwei Kästchen.', 'Die y-Achse geht nach oben.', 'Auf ihr stehen die Zahlen genauso.', 'Wo sich die Achsen schneiden, ist der Ursprung O. Dort beginnen beide Achsen bei 0.'];
 const STEPS = [
@@ -284,12 +295,12 @@ const STEPS = [
   { t: 'Einen Punkt ablesen', rv: 2, fig: () => gitter() + achsen() + ablesen(7, 2, 'Q', sub),
     txt: () => sub >= 2 ? 'Zuerst steht immer der x-Wert, dann der y-Wert.' : 'Welche Koordinaten hat Q?',
     eq: () => sub >= 2 ? kp('Q', 7, 2) : sub >= 1 ? `Q(${kg('c1', 7)} | ?)` : '' },
-  { t: 'x und y nicht vertauschen', rv: 2, fig: () => gitter() + achsen() + (sub >= 1 ? eintragen(2, 5, 'R', 3) : '') + (sub >= 2 ? dot(K(5, 2), 9) + lab(K(5, 2), 'S') : ''),
-    txt: () => sub >= 2 ? 'Vertauscht man x und y, landet man an einer ganz anderen Stelle.' : 'Liegen R(2 | 5) und S(5 | 2) an derselben Stelle?',
-    eq: () => (sub >= 1 ? kp('R', 2, 5) : '') + (sub >= 2 ? ' &nbsp;&nbsp; ' + kp('S', 5, 2) : '') },
-  { t: 'Ein Dreieck zeichnen', rv: 4, fig: () => dreieck(sub),
-    txt: () => sub >= 4 ? 'Zum Schluss die drei Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen.',
-    eq: () => DR.slice(0, Math.min(sub, 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
+  { t: 'x und y nicht vertauschen', rv: 6, fig: () => gitter() + achsen() + punkte(RS, sub),
+    txt: () => sub >= 6 ? 'Vertauscht man x und y, landet man an einer ganz anderen Stelle.' : 'Liegen R(2 | 5) und S(5 | 2) an derselben Stelle?',
+    eq: () => RS.slice(0, Math.ceil(sub / 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
+  { t: 'Ein Dreieck zeichnen', rv: 10, fig: () => dreieck(sub),
+    txt: () => sub >= 10 ? 'Zum Schluss die drei Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen.',
+    eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
   { t: 'Zurück zur Schatzkarte', rv: 1, fig: () => karte(shown),
     txt: () => shown ? 'Der Schatz liegt bei 6 nach rechts und 4 nach oben.' : 'Mit einem Koordinatensystem können wir es genau sagen.',
     eq: () => shown ? kp('Schatz ', 6, 4) : '' }
