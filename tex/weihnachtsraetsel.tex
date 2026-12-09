@@ -1,0 +1,329 @@
+% !TeX program = xelatex
+\documentclass{article}
+\usepackage[a4paper,top=11mm,bottom=10mm,left=12.7mm,right=12.7mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\usepackage{ragged2e}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=3em
+\setmainfont{SourceSans3}[Path=fonts/, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold]
+\renewcommand\normalsize{\fontsize{13}{19}\selectfont}
+\newcommand\klein{\fontsize{11}{14}\selectfont}
+\definecolor{ink}{HTML}{1F1D1A}
+\definecolor{kopf}{HTML}{E6E6E6}
+\definecolor{gitter}{HTML}{B4B4B4}
+\newcommand\titel[1]{{\bfseries\fontsize{28}{30}\selectfont #1\par}\vspace{2.5mm}\hrule height 1.2pt\vspace{4mm}}
+\newcommand\aufgabe[2]{\par\noindent\begin{tikzpicture}[baseline=(n.base)]
+  \node[circle,fill=ink,text=white,minimum size=7mm,inner sep=0,font=\bfseries\fontsize{12}{12}\selectfont] (n) {#1};
+  \end{tikzpicture}\hspace{2.5mm}\textbf{#2}\par\vspace{2.5mm}}
+% Codekreis: Das Ergebnis daneben steht in der Codetabelle.
+\newcommand\code[1]{\tikz[baseline=(c.base)]\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] (c) {#1};}
+\newcommand\stern{\tikz[baseline=-0.6ex]{\node[circle,fill=ink,inner sep=0pt,minimum size=7mm]{};\node[star,star points=5,star point ratio=2.3,fill=white,inner sep=0pt,minimum size=4.4mm]{};}}
+\newcommand\kasten{\tikz[baseline=-0.5mm]\draw[line width=0.8pt,draw=ink] (0,-0.5mm) rectangle (3.8mm,3.3mm);}
+\newcommand\linie[1]{\tikz[baseline=0pt]\draw[line width=0.8pt,draw=ink] (0,-0.9mm) -- (#1,-0.9mm);}
+\newcommand\rest{\leaders\hrule height -0.62mm depth 0.9mm\hfill\null}
+\newcommand\idx[2]{#1\textsubscript{#2}}
+\AtBeginDocument{\normalsize\RaggedRight\color{ink}}
+\begin{document}
+\titel{Weihnachtsrätsel}
+Zu jedem Ergebnis mit Kreis wie \code{1} steht in der Codetabelle auf Seite 2 ein Buchstabe. Zusammen ergeben sie das Lösungswort.\par\vspace{3mm}
+\aufgabe{1}{Kreise den Fehler von Elfe Emil ein. Rechne richtig.}
+\noindent\begin{tikzpicture}[line width=1pt,draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,0) rectangle (184.6,-30);
+\node[anchor=north west,inner sep=0,font=\bfseries] at (0,0) {a)};
+\node[anchor=north west,inner sep=0,font=\bfseries] at (6,0) {Emils Rechnung};
+\node[anchor=north west,inner sep=0] at (6,-8) {4 · ($x$ + 5) = 4$x$ + 5};
+\node[anchor=north west,inner sep=0] at (6,-22) {Richtig: 4 · ($x$ + 5) = 4$x$ + \linie{14mm}\hspace{2mm}\code{1}};
+\node[anchor=north west,inner sep=0,font=\bfseries] at (96,0) {b)};
+\draw[line width=1pt] (100.0000,-16.0000) -- (144.0000,-16.0000);
+\draw[line width=1pt] (114.0000,-29.8564) -- (130.0000,-2.1436);
+\draw[line width=0.8pt] (128.0000,-16.0000) arc[start angle=0,end angle=60,radius=6];
+\node[font=\klein,inner sep=0] at (131.5263,-10.5000) {60°};
+\draw[line width=0.8pt] (124.2500,-12.1029) arc[start angle=60,end angle=180,radius=4.5];
+\node[font=\klein,inner sep=0] at (118.0000,-9.0718) {$\beta$};
+\node[anchor=north west,inner sep=0,font=\bfseries] at (150,0) {Emils Rechnung};
+\node[anchor=north west,inner sep=0] at (150,-8) {$\beta$ = 60°};
+\node[anchor=north west,inner sep=0] at (150,-22) {Richtig: $\beta$ = \linie{12mm}°\hspace{2mm}\code{2}};
+\end{tikzpicture}\par\vspace{5mm}
+\aufgabe{2}{Multipliziere aus oder klammere aus.}
+\noindent\makebox[92mm][l]{\textbf{a)}\hspace{2mm}3 · (2$x$ + 5) = 6$x$ + \linie{14mm}\hspace{2mm}\code{3}}\textbf{b)}\hspace{2mm}6$a$ + 18 = 6 · ($a$ + \linie{14mm})\hspace{2mm}\code{4}\par\vspace{5mm}
+\aufgabe{3}{Miss und berechne die Winkel.}
+\noindent\begin{tikzpicture}[line width=1pt,draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,2) rectangle (184.6,-73);
+\draw[line width=1.1pt,line join=round] (8,-66) -- (54,-66) -- (31.0000,-2.8080) -- cycle;
+\draw[line width=1pt] (27.0,-66) rectangle (35.0,-72);
+\node[star,star points=5,star point ratio=2.3,draw=ink,line width=0.7pt,inner sep=0,minimum size=6mm] at (31.00,0.79) {};
+\draw[line width=0.8pt] (15.0000,-66.0000) arc[start angle=0,end angle=70,radius=7];
+\node[font=\klein,inner sep=0] at (17.1745,-59.5759) {$\alpha$};
+\draw[line width=0.8pt] (51.6059,-59.4222) arc[start angle=110,end angle=180,radius=7];
+\node[font=\klein,inner sep=0] at (44.8255,-59.5759) {$\beta$};
+\draw[line width=0.8pt] (27.9218,-11.2653) arc[start angle=250,end angle=290,radius=9];
+\node[font=\klein,inner sep=0] at (31.0000,-15.8080) {$\gamma$};
+\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (58,-2) {\textbf{a)} Miss $\alpha$.\\[1mm]$\alpha$ = \linie{14mm}°\hspace{2mm}\code{5}};
+\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (58,-26) {\textbf{b)} $\beta$ ist so groß wie $\alpha$. Berechne $\gamma$.\\[1mm]$\gamma$ = \linie{14mm}°\hspace{2mm}\code{6}};
+\draw[line width=1.1pt,line join=round] (104.0000,-64.0000) -- (144.0000,-64.0000) -- (148.3412,-39.3798) -- (113.4967,-10.1418) -- cycle;
+\draw[line width=0.8pt] (110.0000,-64.0000) arc[start angle=0,end angle=80,radius=6];
+\node[font=\klein,inner sep=0] at (112.1201,-57.1865) {80°};
+\draw[line width=0.8pt] (145.0419,-58.0912) arc[start angle=80,end angle=180,radius=6];
+\node[font=\klein,inner sep=0] at (136.8008,-55.4203) {100°};
+\draw[line width=0.8pt] (144.5110,-36.1659) arc[start angle=140,end angle=260,radius=5];
+\node[font=\klein,inner sep=0] at (138.3805,-43.0052) {120°};
+\draw[line width=0.8pt] (112.2811,-17.0354) arc[start angle=260,end angle=320,radius=7];
+\node[font=\klein,inner sep=0] at (117.1221,-20.1025) {$\delta$};
+\node[anchor=north west,inner sep=0,align=left,text width=36mm] at (152,-14) {\textbf{c)} Berechne $\delta$.\\[1mm]$\delta$ = \linie{14mm}°\\[1mm]\code{7}};
+\end{tikzpicture}\par\vspace{4mm}
+\aufgabe{4}{$g$ und $h$ sind parallel. Berechne die Winkel.}
+\noindent\begin{tikzpicture}[line width=1pt,draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,2) rectangle (184.6,-62);
+\draw[line width=1pt] (6,-14) -- (104,-14) node[above left,inner sep=1pt] {$g$};
+\draw[line width=1pt] (6,-52) -- (104,-52) node[above left,inner sep=1pt] {$h$};
+\draw[line width=1pt] (19.0436,-60.4265) -- (68.9274,-0.9772);
+\node[anchor=west,inner sep=1.5pt] at (68.93,-0.98) {$f$};
+\draw[line width=0.8pt] (64.0000,-14.0000) arc[start angle=0,end angle=50,radius=6];
+\node[font=\klein,inner sep=0] at (67.5162,-9.5625) {$\alpha_1$};
+\draw[line width=0.8pt] (60.8925,-10.5528) arc[start angle=50,end angle=180,radius=4.5];
+\node[font=\klein,inner sep=0] at (54.4923,-6.4776) {$\beta_1$};
+\draw[line width=0.8pt] (32.1142,-52.0000) arc[start angle=0,end angle=50,radius=6];
+\node[font=\klein,inner sep=0] at (35.6304,-47.5625) {$\alpha_2$};
+\draw[line width=0.8pt] (23.2217,-55.4472) arc[start angle=230,end angle=360,radius=4.5];
+\node[font=\klein,inner sep=0] at (29.6219,-59.5224) {$\delta_2$};
+\node[anchor=north west,inner sep=0,align=left] at (116,-2) {$\alpha_1$ = 50°};
+\node[anchor=north west,inner sep=0,align=left] at (116,-12) {$\beta_1$ = \linie{14mm}°\hspace{2mm}\code{8}};
+\node[anchor=north west,inner sep=0,align=left] at (116,-22) {$\alpha_2$ = \linie{14mm}°\hspace{2mm}\code{9}};
+\node[anchor=north west,inner sep=0,align=left] at (116,-32) {$\delta_2$ = \linie{14mm}°\hspace{2mm}\code{10}};
+\end{tikzpicture}\par
+\newpage
+\aufgabe{5}{Konstruiere den Umkreis. Sein Mittelpunkt zeigt dir den Buchstaben.}
+\noindent\begin{tikzpicture}[line width=1pt,draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,1) rectangle (184.6,-114);
+\begin{scope}[shift={(8,-98)}]
+\draw[gitter,line width=0.35pt,step=5.0] (-5.0,-15.0) grid (105.0,95.0);
+\draw[-{Stealth[length=2mm]},line width=0.9pt] (-5.0,0) -- (106.0,0) node[below left,inner sep=1.5pt] {$x$};
+\draw[-{Stealth[length=2mm]},line width=0.9pt] (0,-15.0) -- (0,96.0) node[below left,inner sep=1.5pt] {$y$};
+\node[font=\klein,anchor=north east,inner sep=1pt] at (0,0) {0};
+\draw[line width=0.7pt] (10.0,0.8) -- (10.0,-0.8) node[below,font=\klein,inner sep=1pt] {1};
+\draw[line width=0.7pt] (20.0,0.8) -- (20.0,-0.8) node[below,font=\klein,inner sep=1pt] {2};
+\draw[line width=0.7pt] (30.0,0.8) -- (30.0,-0.8) node[below,font=\klein,inner sep=1pt] {3};
+\draw[line width=0.7pt] (40.0,0.8) -- (40.0,-0.8) node[below,font=\klein,inner sep=1pt] {4};
+\draw[line width=0.7pt] (50.0,0.8) -- (50.0,-0.8) node[below,font=\klein,inner sep=1pt] {5};
+\draw[line width=0.7pt] (60.0,0.8) -- (60.0,-0.8) node[below,font=\klein,inner sep=1pt] {6};
+\draw[line width=0.7pt] (70.0,0.8) -- (70.0,-0.8) node[below,font=\klein,inner sep=1pt] {7};
+\draw[line width=0.7pt] (80.0,0.8) -- (80.0,-0.8) node[below,font=\klein,inner sep=1pt] {8};
+\draw[line width=0.7pt] (90.0,0.8) -- (90.0,-0.8) node[below,font=\klein,inner sep=1pt] {9};
+\draw[line width=0.7pt] (100.0,0.8) -- (100.0,-0.8) node[below,font=\klein,inner sep=1pt] {10};
+\draw[line width=0.7pt] (0.8,10.0) -- (-0.8,10.0) node[left,font=\klein,inner sep=1pt] {1};
+\draw[line width=0.7pt] (0.8,20.0) -- (-0.8,20.0) node[left,font=\klein,inner sep=1pt] {2};
+\draw[line width=0.7pt] (0.8,30.0) -- (-0.8,30.0) node[left,font=\klein,inner sep=1pt] {3};
+\draw[line width=0.7pt] (0.8,40.0) -- (-0.8,40.0) node[left,font=\klein,inner sep=1pt] {4};
+\draw[line width=0.7pt] (0.8,50.0) -- (-0.8,50.0) node[left,font=\klein,inner sep=1pt] {5};
+\draw[line width=0.7pt] (0.8,60.0) -- (-0.8,60.0) node[left,font=\klein,inner sep=1pt] {6};
+\draw[line width=0.7pt] (0.8,70.0) -- (-0.8,70.0) node[left,font=\klein,inner sep=1pt] {7};
+\draw[line width=0.7pt] (0.8,80.0) -- (-0.8,80.0) node[left,font=\klein,inner sep=1pt] {8};
+\draw[line width=0.7pt] (0.8,90.0) -- (-0.8,90.0) node[left,font=\klein,inner sep=1pt] {9};
+\fill (30.0,20.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (30.0,20.0) {R};
+\fill (30.0,30.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (30.0,30.0) {O};
+\fill (30.0,40.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (30.0,40.0) {Z};
+\fill (30.0,50.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (30.0,50.0) {E};
+\fill (40.0,20.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (40.0,20.0) {T};
+\fill (40.0,30.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (40.0,30.0) {D};
+\fill (40.0,40.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (40.0,40.0) {F};
+\fill (40.0,50.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (40.0,50.0) {Q};
+\fill (50.0,10.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,10.0) {S};
+\fill (50.0,20.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,20.0) {P};
+\fill (50.0,30.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,30.0) {G};
+\fill (50.0,40.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,40.0) {M};
+\fill (50.0,50.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,50.0) {X};
+\fill (50.0,60.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (50.0,60.0) {Y};
+\fill (60.0,20.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (60.0,20.0) {L};
+\fill (60.0,30.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (60.0,30.0) {B};
+\fill (60.0,40.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (60.0,40.0) {V};
+\fill (60.0,50.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (60.0,50.0) {H};
+\fill (60.0,60.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (60.0,60.0) {C};
+\fill (70.0,20.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (70.0,20.0) {K};
+\fill (70.0,30.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (70.0,30.0) {U};
+\fill (70.0,40.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (70.0,40.0) {J};
+\fill (70.0,50.0) circle (0.45);
+\node[anchor=south east,inner sep=0.6pt,font=\bfseries\fontsize{9}{10}\selectfont] at (70.0,50.0) {W};
+\node[star,star points=5,star point ratio=2.3,draw=ink,line width=0.6pt,inner sep=0,minimum size=3.2mm] at (64.14,32.43) {};
+\draw[line width=1.1pt,line join=round] (10.0,10.0) -- (90.0,10.0) -- (80.0,80.0) -- cycle;
+\fill (10.0,10.0) circle (0.7);
+\node[anchor=north east,inner sep=1.5pt,font=\bfseries] at (10.0,10.0) {A};
+\fill (90.0,10.0) circle (0.7);
+\node[anchor=north west,inner sep=1.5pt,font=\bfseries] at (90.0,10.0) {B};
+\fill (80.0,80.0) circle (0.7);
+\node[anchor=south,inner sep=1.5pt,font=\bfseries] at (80.0,80.0) {C};
+\end{scope}
+\node[anchor=north west,inner sep=0,align=left,text width=58mm] at (126,-2) {Der Schatz ist von den Dörfern \textbf{A}, \textbf{B} und \textbf{C} gleich weit entfernt.\\[3mm]\textbf{a)} Konstruiere die Mittelsenkrechten der Seiten \textbf{AB} und \textbf{AC}.\\[3mm]\textbf{b)} Ihr Schnittpunkt ist der Mittelpunkt des Umkreises. Zeichne den Umkreis.\\[3mm]\textbf{c)} Der Schatz liegt beim Buchstaben\\[1mm]\linie{14mm}\hspace{2mm}\code{11}};
+\fill[ink] (129.5,-96.5) circle (3.5);
+\node[star,star points=5,star point ratio=2.3,fill=white,inner sep=0,minimum size=4.4mm] at (129.5,-96.5) {};
+\node[anchor=north west,inner sep=0,align=left,text width=48mm,font=\klein] at (135,-93.5) {\textbf{Für Schnelle:} Konstruiere auf der Karte den Inkreis. Wenn du genau arbeitest, liegt sein Mittelpunkt auf dem Stern.};
+\end{tikzpicture}\par\vspace{3mm}
+\aufgabe{6}{Wahr oder falsch? Kreuze an und begründe.}
+\noindent\begin{tabular}{@{}p{6mm}@{}p{178.6mm}@{}}\textbf{a)} & Scheitelwinkel sind zusammen immer 180° groß.\end{tabular}\par\vspace{0.5mm}
+\noindent\hspace*{6mm}\kasten~wahr\hspace{5mm}\kasten~falsch\hspace{4mm}\code{12}\hspace{6mm}Begründung:~\rest\par\vspace{3.5mm}
+\noindent\begin{tabular}{@{}p{6mm}@{}p{178.6mm}@{}}\textbf{b)} & Ein Dreieck kann zwei rechte Winkel haben.\end{tabular}\par\vspace{0.5mm}
+\noindent\hspace*{6mm}\kasten~wahr\hspace{5mm}\kasten~falsch\hspace{4mm}\code{13}\hspace{6mm}Begründung:~\rest\par\vspace{3.5mm}
+\noindent\begin{tabular}{@{}p{6mm}@{}p{178.6mm}@{}}\textbf{c)} & Für einen möglichst großen runden Tisch aus einer dreieckigen Platte braucht man den Inkreis.\end{tabular}\par\vspace{0.5mm}
+\noindent\hspace*{6mm}\kasten~wahr\hspace{5mm}\kasten~falsch\hspace{4mm}\code{14}\hspace{6mm}Begründung:~\rest\par\vspace{3.5mm}
+\vspace{1mm}\noindent\textbf{Codetabelle}\par\vspace{2mm}
+\noindent\begin{tikzpicture}[draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,1) rectangle (184.6,-32);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (3.0,-5) {1};
+\node[font=\klein] at (12.25,-2.6) {5};
+\node[font=\bfseries\klein] at (12.25,-7.6) {R};
+\node[font=\klein] at (20.75,-2.6) {20};
+\node[font=\bfseries\klein] at (20.75,-7.6) {W};
+\node[font=\klein] at (29.25,-2.6) {9};
+\node[font=\bfseries\klein] at (29.25,-7.6) {K};
+\draw[gitter,line width=0.5pt] (7.0,-5) -- (33.5,-5);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (40.1,-5) {2};
+\node[font=\klein] at (49.35,-2.6) {60};
+\node[font=\bfseries\klein] at (49.35,-7.6) {L};
+\node[font=\klein] at (57.85,-2.6) {120};
+\node[font=\bfseries\klein] at (57.85,-7.6) {E};
+\node[font=\klein] at (66.35,-2.6) {300};
+\node[font=\bfseries\klein] at (66.35,-7.6) {U};
+\draw[gitter,line width=0.5pt] (44.1,-5) -- (70.6,-5);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (77.2,-5) {3};
+\node[font=\klein] at (86.45,-2.6) {5};
+\node[font=\bfseries\klein] at (86.45,-7.6) {D};
+\node[font=\klein] at (94.95,-2.6) {8};
+\node[font=\bfseries\klein] at (94.95,-7.6) {O};
+\node[font=\klein] at (103.45,-2.6) {15};
+\node[font=\bfseries\klein] at (103.45,-7.6) {I};
+\draw[gitter,line width=0.5pt] (81.2,-5) -- (107.7,-5);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (114.30000000000001,-5) {4};
+\node[font=\klein] at (123.55000000000001,-2.6) {18};
+\node[font=\bfseries\klein] at (123.55000000000001,-7.6) {P};
+\node[font=\klein] at (132.05,-2.6) {3};
+\node[font=\bfseries\klein] at (132.05,-7.6) {H};
+\node[font=\klein] at (140.55,-2.6) {12};
+\node[font=\bfseries\klein] at (140.55,-7.6) {G};
+\draw[gitter,line width=0.5pt] (118.30000000000001,-5) -- (144.8,-5);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (151.4,-5) {5};
+\node[font=\klein] at (160.65,-2.6) {110};
+\node[font=\bfseries\klein] at (160.65,-7.6) {R};
+\node[font=\klein] at (169.15,-2.6) {70};
+\node[font=\bfseries\klein] at (169.15,-7.6) {N};
+\node[font=\klein] at (177.65,-2.6) {20};
+\node[font=\bfseries\klein] at (177.65,-7.6) {Z};
+\draw[gitter,line width=0.5pt] (155.4,-5) -- (181.9,-5);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (3.0,-16) {6};
+\node[font=\klein] at (12.25,-13.6) {40};
+\node[font=\bfseries\klein] at (12.25,-18.6) {A};
+\node[font=\klein] at (20.75,-13.6) {110};
+\node[font=\bfseries\klein] at (20.75,-18.6) {E};
+\node[font=\klein] at (29.25,-13.6) {50};
+\node[font=\bfseries\klein] at (29.25,-18.6) {U};
+\draw[gitter,line width=0.5pt] (7.0,-16) -- (33.5,-16);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (40.1,-16) {7};
+\node[font=\klein] at (49.35,-13.6) {120};
+\node[font=\bfseries\klein] at (49.35,-18.6) {B};
+\node[font=\klein] at (57.85,-13.6) {240};
+\node[font=\bfseries\klein] at (57.85,-18.6) {F};
+\node[font=\klein] at (66.35,-13.6) {60};
+\node[font=\bfseries\klein] at (66.35,-18.6) {C};
+\draw[gitter,line width=0.5pt] (44.1,-16) -- (70.6,-16);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (77.2,-16) {8};
+\node[font=\klein] at (86.45,-13.6) {50};
+\node[font=\bfseries\klein] at (86.45,-18.6) {O};
+\node[font=\klein] at (94.95,-13.6) {230};
+\node[font=\bfseries\klein] at (94.95,-18.6) {K};
+\node[font=\klein] at (103.45,-13.6) {130};
+\node[font=\bfseries\klein] at (103.45,-18.6) {H};
+\draw[gitter,line width=0.5pt] (81.2,-16) -- (107.7,-16);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (114.30000000000001,-16) {9};
+\node[font=\klein] at (123.55000000000001,-13.6) {50};
+\node[font=\bfseries\klein] at (123.55000000000001,-18.6) {T};
+\node[font=\klein] at (132.05,-13.6) {130};
+\node[font=\bfseries\klein] at (132.05,-18.6) {R};
+\draw[gitter,line width=0.5pt] (118.30000000000001,-16) -- (136.3,-16);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (151.4,-16) {10};
+\node[font=\klein] at (160.65,-13.6) {50};
+\node[font=\bfseries\klein] at (160.65,-18.6) {L};
+\node[font=\klein] at (169.15,-13.6) {130};
+\node[font=\bfseries\klein] at (169.15,-18.6) {S};
+\draw[gitter,line width=0.5pt] (155.4,-16) -- (173.4,-16);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (3.0,-27) {11};
+\node[anchor=west,align=left,font=\klein] at (7.0,-27) {Buchstabe von\\der Karte};
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (40.1,-27) {12};
+\node[font=\klein] at (50.85,-24.6) {wahr};
+\node[font=\bfseries\klein] at (50.85,-29.6) {P};
+\node[font=\klein] at (62.35,-24.6) {falsch};
+\node[font=\bfseries\klein] at (62.35,-29.6) {A};
+\draw[gitter,line width=0.5pt] (44.1,-27) -- (68.1,-27);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (77.2,-27) {13};
+\node[font=\klein] at (87.95,-24.6) {wahr};
+\node[font=\bfseries\klein] at (87.95,-29.6) {E};
+\node[font=\klein] at (99.45,-24.6) {falsch};
+\node[font=\bfseries\klein] at (99.45,-29.6) {N};
+\draw[gitter,line width=0.5pt] (81.2,-27) -- (105.2,-27);
+\node[circle,draw=ink,line width=0.9pt,inner sep=0,minimum size=5.6mm,font=\bfseries\fontsize{10}{10}\selectfont] at (114.30000000000001,-27) {14};
+\node[font=\klein] at (125.05000000000001,-24.6) {wahr};
+\node[font=\bfseries\klein] at (125.05000000000001,-29.6) {N};
+\node[font=\klein] at (136.55,-24.6) {falsch};
+\node[font=\bfseries\klein] at (136.55,-29.6) {D};
+\draw[gitter,line width=0.5pt] (118.30000000000001,-27) -- (142.3,-27);
+\end{tikzpicture}\par\vspace{2mm}
+\noindent\begin{tikzpicture}[draw=ink,x=1mm,y=1mm]
+\useasboundingbox (0,0) rectangle (184.6,-14);
+\node[anchor=west,font=\bfseries] at (0,-5) {Lösungswort};
+\draw[line width=1pt] (37,0) rectangle (45,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (41,-12.5) {1};
+\draw[line width=1pt] (45.6,0) rectangle (53.6,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (49.6,-12.5) {2};
+\draw[line width=1pt] (54.2,0) rectangle (62.2,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (58.2,-12.5) {3};
+\draw[line width=1pt] (62.800000000000004,0) rectangle (70.80000000000001,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (66.80000000000001,-12.5) {4};
+\draw[line width=1pt] (71.4,0) rectangle (79.4,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (75.4,-12.5) {5};
+\draw[line width=1pt] (80.0,0) rectangle (88.0,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (84.0,-12.5) {6};
+\draw[line width=1pt] (88.6,0) rectangle (96.6,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (92.6,-12.5) {7};
+\draw[line width=1pt] (97.19999999999999,0) rectangle (105.19999999999999,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (101.19999999999999,-12.5) {8};
+\draw[line width=1pt] (105.79999999999998,0) rectangle (113.79999999999998,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (109.79999999999998,-12.5) {9};
+\draw[line width=1pt] (114.39999999999998,0) rectangle (122.39999999999998,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (118.39999999999998,-12.5) {10};
+\draw[line width=1pt] (122.99999999999997,0) rectangle (130.99999999999997,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (126.99999999999997,-12.5) {11};
+\draw[line width=1pt] (131.59999999999997,0) rectangle (139.59999999999997,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (135.59999999999997,-12.5) {12};
+\draw[line width=1pt] (140.19999999999996,0) rectangle (148.19999999999996,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (144.19999999999996,-12.5) {13};
+\draw[line width=1pt] (148.79999999999995,0) rectangle (156.79999999999995,-10);
+\node[font=\fontsize{8}{8}\selectfont] at (152.79999999999995,-12.5) {14};
+\end{tikzpicture}\par
+\end{document}

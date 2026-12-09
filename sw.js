@@ -1,5 +1,5 @@
 // Eigener Cache-Präfix, damit andere Werkzeuge unter derselben Adresse unberührt bleiben.
-const CACHE = 'plenum-baa790b6';
+const CACHE = 'plenum-78081099';
 // Alles, was beim ersten Aufruf in den Speicher kommt.
 const FILES = [
   './',
@@ -44,7 +44,12 @@ const FILES = [
   './umkreis-inkreis.html',
   './wiederholung.html',
   './winkel-zeichnen.html',
-  './winkelsumme.html'
+  './winkelsumme.html',
+  './ab/weihnachtsraetsel.pdf',
+  './ab/weihnachtsraetsel.svg',
+  './ab/weihnachtsraetsel-2.svg',
+  './ab/weihnachtsraetsel-loesung.pdf',
+  './ab/weihnachtsraetsel-loesung.svg'
 ];
 
 // 'reload' umgeht den Browser-Zwischenspeicher, damit wirklich die neue Fassung im Speicher landet.
