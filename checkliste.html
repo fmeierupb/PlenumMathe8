@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mathe 8">
+<meta name="theme-color" content="#0f766e">
+<title>Checkliste aufbauen</title>
+<style>
+:root{--bg:#fbfaf6;--fg:#161a22;--mut:#9aa0ad;--line:#d9d7cf;--c1:#2563eb;--c2:#f08a00;--c3:#12a150;--btn:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--fg:#f0f2f6;--mut:#7d8596;--line:#343b48;--c1:#5b9bff;--c2:#ffad33;--c3:#3ddc84;--btn:#1f242d}}
+:root[data-theme=dark]{--bg:#12151b;--fg:#f0f2f6;--mut:#7d8596;--line:#343b48;--c1:#5b9bff;--c2:#ffad33;--c3:#3ddc84;--btn:#1f242d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;padding:12px 16px calc(12px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+h1{margin:0;font-size:clamp(26px,4.2vw,52px);line-height:1.15;min-height:1.2em}
+#fig{flex:1;min-height:0;width:100%;touch-action:none;margin-top:8px}
+footer{display:flex;gap:10px;align-items:center;margin-top:10px}
+#extras{display:flex;gap:10px;margin:0 auto}
+button{font:inherit;font-size:clamp(24px,2.2vw,28px);color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.3}
+#menu{font:inherit;font-size:clamp(24px,2.2vw,28px);color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:12px 18px;text-decoration:none}
+#fs svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+#fs .fo,html.fs #fs .fi{display:none}
+html.fs #fs .fo{display:inline}
+#cnt{color:var(--mut);font-size:clamp(24px,2.2vw,28px);min-width:3.5em;text-align:center}
+#next{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700;margin-left:auto}
+footer{flex-wrap:wrap;row-gap:8px}
+#extras{flex-wrap:wrap;justify-content:center}
+#extras:empty{display:none}
+/* Handy hochkant: Zusatzknöpfe in eine eigene Zeile, Zurück nur als Pfeil. Was trotzdem nicht passt, bricht um, statt aus dem Bild zu rutschen. */
+@media (max-width:700px){#extras{order:9;flex-basis:100%;margin:0}#next{margin-left:auto}footer{gap:8px}button,#menu{padding:10px 12px}#cnt{min-width:0}}
+@media (max-width:420px){#prev .lbl{display:none}}
+svg .tx{fill:var(--fg);font:500 30px system-ui,sans-serif}
+svg .tb{fill:var(--fg);font:700 34px system-ui,sans-serif}
+svg .ts{fill:var(--mut);font:600 26px system-ui,sans-serif}
+svg .kc1{fill:var(--c1)}svg .kc2{fill:var(--c2)}svg .kc3{fill:var(--c3)}svg .kcr{fill:#d81e1e}
+svg .ln{stroke:var(--fg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg .thin{stroke:var(--fg);stroke-width:2.5;fill:none}
+svg .ax{stroke:var(--fg);stroke-width:2.5}
+svg .ah{fill:var(--fg)}
+svg .kn{stroke:var(--c1);stroke-width:3;stroke-linecap:round}
+svg .kd{stroke:var(--c1);stroke-width:3;stroke-dasharray:10 7}
+svg .kr{stroke:var(--c3);stroke-width:4;fill:none}
+svg .pt{fill:var(--fg)}
+svg .wd{stroke:none}
+svg .c1{fill:var(--c1);opacity:.62}
+svg .c2{fill:var(--c2);opacity:.62}
+svg .c3{fill:var(--c3);opacity:.62}
+svg .cr{fill:#d81e1e;opacity:.62}
+svg .ph{fill:var(--line);opacity:.35}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<svg id="fig" viewBox="0 0 1000 680" xmlns="http://www.w3.org/2000/svg"></svg>
+
+<footer>
+  <a id="menu" href="./">Menü</a><button id="fs" aria-label="Vollbild" title="Vollbild (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fi" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fo" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="prev" aria-label="Zurück">‹<span class="lbl"> Zurück</span></button><span id="cnt"></span>
+  <div id="extras"></div>
+  <button id="next">Weiter ›</button>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rad = d => d * Math.PI / 180;
+const P = (x, y) => ({ x, y });
+const f = n => n.toFixed(1);
+// Bildfläche aller Folien
+const VW = 1000, VH = 680;
+// Punkt im Abstand r unter dem Winkel w (mathematisch, 0° nach rechts, gegen den Uhrzeigersinn) von c aus
+const pol = (r, w, c) => P(c.x + r * Math.cos(rad(w)), c.y - r * Math.sin(rad(w)));
+const seg = (p, q, c = 'ln') => `<line class="${c}" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}"/>`;
+const dot = (p, r = 7) => `<circle class="pt" cx="${f(p.x)}" cy="${f(p.y)}" r="${r}"/>`;
+const circ = (m, r, c) => `<circle class="${c}" cx="${f(m.x)}" cy="${f(m.y)}" r="${f(r)}"/>`;
+const poly = (ps, c = 'ln') => `<polygon class="${c}" points="${ps.map(p => f(p.x) + ',' + f(p.y)).join(' ')}"/>`;
+const lab = (p, s, c = 'tx', a = 'middle') => `<text class="${c}" x="${f(p.x)}" y="${f(p.y)}" text-anchor="${a}" dominant-baseline="central">${fmt(s)}</text>`;
+// Winkelfläche gegen den Uhrzeigersinn von a1 nach a2, Beschriftung auf der Winkelhalbierenden im Abstand lr
+function wedge(c, a1, a2, r, cls, label, lr) {
+  const d = ((a2 - a1) % 360 + 360) % 360, p1 = pol(r, a1, c), p2 = pol(r, a1 + d, c);
+  let s = `<path class="wd ${cls}" d="M${f(c.x)} ${f(c.y)}L${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 ${d > 180 ? 1 : 0} 0 ${f(p2.x)} ${f(p2.y)}Z"/>`;
+  if (label) s += lab(pol(lr || r + 30, a1 + d / 2, c), label);
+  return s;
+}
+// Rechter Winkel an der Ecke v zwischen den Richtungen w1 und w2
+const rw = (v, w1, w2, a = 18) => { const p = pol(a, w1, v), q = pol(a, w2, v), m = P(p.x + q.x - v.x, p.y + q.y - v.y);
+  return `<polyline class="thin" points="${f(p.x)},${f(p.y)} ${f(m.x)},${f(m.y)} ${f(q.x)},${f(q.y)}"/>`; };
+
+// Text: *x* kursiv, [c1:α] in der Farbe des Winkelbogens, ~ ist ein geschütztes Leerzeichen.
+const fmt = s => String(s).replace(/\*([^*]+)\*/g, '<tspan font-style="italic">$1</tspan>')
+  .replace(/\[(c1|c2|c3|cr):([^\]]+)\]/g, '<tspan class="k$1">$2</tspan>').replace(/~/g, ' ');
+const plain = s => String(s).replace(/\*|\[(c1|c2|c3|cr):|\]/g, '').replace(/~/g, ' ');
+// Absatz mit Zeilenumbruch in der Breite w. Liefert die Zeichnung und die Höhe.
+function para(s, x, y, w, fs = 30, cls = 'tx') {
+  const words = s.split(' '), cw = fs * 0.49, lines = [];
+  let cur = [];
+  for (const wd of words) {
+    const t = [...cur, wd].map(plain).join(' ');
+    if (cur.length && t.length * cw > w) { lines.push(cur); cur = [wd]; } else cur.push(wd);
+  }
+  if (cur.length) lines.push(cur);
+  const lh = fs * 1.16;
+  return { svg: lines.map((l, i) => `<text class="${cls}" style="font-size:${fs}px" x="${x}" y="${f(y + fs * 0.85 + i * lh)}">${l.map(fmt).join(' ')}</text>`).join(''), h: lines.length * lh };
+}
+const txt = (s, x, y, w, fs, cls) => para(s, x, y, w, fs, cls).svg;
+const dirOf = (c, p) => (Math.atan2(-(p.y - c.y), p.x - c.x) * 180 / Math.PI + 360) % 360;
+// Innenwinkel an der Ecke v zwischen den Strahlen zu p und q
+function inner(v, p, q, r, cls, label, lr) {
+  let a1 = dirOf(v, p), a2 = dirOf(v, q);
+  if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1];
+  return wedge(v, a1, a2, r, cls, label, lr);
+}
+// Ein Element der Folie: Kasten zum Antippen, Zeichnung, wenn aufgedeckt
+const it = (box, draw, ph = true) => ({ box, draw, ph });
+const tx = (s, x, y, w, fs = 30, h, cls) => it([x, y, w, h || para(s, x, y, w, fs).h + 6], () => txt(s, x, y, w, fs, cls));
+
+// Kopf jeder Folie: Ich-kann-Satz und Infoseite
+const kopf = (satz, seite) => [tx(satz, 0, 0, VW, 34, 90, 'tb'), tx('Infoseite S. ' + seite, 0, 98, 330, 32, 44)];
+
+// ---------- 1 Klammern ----------
+const Z1 = [...kopf('Ich kann Klammern ausmultiplizieren und gemeinsame Faktoren ausklammern.', 14),
+  tx('Multipliziere aus.', 0, 175, 600, 40),
+  tx('a)~3~·~(*x*~+~4)', 40, 240, 380, 44),
+  tx('b)~2~·~(5*a*~−~3)', 40, 315, 380, 44),
+  tx('Klammere aus.', 0, 420, 600, 40),
+  tx('c)~6*x*~+~9', 40, 485, 380, 44),
+  tx('d)~10*a*~−~15*b*', 40, 560, 380, 44),
+  tx('=~3*x*~+~12', 440, 240, 520, 44),
+  tx('=~10*a*~−~6', 440, 315, 520, 44),
+  tx('=~3~·~(2*x*~+~3)', 440, 485, 520, 44),
+  tx('=~5~·~(2*a*~−~3*b*)', 440, 560, 520, 44)];
+
+// ---------- 2 Geraden und Winkel ----------
+const V2a = P(30, 520), V2b = P(520, 575);
+const Z2 = [...kopf('Ich kann parallele und senkrechte Geraden zeichnen und Winkel messen und zeichnen.', 46),
+  it([0, 160, 320, 390], () => txt('a) Miss den Winkel [c1:α].', 0, 160, 320) + wedge(V2a, 0, 50, 70, 'c1', '[c1:α]', 105) + seg(V2a, pol(280, 0, V2a)) + seg(V2a, pol(280, 50, V2a)) + dot(V2a)),
+  tx('b) Zeichne einen Winkel von~130°.', 340, 160, 320),
+  tx('c) Zeichne eine Gerade *g*, dazu eine Parallele *h* und eine Senkrechte~*j*.', 680, 160, 320),
+  tx('[c1:α]~=~[c1:50°]', 0, 580, 320, 34),
+  it([340, 300, 320, 330], () => wedge(V2b, 0, 130, 60, 'c1', '[c1:130°]', 100) + seg(V2b, pol(130, 0, V2b)) + seg(V2b, pol(230, 130, V2b)) + dot(V2b)),
+  it([680, 340, 320, 300], () => seg(P(690, 440), P(1000, 440)) + seg(P(690, 560), P(1000, 560)) + seg(P(850, 360), P(850, 630)) + rw(P(850, 440), 0, 90)
+    + lab(P(985, 418), '*g*') + lab(P(985, 538), '*h*') + lab(P(872, 375), '*j*'))];
+
+// ---------- 3 Winkel an Geradenkreuzungen ----------
+const S3 = P(240, 375), S1 = P(780, 330), S2 = pol(110 / Math.sin(rad(70)), 250, S1);
+const Z3 = [...kopf('Ich kann Nebenwinkel, Scheitelwinkel, Stufenwinkel und Wechselwinkel erkennen und berechnen.', 48),
+  it([0, 155, 480, 335], () => txt('a) Es ist [c1:α]~=~[c1:40°]. Berechne [c2:β], [c3:γ] und~[cr:δ].', 0, 155, 480)
+    + wedge(S3, 0, 40, 62, 'c1', '[c1:α]', 92) + wedge(S3, 40, 180, 46, 'c2', '[c2:β]', 76) + wedge(S3, 180, 220, 62, 'c3', '[c3:γ]', 92) + wedge(S3, 220, 360, 46, 'cr', '[cr:δ]', 76)
+    + seg(pol(210, 180, S3), pol(210, 0, S3)) + seg(pol(165, 220, S3), pol(165, 40, S3))),
+  it([520, 155, 480, 335], () => txt('b) *g* und *h* sind parallel, [c1:α₁]~=~[c1:70°]. Berechne [c1:α₂], [c2:β₂] und~[c3:γ₂]. Begründe.', 520, 155, 480)
+    + wedge(S1, 0, 70, 44, 'c1', '[c1:α₁]', 76) + wedge(S2, 0, 70, 44, 'c1', '[c1:α₂]', 76) + wedge(S2, 70, 180, 34, 'c2', '[c2:β₂]', 66) + wedge(S2, 180, 250, 44, 'c3', '[c3:γ₂]', 76)
+    + seg(P(540, S1.y), P(1000, S1.y)) + seg(P(540, S2.y), P(1000, S2.y)) + seg(pol(50, 70, S1), pol(60, 250, S2))
+    + lab(P(985, S1.y - 22), '*g*') + lab(P(985, S2.y - 22), '*h*') + lab(add(pol(60, 250, S2), P(24, 0)), '*f*')),
+  tx('[c2:β]~=~[c2:140°] (Nebenwinkel zu~[c1:α])', 0, 505, 480, 30),
+  tx('[c3:γ]~=~[c3:40°] (Scheitelwinkel zu~[c1:α])', 0, 550, 480, 30),
+  tx('[cr:δ]~=~[cr:140°] (Scheitelwinkel zu~[c2:β])', 0, 595, 480, 30),
+  tx('[c1:α₂]~=~[c1:70°] (Stufenwinkel zu~[c1:α₁])', 520, 505, 480, 30),
+  tx('[c2:β₂]~=~[c2:110°] (Nebenwinkel zu~[c1:α₂])', 520, 550, 480, 30),
+  tx('[c3:γ₂]~=~[c3:70°] (Wechselwinkel zu~[c1:α₁])', 520, 595, 480, 30)];
+
+// ---------- 4 Winkelsumme ----------
+// Figuren unten in ihrer Spalte, y nach oben gerechnet
+const fig4 = (x0, pts, w, h) => pts.map(p => P(x0 + (320 - w) / 2 + p[0], 590 - p[1]));
+const T4 = fig4(0, [[0, 0], [240, 0], [167.4, 199.5]], 240, 200);
+const Q4 = fig4(340, [[0, 0], [230, 0], [265.4, 200.3], [28.1, 158.5]], 265, 200);
+const R4 = fig4(680, [[0, 0], [300, 0], [150, 125.9]], 300, 126);
+const Z4 = [...kopf('Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.', 52),
+  it([0, 160, 320, 445], () => txt('a) Im Dreieck *ABC* ist [c1:α]~=~[c1:50°] und [c2:β]~=~[c2:70°]. Berechne~[c3:γ].', 0, 160, 320, 28)
+    + inner(T4[0], T4[1], T4[2], 46, 'c1', '[c1:50°]', 84) + inner(T4[1], T4[0], T4[2], 46, 'c2', '[c2:70°]', 80) + inner(T4[2], T4[0], T4[1], 46, 'c3', '[c3:?]', 78) + poly(T4)),
+  it([340, 160, 320, 445], () => txt('b) Im Viereck *ABCD* ist [c1:α]~=~[c1:80°], [c2:β]~=~[c2:100°] und [c3:γ]~=~[c3:70°]. Berechne~[cr:δ].', 340, 160, 320, 28)
+    + inner(Q4[0], Q4[3], Q4[1], 40, 'c1', '[c1:80°]', 76) + inner(Q4[1], Q4[0], Q4[2], 40, 'c2', '[c2:100°]', 74) + inner(Q4[2], Q4[1], Q4[3], 40, 'c3', '[c3:70°]', 82) + inner(Q4[3], Q4[2], Q4[0], 40, 'cr', '[cr:?]', 70) + poly(Q4)),
+  it([680, 160, 320, 445], () => txt('c) Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?', 680, 160, 320, 28)
+    + inner(R4[0], R4[1], R4[2], 50, 'c1', '[c1:40°]', 96) + inner(R4[1], R4[0], R4[2], 50, 'c2', '[c2:40°]', 96) + inner(R4[2], R4[0], R4[1], 40, 'c3', '[c3:?]', 70) + poly(R4)),
+  tx('[c3:γ]~=~180°~−~[c1:50°]~−~[c2:70°] =~[c3:60°]', 0, 610, 320, 28, 66),
+  tx('[cr:δ]~=~360°~−~[c1:80°]~−~[c2:100°] −~[c3:70°]~=~[cr:110°]', 340, 610, 320, 28, 66),
+  tx('180°~−~[c1:40°]~−~[c2:40°]~=~[c3:100°]', 680, 610, 320, 28, 66)];
+
+// ---------- Koordinatensystem für 5 und 6 ----------
+function ks(o, u, nx, ny) {
+  const k = (x, y) => P(o.x + x * u, o.y - y * u);
+  let s = seg(k(-0.3, 0), k(nx + 0.5, 0), 'ax') + seg(k(0, -0.3), k(0, ny + 0.5), 'ax');
+  s += `<path class="ah" d="M${f(k(nx + 0.5, 0).x + 14)} ${f(o.y)}l-18 -8v16z"/><path class="ah" d="M${f(o.x)} ${f(k(0, ny + 0.5).y - 14)}l-8 18h16z"/>`;
+  for (let i = 1; i <= nx; i++) s += seg(k(i, 0.1), k(i, -0.1), 'thin') + lab(P(k(i, 0).x, o.y + 22), i, 'ts');
+  for (let j = 1; j <= ny; j++) s += seg(k(0.1, j), k(-0.1, j), 'thin') + lab(P(o.x - 20, k(0, j).y), j, 'ts');
+  return s + lab(P(o.x - 18, o.y + 20), 0, 'ts') + lab(P(k(nx + 0.5, 0).x + 4, o.y + 26), '*x*') + lab(P(o.x + 24, k(0, ny + 0.5).y), '*y*');
+}
+const sub = (a, b) => P(a.x - b.x, a.y - b.y), add = (a, b) => P(a.x + b.x, a.y + b.y), mul = (a, t) => P(a.x * t, a.y * t);
+const len = a => Math.hypot(a.x, a.y), unit = a => mul(a, 1 / len(a));
+// Ecke mit Name außen
+const ecke = (p, m, s) => dot(p) + lab(add(p, mul(unit(sub(p, m)), 28)), '*' + s + '*');
+
+// Name eines Punktes in die größte Lücke zwischen den Linien, die durch ihn gehen
+function luecke(m, pts, name) {
+  const ws = pts.map(q => (Math.atan2(-(q.y - m.y), q.x - m.x) * 180 / Math.PI + 360) % 360).sort((a, b) => a - b);
+  let best = 0, at = 0;
+  ws.forEach((w, i) => { const n = i + 1 < ws.length ? ws[i + 1] : ws[0] + 360, g = n - w; if (g > best) { best = g; at = w + g / 2; } });
+  return lab(pol(34, at, m), '*' + name + '*');
+}
+// Linke Spalte von oben nach unten: Aufgaben und ihre Lösungen untereinander
+function spalte(y, w, liste) {
+  const o = {};
+  liste.forEach(([k, s, gap]) => { y += gap; const h = para(s, 0, y, w, 28).h; o[k] = { s, y, h }; y += h; });
+  return o;
+}
+const kopfH = satz => para(satz, 0, 0, VW, 34).h;
+const kopf2 = (satz, seite) => { const h = kopfH(satz); return [tx(satz, 0, 0, VW, 34, h + 4, 'tb'), tx('Infoseite S. ' + seite, 0, h + 10, 330, 32, 44)]; };
+// 5: Umkreis
+const O5 = P(600, 625), U5u = 42, K5 = (x, y) => P(O5.x + x * U5u, O5.y - y * U5u);
+const A5 = K5(2, 2), B5 = K5(8, 3), C5 = K5(4, 8), M5 = P((A5.x + B5.x + C5.x) / 3, (A5.y + B5.y + C5.y) / 3);
+const U5 = K5(4.676, 4.441), R5 = 3.6225 * U5u;
+// Mittelsenkrechte einer Seite: durch die Mitte, über U hinaus verlängert. Der rechte Winkel zeigt ins Dreieck.
+const ms = (p, q) => { const m = mul(add(p, q), 0.5), d = unit(sub(U5, m)), dl = len(sub(U5, m));
+  const w = Math.atan2(-(q.y - p.y), q.x - p.x) * 180 / Math.PI, wi = Math.atan2(-d.y, d.x) * 180 / Math.PI;
+  return seg(sub(m, mul(d, 36)), add(m, mul(d, dl + 44)), 'kn') + rw(m, w, wi, 13); };
+const ms5 = [[A5, B5], [B5, C5], [C5, A5]].map(([p, q]) => mul(add(p, q), 0.5));
+const SATZ5 = 'Ich kann die Mittelsenkrechte und den Umkreis konstruieren.';
+const L5 = spalte(kopfH(SATZ5) + 62, 520, [
+  ['a', 'a) Zeichne eine Strecke *A̅B̅* mit 6~cm. Konstruiere die Mittelsenkrechte.', 0],
+  ['al', 'Die Mittelsenkrechte schneidet *A̅B̅* bei 3~cm im rechten Winkel.', 4],
+  ['b', 'b) Trage das Dreieck *A*(2~|~2), *B*(8~|~3), *C*(4~|~8) in das Koordinatensystem ein. Konstruiere den Umkreis.', 16],
+  ['bl', '*U*(4,7~|~4,4), Radius etwa 3,6~cm', 4],
+  ['c', 'c) Ein Funkmast soll von drei Dörfern gleich weit entfernt sein. Welchen Punkt im Dreieck der Dörfer suchst du? Wie findest du ihn?', 16],
+  ['cl', 'Den Umkreismittelpunkt, er ist der Schnittpunkt der Mittelsenkrechten.', 4]]);
+const lt = k => tx(L5[k].s, 0, L5[k].y, 520, 28, L5[k].h + 4);
+const Z5 = [...kopf2(SATZ5, 56), lt('a'),
+  it([0, L5.b.y, 520, L5.b.h + 4], () => txt(L5.b.s, 0, L5.b.y, 520, 28) + ks(O5, U5u, 9, 9)),
+  lt('c'), lt('al'),
+  it([570, 230, 430, 420], () => poly([A5, B5, C5]) + ecke(A5, M5, 'A') + ecke(B5, M5, 'B') + ecke(C5, M5, 'C')),
+  it([570, 230, 430, 420], () => ms(A5, B5) + ms(B5, C5) + ms(C5, A5) + circ(U5, R5, 'kr') + dot(U5) + luecke(U5, [...ms5, ...ms5.map(m => add(U5, sub(U5, m)))], 'U'), false),
+  lt('bl'), lt('cl')];
+
+// 6: Inkreis
+const O6 = P(600, 615), U6u = 42, K6 = (x, y) => P(O6.x + x * U6u, O6.y - y * U6u);
+const D6 = K6(1, 1), E6 = K6(9, 1), F6 = K6(4, 6), M6 = P((D6.x + E6.x + F6.x) / 3, (D6.y + E6.y + F6.y) / 3);
+const W6 = K6(4.380, 2.914), R6 = 1.9137 * U6u, L6 = K6(4.380, 1);
+const wh = p => seg(p, add(W6, mul(unit(sub(W6, p)), 30)), 'kn');
+const SATZ6 = 'Ich kann die Winkelhalbierende und den Inkreis konstruieren.';
+const L6s = spalte(kopfH(SATZ6) + 62, 520, [
+  ['a', 'a) Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.', 0],
+  ['al', 'Die Winkelhalbierende teilt den Winkel in zweimal 40°.', 4],
+  ['b', 'b) Trage das Dreieck *D*(1~|~1), *E*(9~|~1), *F*(4~|~6) in das Koordinatensystem ein. Konstruiere den Inkreis.', 16],
+  ['bl', '*W*(4,4~|~2,9), Radius etwa 1,9~cm', 4],
+  ['c', 'c) Aus einer dreieckigen Holzplatte soll ein möglichst großer runder Tisch gesägt werden. Brauchst du den Umkreis oder den Inkreis? Begründe.', 16],
+  ['cl', 'Den Inkreis, weil der Tisch die Ränder der Platte berühren soll und nicht über sie hinausragen darf.', 4]]);
+const lt6 = k => tx(L6s[k].s, 0, L6s[k].y, 520, 28, L6s[k].h + 4);
+const Z6 = [...kopf2(SATZ6, 57), lt6('a'),
+  it([0, L6s.b.y, 520, L6s.b.h + 4], () => txt(L6s.b.s, 0, L6s.b.y, 520, 28) + ks(O6, U6u, 9, 7)),
+  lt6('c'), lt6('al'),
+  it([570, 260, 430, 380], () => poly([D6, E6, F6]) + ecke(D6, M6, 'D') + ecke(E6, M6, 'E') + ecke(F6, M6, 'F')),
+  it([570, 260, 430, 380], () => wh(D6) + wh(E6) + wh(F6) + seg(W6, L6, 'kd') + rw(L6, 0, 90, 13) + circ(W6, R6, 'kr') + dot(W6)
+    + luecke(W6, [D6, E6, F6, L6, ...[D6, E6, F6].map(q => add(W6, sub(W6, q)))], 'W'), false),
+  lt6('bl'), lt6('cl')];
+
+const STEPS = [
+  { t: '1 Ausmultiplizieren und Ausklammern', items: Z1 },
+  { t: '2 Geraden und Winkel', items: Z2 },
+  { t: '3 Winkel an Geradenkreuzungen', items: Z3 },
+  { t: '4 Winkelsumme im Dreieck und Viereck', items: Z4 },
+  { t: '5 Mittelsenkrechte und Umkreis', items: Z5 },
+  { t: '6 Winkelhalbierende und Inkreis', items: Z6 }
+];
+
+// ---------- Ablauf ----------
+// open hält die aufgedeckten Elemente in der Reihenfolge, in der sie aufgedeckt wurden. Zurück nimmt das zuletzt aufgedeckte weg.
+let step = 0, open = [];
+const isOpen = i => open.includes(i);
+function render() {
+  const st = STEPS[step];
+  $('title').textContent = st.t;
+  let s = '<rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--bg)"/>';
+  st.items.forEach((e, i) => {
+    if (isOpen(i)) s += e.draw();
+    else if (e.ph) s += `<rect class="ph" x="${e.box[0]}" y="${e.box[1]}" width="${e.box[2]}" height="${e.box[3]}" rx="10"/>`;
+  });
+  $('fig').innerHTML = s;
+  $('cnt').textContent = `${step + 1} / ${STEPS.length}`;
+  $('prev').disabled = step === 0 && !open.length;
+  $('next').disabled = step === STEPS.length - 1 && open.length === st.items.length;
+}
+function go(d, all) {
+  const n = step + d; if (n < 0 || n >= STEPS.length) return;
+  step = n; open = all ? STEPS[step].items.map((e, i) => i) : [];
+  render();
+}
+// Weiter deckt das nächste Element auf, danach geht es zur nächsten Zeile der Checkliste.
+const fwd = () => { const st = STEPS[step], i = st.items.findIndex((e, k) => !isOpen(k)); if (i >= 0) { open.push(i); render(); } else go(1); };
+const back = () => { if (open.length) { open.pop(); render(); } else go(-1, true); };
+$('next').addEventListener('click', fwd);
+$('prev').addEventListener('click', back);
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); fwd(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back(); }
+});
+addEventListener('resize', render);
+// Antippen deckt ein Element einzeln auf oder wieder zu. Liegen Elemente übereinander, kommt das erste verdeckte dran.
+const fig = $('fig');
+function svgPt(e) {
+  const r = fig.getBoundingClientRect(), sc = Math.min(r.width / VW, r.height / VH);
+  return P((e.clientX - r.left - (r.width - VW * sc) / 2) / sc, (e.clientY - r.top - (r.height - VH * sc) / 2) / sc);
+}
+fig.addEventListener('pointerdown', e => {
+  const p = svgPt(e), its = STEPS[step].items;
+  const hit = its.map((x, i) => i).filter(i => { const b = its[i].box; return p.x >= b[0] && p.x <= b[0] + b[2] && p.y >= b[1] && p.y <= b[1] + b[3]; });
+  if (!hit.length) return;
+  const zu = hit.find(i => !isOpen(i));
+  if (zu !== undefined) open.push(zu);
+  else { const i = Math.max(...hit); open = open.filter(k => k !== i); }
+  render(); e.preventDefault();
+});
+render();
+// Vollbild: Knopf oder Taste F. Nach einem Seitenwechsel holt der erste Tipp das Vollbild zurück.
+(() => {
+  const d = document, el = d.documentElement, b = d.getElementById('fs');
+  if (!b) return;
+  // Als App vom Home-Bildschirm gibt es keine Browserleisten. Vollbild brächte dort nur das X oben links.
+  const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (app || !(d.fullscreenEnabled || d.webkitFullscreenEnabled)) { b.hidden = true; return; }
+  const on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const want = v => { try { if (v === undefined) return sessionStorage.getItem('fs') === '1'; sessionStorage.setItem('fs', v ? '1' : '0'); } catch (e) { return false; } };
+  const call = (o, f) => { if (!f) return; try { const p = f.call(o); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  const enter = () => call(el, el.requestFullscreen || el.webkitRequestFullscreen);
+  const exit = () => call(d, d.exitFullscreen || d.webkitExitFullscreen);
+  const toggle = () => { if (on()) { want(false); exit(); } else { want(true); enter(); } };
+  let leaving = false;
+  const sync = () => {
+    const f = on(); el.classList.toggle('fs', f); if (!f) el.classList.remove('wide');
+    b.setAttribute('aria-pressed', f); b.title = f ? 'Vollbild beenden (F)' : 'Vollbild (F)';
+  };
+  const change = () => { sync(); if (!on() && !leaving) want(false); };   // mit X oder Esc beendet
+  b.addEventListener('click', toggle);
+  d.addEventListener('fullscreenchange', change);
+  d.addEventListener('webkitfullscreenchange', change);
+  d.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (a) { if (!a.hasAttribute('download')) leaving = true; return; }
+    if (!b.contains(e.target) && !on() && want()) enter();
+  }, true);
+  d.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggle(); }
+    else if (e.key !== 'Escape' && !on() && want()) enter();
+  });
+  addEventListener('pagehide', () => { leaving = true; });
+  addEventListener('pageshow', () => { leaving = false; sync(); });
+  sync();
+})();
+// App vom Home-Bildschirm: Sie hat keine Zurück-Taste. Links führen deshalb nur zu eigenen Seiten, und die haben alle einen Weg zum Menü.
+if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const u = new URL(a.href);
+  if (a.hasAttribute('download') || u.origin !== location.origin || !/(\/|\.html)$/.test(u.pathname)) e.preventDefault();
+}, true);
+// Offline: Nach dem ersten Aufruf liegen alle Stunden und Arbeitsblätter im Speicher.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
