@@ -253,7 +253,9 @@ Z5.fig = st => {
   const M = mitte([A5, B5]);
   if (st <= 2) return seg(A5, B5) + ecke(A5, B5, 'A') + ecke(B5, A5, 'B')
     + (st >= 1 ? X5.map(x => bogen(A5, x, R5) + bogen(B5, x, R5)).join('') : '')
-    + (st >= 2 ? seg(add(X5[0], P(0, -40)), add(X5[1], P(0, 40)), 'kn') + rw(M, 0, 90, 16) : '');
+    // Die Gerade geht durch beide Schnittpunkte und über sie hinaus.
+    + (st >= 2 ? seg(add(X5[0], mul(unit(sub(X5[0], X5[1])), 50)), add(X5[1], mul(unit(sub(X5[1], X5[0])), 50)), 'kn') + rw(M, 0, 90, 16) : '')
+    + (st >= 1 ? X5.map(x => dot(x, 7)).join('') : '');
   const T = [TA, TB, TC], Mt = mitte(T);
   let s = poly(T) + ecke(TA, Mt, 'A') + ecke(TB, Mt, 'B') + ecke(TC, Mt, 'C');
   if (st >= 4) s += ms(TA, TB) + ms(TA, TC);
