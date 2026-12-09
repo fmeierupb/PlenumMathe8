@@ -55,6 +55,17 @@ svg .c2{fill:var(--c2);opacity:.62}
 svg .c3{fill:var(--c3);opacity:.62}
 svg .cr{fill:#d81e1e;opacity:.62}
 svg .ph{fill:var(--line);opacity:.35}
+svg .kb{stroke:var(--c1);stroke-width:3;fill:none}
+svg .geo{fill:var(--c1);opacity:.07;stroke:none}
+svg .geoL{stroke:var(--c1);stroke-width:2;fill:none;opacity:.7}
+svg .tick{stroke:var(--c1);stroke-width:1.6;opacity:.8}
+svg .tk{fill:var(--c1);font:600 15px system-ui,sans-serif;opacity:.85}
+svg .tki{fill:var(--mut);font:600 13px system-ui,sans-serif}
+svg .tkb{fill:var(--c1);font:800 24px system-ui,sans-serif}
+svg .tkr{fill:#d81e1e;font:800 24px system-ui,sans-serif}
+svg .gh{stroke:var(--c1);stroke-width:1.4;opacity:.45}
+svg .ghh{stroke:var(--c3);stroke-width:3}
+svg .tkc{fill:var(--c1);font:600 13px system-ui,sans-serif;opacity:.85}
 </style>
 </head>
 <body>
@@ -116,154 +127,178 @@ function inner(v, p, q, r, cls, label, lr) {
   if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1];
   return wedge(v, a1, a2, r, cls, label, lr);
 }
-// Ein Element der Folie: Kasten zum Antippen, Zeichnung, wenn aufgedeckt
-const it = (box, draw, ph = true) => ({ box, draw, ph });
-const tx = (s, x, y, w, fs = 30, h, cls) => it([x, y, w, h || para(s, x, y, w, fs).h + 6], () => txt(s, x, y, w, fs, cls));
-
-// Kopf jeder Folie: Ich-kann-Satz und Infoseite
-const kopf = (satz, seite) => [tx(satz, 0, 0, VW, 34, 90, 'tb'), tx('Infoseite S. ' + seite, 0, 98, 330, 32, 44)];
-
-// ---------- 1 Klammern ----------
-const Z1 = [...kopf('Ich kann Klammern ausmultiplizieren und gemeinsame Faktoren ausklammern.', 14),
-  tx('Multipliziere aus.', 0, 175, 600, 40),
-  tx('a)~3~·~(*x*~+~4)', 40, 240, 380, 44),
-  tx('b)~2~·~(5*a*~−~3)', 40, 315, 380, 44),
-  tx('Klammere aus.', 0, 420, 600, 40),
-  tx('c)~6*x*~+~9', 40, 485, 380, 44),
-  tx('d)~10*a*~−~15*b*', 40, 560, 380, 44),
-  tx('=~3*x*~+~12', 440, 240, 520, 44),
-  tx('=~10*a*~−~6', 440, 315, 520, 44),
-  tx('=~3~·~(2*x*~+~3)', 440, 485, 520, 44),
-  tx('=~5~·~(2*a*~−~3*b*)', 440, 560, 520, 44)];
-
-// ---------- 2 Geraden und Winkel ----------
-const V2a = P(30, 520), V2b = P(520, 575);
-const Z2 = [...kopf('Ich kann parallele und senkrechte Geraden zeichnen und Winkel messen und zeichnen.', 46),
-  it([0, 160, 320, 390], () => txt('a) Miss den Winkel [c1:α].', 0, 160, 320) + wedge(V2a, 0, 50, 70, 'c1', '[c1:α]', 105) + seg(V2a, pol(280, 0, V2a)) + seg(V2a, pol(280, 50, V2a)) + dot(V2a)),
-  tx('b) Zeichne einen Winkel von~130°.', 340, 160, 320),
-  tx('c) Zeichne eine Gerade *g*, dazu eine Parallele *h* und eine Senkrechte~*j*.', 680, 160, 320),
-  tx('[c1:α]~=~[c1:50°]', 0, 580, 320, 34),
-  it([340, 300, 320, 330], () => wedge(V2b, 0, 130, 60, 'c1', '[c1:130°]', 100) + seg(V2b, pol(130, 0, V2b)) + seg(V2b, pol(230, 130, V2b)) + dot(V2b)),
-  it([680, 340, 320, 300], () => seg(P(690, 440), P(1000, 440)) + seg(P(690, 560), P(1000, 560)) + seg(P(850, 360), P(850, 630)) + rw(P(850, 440), 0, 90)
-    + lab(P(985, 418), '*g*') + lab(P(985, 538), '*h*') + lab(P(872, 375), '*j*'))];
-
-// ---------- 3 Winkel an Geradenkreuzungen ----------
-const S3 = P(240, 375), S1 = P(780, 330), S2 = pol(110 / Math.sin(rad(70)), 250, S1);
-const Z3 = [...kopf('Ich kann Nebenwinkel, Scheitelwinkel, Stufenwinkel und Wechselwinkel erkennen und berechnen.', 48),
-  it([0, 155, 480, 335], () => txt('a) Es ist [c1:α]~=~[c1:40°]. Berechne [c2:β], [c3:γ] und~[cr:δ].', 0, 155, 480)
-    + wedge(S3, 0, 40, 62, 'c1', '[c1:α]', 92) + wedge(S3, 40, 180, 46, 'c2', '[c2:β]', 76) + wedge(S3, 180, 220, 62, 'c3', '[c3:γ]', 92) + wedge(S3, 220, 360, 46, 'cr', '[cr:δ]', 76)
-    + seg(pol(210, 180, S3), pol(210, 0, S3)) + seg(pol(165, 220, S3), pol(165, 40, S3))),
-  it([520, 155, 480, 335], () => txt('b) *g* und *h* sind parallel, [c1:α₁]~=~[c1:70°]. Berechne [c1:α₂], [c2:β₂] und~[c3:γ₂]. Begründe.', 520, 155, 480)
-    + wedge(S1, 0, 70, 44, 'c1', '[c1:α₁]', 76) + wedge(S2, 0, 70, 44, 'c1', '[c1:α₂]', 76) + wedge(S2, 70, 180, 34, 'c2', '[c2:β₂]', 66) + wedge(S2, 180, 250, 44, 'c3', '[c3:γ₂]', 76)
-    + seg(P(540, S1.y), P(1000, S1.y)) + seg(P(540, S2.y), P(1000, S2.y)) + seg(pol(50, 70, S1), pol(60, 250, S2))
-    + lab(P(985, S1.y - 22), '*g*') + lab(P(985, S2.y - 22), '*h*') + lab(add(pol(60, 250, S2), P(24, 0)), '*f*')),
-  tx('[c2:β]~=~[c2:140°] (Nebenwinkel zu~[c1:α])', 0, 505, 480, 30),
-  tx('[c3:γ]~=~[c3:40°] (Scheitelwinkel zu~[c1:α])', 0, 550, 480, 30),
-  tx('[cr:δ]~=~[cr:140°] (Scheitelwinkel zu~[c2:β])', 0, 595, 480, 30),
-  tx('[c1:α₂]~=~[c1:70°] (Stufenwinkel zu~[c1:α₁])', 520, 505, 480, 30),
-  tx('[c2:β₂]~=~[c2:110°] (Nebenwinkel zu~[c1:α₂])', 520, 550, 480, 30),
-  tx('[c3:γ₂]~=~[c3:70°] (Wechselwinkel zu~[c1:α₁])', 520, 595, 480, 30)];
-
-// ---------- 4 Winkelsumme ----------
-// Figuren unten in ihrer Spalte, y nach oben gerechnet
-const fig4 = (x0, pts, w, h) => pts.map(p => P(x0 + (320 - w) / 2 + p[0], 590 - p[1]));
-const T4 = fig4(0, [[0, 0], [240, 0], [167.4, 199.5]], 240, 200);
-const Q4 = fig4(340, [[0, 0], [230, 0], [265.4, 200.3], [28.1, 158.5]], 265, 200);
-const R4 = fig4(680, [[0, 0], [300, 0], [150, 125.9]], 300, 126);
-const Z4 = [...kopf('Ich kann fehlende Winkel im Dreieck und im Viereck berechnen.', 52),
-  it([0, 160, 320, 445], () => txt('a) Im Dreieck *ABC* ist [c1:α]~=~[c1:50°] und [c2:β]~=~[c2:70°]. Berechne~[c3:γ].', 0, 160, 320, 28)
-    + inner(T4[0], T4[1], T4[2], 46, 'c1', '[c1:50°]', 84) + inner(T4[1], T4[0], T4[2], 46, 'c2', '[c2:70°]', 80) + inner(T4[2], T4[0], T4[1], 46, 'c3', '[c3:?]', 78) + poly(T4)),
-  it([340, 160, 320, 445], () => txt('b) Im Viereck *ABCD* ist [c1:α]~=~[c1:80°], [c2:β]~=~[c2:100°] und [c3:γ]~=~[c3:70°]. Berechne~[cr:δ].', 340, 160, 320, 28)
-    + inner(Q4[0], Q4[3], Q4[1], 40, 'c1', '[c1:80°]', 76) + inner(Q4[1], Q4[0], Q4[2], 40, 'c2', '[c2:100°]', 74) + inner(Q4[2], Q4[1], Q4[3], 40, 'c3', '[c3:70°]', 82) + inner(Q4[3], Q4[2], Q4[0], 40, 'cr', '[cr:?]', 70) + poly(Q4)),
-  it([680, 160, 320, 445], () => txt('c) Ein Dachgiebel ist ein Dreieck. Beide Dachschrägen sind um 40° gegen den Dachboden geneigt. Wie groß ist der Winkel am Dachfirst?', 680, 160, 320, 28)
-    + inner(R4[0], R4[1], R4[2], 50, 'c1', '[c1:40°]', 96) + inner(R4[1], R4[0], R4[2], 50, 'c2', '[c2:40°]', 96) + inner(R4[2], R4[0], R4[1], 40, 'c3', '[c3:?]', 70) + poly(R4)),
-  tx('[c3:γ]~=~180°~−~[c1:50°]~−~[c2:70°] =~[c3:60°]', 0, 610, 320, 28, 66),
-  tx('[cr:δ]~=~360°~−~[c1:80°]~−~[c2:100°] −~[c3:70°]~=~[cr:110°]', 340, 610, 320, 28, 66),
-  tx('180°~−~[c1:40°]~−~[c2:40°]~=~[c3:100°]', 680, 610, 320, 28, 66)];
-
-// ---------- Koordinatensystem für 5 und 6 ----------
-function ks(o, u, nx, ny) {
-  const k = (x, y) => P(o.x + x * u, o.y - y * u);
-  let s = seg(k(-0.3, 0), k(nx + 0.5, 0), 'ax') + seg(k(0, -0.3), k(0, ny + 0.5), 'ax');
-  s += `<path class="ah" d="M${f(k(nx + 0.5, 0).x + 14)} ${f(o.y)}l-18 -8v16z"/><path class="ah" d="M${f(o.x)} ${f(k(0, ny + 0.5).y - 14)}l-8 18h16z"/>`;
-  for (let i = 1; i <= nx; i++) s += seg(k(i, 0.1), k(i, -0.1), 'thin') + lab(P(k(i, 0).x, o.y + 22), i, 'ts');
-  for (let j = 1; j <= ny; j++) s += seg(k(0.1, j), k(-0.1, j), 'thin') + lab(P(o.x - 20, k(0, j).y), j, 'ts');
-  return s + lab(P(o.x - 18, o.y + 20), 0, 'ts') + lab(P(k(nx + 0.5, 0).x + 4, o.y + 26), '*x*') + lab(P(o.x + 24, k(0, ny + 0.5).y), '*y*');
+// Ein Element der Folie: Textblock zum Antippen. Die Zeichnung rechts zeigt den Stand des zuletzt aufgedeckten Elements.
+const tx = (s, x, y, w, fs = 30, cls) => { const h = para(s, x, y, w, fs).h; return { box: [x, y, w, h + 6], h, draw: () => txt(s, x, y, w, fs, cls) }; };
+// Linke Spalte: Textblöcke untereinander. Ein Eintrag ist [Text, Abstand davor, Schriftgröße, Klasse].
+function spalte(liste, x = 0, y = 10, w = 500) {
+  return liste.map(([s, gap = 22, fs = 30, cls]) => { y += gap; const e = tx(s, x, y, w, fs, cls); y += e.h; return e; });
 }
 const sub = (a, b) => P(a.x - b.x, a.y - b.y), add = (a, b) => P(a.x + b.x, a.y + b.y), mul = (a, t) => P(a.x * t, a.y * t);
 const len = a => Math.hypot(a.x, a.y), unit = a => mul(a, 1 / len(a));
-// Ecke mit Name außen
-const ecke = (p, m, s) => dot(p) + lab(add(p, mul(unit(sub(p, m)), 28)), '*' + s + '*');
-
+const ecke = (p, m, s) => dot(p) + lab(add(p, mul(unit(sub(p, m)), 30)), '*' + s + '*');
+const mitte = ps => P(ps.reduce((a, p) => a + p.x, 0) / ps.length, ps.reduce((a, p) => a + p.y, 0) / ps.length);
+// Winkelbogen als Linie, gegen den Uhrzeigersinn von a1 nach a2
+const arc = (c, a1, a2, r, cls = 'kb') => { const d = ((a2 - a1) % 360 + 360) % 360, p1 = pol(r, a1, c), p2 = pol(r, a1 + d, c);
+  return `<path class="${cls}" d="M${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 ${d > 180 ? 1 : 0} 0 ${f(p2.x)} ${f(p2.y)}"/>`; };
+// Schnittpunkte zweier gleich großer Kreise um p und q mit Radius r
+const schnitt = (p, q, r) => { const m = mul(add(p, q), 0.5), d = sub(q, p), a = len(d) / 2, h = Math.sqrt(r * r - a * a), n = mul(unit(P(-d.y, d.x)), h); return [add(m, n), sub(m, n)]; };
+// Bogen um c durch den Punkt x, 25° nach beiden Seiten
+const bogen = (c, x, r) => { const w = dirOf(c, x); return arc(c, w - 25, w + 25, r); };
 // Name eines Punktes in die größte Lücke zwischen den Linien, die durch ihn gehen
 function luecke(m, pts, name) {
-  const ws = pts.map(q => (Math.atan2(-(q.y - m.y), q.x - m.x) * 180 / Math.PI + 360) % 360).sort((a, b) => a - b);
+  const ws = pts.map(q => dirOf(m, q)).sort((a, b) => a - b);
   let best = 0, at = 0;
   ws.forEach((w, i) => { const n = i + 1 < ws.length ? ws[i + 1] : ws[0] + 360, g = n - w; if (g > best) { best = g; at = w + g / 2; } });
   return lab(pol(34, at, m), '*' + name + '*');
 }
-// Linke Spalte von oben nach unten: Aufgaben und ihre Lösungen untereinander
-function spalte(y, w, liste) {
-  const o = {};
-  liste.forEach(([k, s, gap]) => { y += gap; const h = para(s, 0, y, w, 28).h; o[k] = { s, y, h }; y += h; });
-  return o;
-}
-const kopfH = satz => para(satz, 0, 0, VW, 34).h;
-const kopf2 = (satz, seite) => { const h = kopfH(satz); return [tx(satz, 0, 0, VW, 34, h + 4, 'tb'), tx('Infoseite S. ' + seite, 0, h + 10, 330, 32, 44)]; };
-// 5: Umkreis
-const O5 = P(600, 625), U5u = 42, K5 = (x, y) => P(O5.x + x * U5u, O5.y - y * U5u);
-const A5 = K5(2, 2), B5 = K5(8, 3), C5 = K5(4, 8), M5 = P((A5.x + B5.x + C5.x) / 3, (A5.y + B5.y + C5.y) / 3);
-const U5 = K5(4.676, 4.441), R5 = 3.6225 * U5u;
-// Mittelsenkrechte einer Seite: durch die Mitte, über U hinaus verlängert. Der rechte Winkel zeigt ins Dreieck.
-const ms = (p, q) => { const m = mul(add(p, q), 0.5), d = unit(sub(U5, m)), dl = len(sub(U5, m));
-  const w = Math.atan2(-(q.y - p.y), q.x - p.x) * 180 / Math.PI, wi = Math.atan2(-d.y, d.x) * 180 / Math.PI;
-  return seg(sub(m, mul(d, 36)), add(m, mul(d, dl + 44)), 'kn') + rw(m, w, wi, 13); };
-const ms5 = [[A5, B5], [B5, C5], [C5, A5]].map(([p, q]) => mul(add(p, q), 0.5));
-const SATZ5 = 'Ich kann die Mittelsenkrechte und den Umkreis konstruieren.';
-const L5 = spalte(kopfH(SATZ5) + 62, 520, [
-  ['a', 'a) Zeichne eine Strecke *A̅B̅* mit 6~cm. Konstruiere die Mittelsenkrechte.', 0],
-  ['al', 'Die Mittelsenkrechte schneidet *A̅B̅* bei 3~cm im rechten Winkel.', 4],
-  ['b', 'b) Trage das Dreieck *A*(2~|~2), *B*(8~|~3), *C*(4~|~8) in das Koordinatensystem ein. Konstruiere den Umkreis.', 16],
-  ['bl', '*U*(4,7~|~4,4), Radius etwa 3,6~cm', 4],
-  ['c', 'c) Ein Funkmast soll von drei Dörfern gleich weit entfernt sein. Welchen Punkt im Dreieck der Dörfer suchst du? Wie findest du ihn?', 16],
-  ['cl', 'Den Umkreismittelpunkt, er ist der Schnittpunkt der Mittelsenkrechten.', 4]]);
-const lt = k => tx(L5[k].s, 0, L5[k].y, 520, 28, L5[k].h + 4);
-const Z5 = [...kopf2(SATZ5, 56), lt('a'),
-  it([0, L5.b.y, 520, L5.b.h + 4], () => txt(L5.b.s, 0, L5.b.y, 520, 28) + ks(O5, U5u, 9, 9)),
-  lt('c'), lt('al'),
-  it([570, 230, 430, 420], () => poly([A5, B5, C5]) + ecke(A5, M5, 'A') + ecke(B5, M5, 'B') + ecke(C5, M5, 'C')),
-  it([570, 230, 430, 420], () => ms(A5, B5) + ms(B5, C5) + ms(C5, A5) + circ(U5, R5, 'kr') + dot(U5) + luecke(U5, [...ms5, ...ms5.map(m => add(U5, sub(U5, m)))], 'U'), false),
-  lt('bl'), lt('cl')];
 
-// 6: Inkreis
-const O6 = P(600, 615), U6u = 42, K6 = (x, y) => P(O6.x + x * U6u, O6.y - y * U6u);
-const D6 = K6(1, 1), E6 = K6(9, 1), F6 = K6(4, 6), M6 = P((D6.x + E6.x + F6.x) / 3, (D6.y + E6.y + F6.y) / 3);
-const W6 = K6(4.380, 2.914), R6 = 1.9137 * U6u, L6 = K6(4.380, 1);
-const wh = p => seg(p, add(W6, mul(unit(sub(W6, p)), 30)), 'kn');
-const SATZ6 = 'Ich kann die Winkelhalbierende und den Inkreis konstruieren.';
-const L6s = spalte(kopfH(SATZ6) + 62, 520, [
-  ['a', 'a) Zeichne einen Winkel von 80°. Konstruiere die Winkelhalbierende.', 0],
-  ['al', 'Die Winkelhalbierende teilt den Winkel in zweimal 40°.', 4],
-  ['b', 'b) Trage das Dreieck *D*(1~|~1), *E*(9~|~1), *F*(4~|~6) in das Koordinatensystem ein. Konstruiere den Inkreis.', 16],
-  ['bl', '*W*(4,4~|~2,9), Radius etwa 1,9~cm', 4],
-  ['c', 'c) Aus einer dreieckigen Holzplatte soll ein möglichst großer runder Tisch gesägt werden. Brauchst du den Umkreis oder den Inkreis? Begründe.', 16],
-  ['cl', 'Den Inkreis, weil der Tisch die Ränder der Platte berühren soll und nicht über sie hinausragen darf.', 4]]);
-const lt6 = k => tx(L6s[k].s, 0, L6s[k].y, 520, 28, L6s[k].h + 4);
-const Z6 = [...kopf2(SATZ6, 57), lt6('a'),
-  it([0, L6s.b.y, 520, L6s.b.h + 4], () => txt(L6s.b.s, 0, L6s.b.y, 520, 28) + ks(O6, U6u, 9, 7)),
-  lt6('c'), lt6('al'),
-  it([570, 260, 430, 380], () => poly([D6, E6, F6]) + ecke(D6, M6, 'D') + ecke(E6, M6, 'E') + ecke(F6, M6, 'F')),
-  it([570, 260, 430, 380], () => wh(D6) + wh(E6) + wh(F6) + seg(W6, L6, 'kd') + rw(L6, 0, 90, 13) + circ(W6, R6, 'kr') + dot(W6)
-    + luecke(W6, [D6, E6, F6, L6, ...[D6, E6, F6].map(q => add(W6, sub(W6, q)))], 'W'), false),
-  lt6('bl'), lt6('cl')];
+// ---------- Geodreieck wie in Winkel zeichnen ----------
+const GRo = 5.5, GRi = 3.5;
+function geoTri(c, u, o = {}) {
+  const Q = (x, y) => P(c.x + x * u, c.y - y * u), A = (th, r) => pol(r * u, th, c), hi = o.hi || {};
+  let s = poly([Q(-8, 0), Q(8, 0), Q(0, 8)], 'geo') + poly([Q(-8, 0), Q(8, 0), Q(0, 8)], 'geoL');
+  s += arc(c, 0, 180, GRo * u, 'geoL') + arc(c, 0, 180, GRi * u, 'geoL');
+  for (let h = 1; h <= 3; h += 0.5) { const w = Math.sqrt(GRi * GRi - h * h) - 0.3; s += seg(Q(-w, h), Q(w, h), hi.hilfs && h === 2 ? 'ghh' : 'gh'); }
+  s += seg(Q(0, 0.85), Q(0, GRi), hi.mitte ? 'ghh' : 'gh');
+  for (let i = -70; i <= 70; i++) s += seg(Q(i / 10, 0), Q(i / 10, i % 10 ? (i % 5 ? 0.14 : 0.24) : 0.34), 'tick');
+  for (let i = -7; i <= 7; i++) s += lab(Q(i, 0.55), Math.abs(i), 'tkc');
+  for (let th = 1; th <= 179; th++) s += seg(A(th, GRo), A(th, GRo - (th % 10 ? (th % 5 ? 0.14 : 0.24) : 0.4)), 'tick');
+  for (let k = 10; k <= 170; k += 10) {
+    if (o.at === k) continue;
+    s += lab(A(k, GRo - 0.72), k, 'tk') + lab(A(k, GRo - 1.25), 180 - k, 'tki');
+  }
+  if (o.at !== undefined) s += lab(A(o.at, GRo - 0.7), o.at, 'tkb') + lab(A(o.at, GRo - 1.32), 180 - o.at, 'tkr');
+  return s + circ(c, 5, 'geoL');
+}
+
+// ---------- 1 Klammern ----------
+const Z1 = [
+  ...spalte([['Ausmultiplizieren', 0, 36, 'tb'], ['Die Zahl vor der Klammer mit jedem Teil in der Klammer malnehmen.', 8],
+    ['[c1:2]~·~(*x*~+~3)', 70, 54], ['=~[c1:2]~·~*x*~+~[c1:2]~·~3', 30, 54], ['=~2*x*~+~6', 30, 54]], 0, 10, 470),
+  ...spalte([['Ausklammern', 0, 36, 'tb'], ['Ausklammern ist der umgekehrte Weg. Die Zahl, die in allen Teilen steckt, vor die Klammer schreiben.', 8],
+    ['6*x*~+~9', 36, 54], ['=~[c1:3]~·~2*x*~+~[c1:3]~·~3', 30, 54], ['=~[c1:3]~·~(2*x*~+~3)', 30, 54]], 520, 10, 480)];
+
+// ---------- 2 Geraden und Winkel ----------
+const G2 = P(775, 540), U2 = 28.5;
+const Z2 = spalte([
+  ['Winkel messen', 0, 34, 'tb'],
+  ['Den Mittelpunkt des Geodreiecks auf den Scheitel legen. Die lange Kante liegt auf einem Schenkel.', 8],
+  ['Auf der Skala ablesen, die an diesem Schenkel bei 0 beginnt.'],
+  ['Senkrecht', 40, 34, 'tb'],
+  ['Die Mittellinie des Geodreiecks liegt auf *g*.', 8],
+  ['Parallel', 40, 34, 'tb'],
+  ['Eine Hilfslinie des Geodreiecks liegt auf *g*.', 8]]);
+const ang2 = () => wedge(G2, 0, 50, 46, 'c1') + seg(G2, pol(250, 0, G2)) + seg(G2, pol(260, 50, G2)) + dot(G2);
+Z2.fig = st => {
+  if (st < 0) return '';
+  if (st <= 1) return ang2() + geoTri(G2, U2);
+  if (st === 2) return ang2() + geoTri(G2, U2, { at: 50 }) + lab(P(G2.x + 120, G2.y - 330), '[c1:α]~=~[c1:50°]');
+  if (st <= 4) return seg(P(G2.x, 90), P(G2.x, 650)) + lab(P(G2.x + 22, 110), '*g*') + geoTri(G2, U2, { hi: { mitte: 1 } })
+    + (st === 4 ? seg(P(G2.x - 235, G2.y), P(G2.x + 235, G2.y)) + rw(G2, 0, 270, 20) + lab(P(G2.x + 230, G2.y + 26), '*j*') : '');
+  const y = G2.y - 2 * U2;
+  return seg(P(545, y), P(1000, y)) + lab(P(985, y - 24), '*g*') + geoTri(G2, U2, { hi: { hilfs: 1 } })
+    + (st === 6 ? seg(P(545, G2.y), P(1000, G2.y)) + lab(P(985, G2.y + 26), '*h*') : '');
+};
+
+// ---------- 3 Winkel an Geradenkreuzungen ----------
+const S1 = P(800, 230), S2 = pol(200 / Math.sin(rad(70)), 250, S1);
+const W3 = { a: [0, 70, 'c1', 'α'], b: [70, 180, 'c2', 'β'], g: [180, 250, 'c3', 'γ'], d: [250, 360, 'cr', 'δ'] };
+const w3 = (S, k, i) => { const [a1, a2, c, n] = W3[k]; return wedge(S, a1, a2, a2 - a1 > 90 ? 40 : 52, c, `[${c}:${n}${i}]`, a2 - a1 > 90 ? 70 : 84); };
+const Z3 = spalte([
+  ['Nebenwinkel liegen nebeneinander an einer Geraden und sind zusammen 180° groß.', 0],
+  ['Scheitelwinkel liegen sich gegenüber und sind gleich groß.'],
+  ['An Parallelen sind Stufenwinkel und Wechselwinkel gleich groß.', 40],
+  ['Stufenwinkel liegen an beiden Kreuzungen an derselben Stelle.'],
+  ['Wechselwinkel liegen auf verschiedenen Seiten von *f*.']]);
+Z3.fig = st => {
+  if (st < 0) return '';
+  const ws = [[[S1, 'a', '₁'], [S1, 'b', '₁']], [[S1, 'a', '₁'], [S1, 'g', '₁']], [[S1, 'a', '₁'], [S2, 'a', '₂'], [S2, 'g', '₂']], [[S1, 'a', '₁'], [S2, 'a', '₂']], [[S1, 'a', '₁'], [S2, 'g', '₂']]][st];
+  return ws.map(([S, k, i]) => w3(S, k, i)).join('') + seg(P(545, S1.y), P(1000, S1.y)) + seg(P(545, S2.y), P(1000, S2.y))
+    + seg(pol(130, 70, S1), pol(150, 250, S2)) + lab(P(985, S1.y - 24), '*g*') + lab(P(985, S2.y - 24), '*h*') + lab(add(pol(140, 250, S2), P(26, 0)), '*f*')
+    + (st === 0 ? lab(P(775, 620), '[c1:α₁]~+~[c2:β₁]~=~180°') : st === 1 ? lab(P(775, 620), '[c1:α₁]~=~[c3:γ₁]') : st === 3 ? lab(P(775, 620), '[c1:α₁]~=~[c1:α₂]') : st === 4 ? lab(P(775, 620), '[c1:α₁]~=~[c3:γ₂]') : '');
+};
+
+// ---------- 4 Winkelsumme ----------
+const fitIn = (pts, x0, y1, sc) => pts.map(p => P(x0 + p[0] * sc, y1 - p[1] * sc));
+const T4 = fitIn([[0, 0], [240, 0], [167.4, 199.5]], 600, 290, 1.4), Q4 = fitIn([[0, 0], [230, 0], [265.4, 200.3], [28.1, 158.5]], 600, 640, 1.35);
+const Z4 = spalte([
+  ['Im Dreieck sind alle Winkel zusammen 180° groß.', 0],
+  ['[c1:α]~+~[c2:β]~+~[c3:γ]~=~180°', 14, 36],
+  ['Im Viereck sind alle Winkel zusammen 360° groß.', 40],
+  ['[c1:α]~+~[c2:β]~+~[c3:γ]~+~[cr:δ]~=~360°', 14, 36],
+  ['Die bekannten Winkel von 180° oder 360° abziehen.', 40],
+  ['[c3:γ]~=~180°~−~[c1:α]~−~[c2:β]', 14, 36]]);
+const ecken = (ps, cs, ns) => ps.map((v, i) => inner(v, ps[(i + ps.length - 1) % ps.length], ps[(i + 1) % ps.length], 46, cs[i], `[${cs[i]}:${ns[i]}]`, 78)).join('') + poly(ps);
+Z4.fig = st => st < 0 ? '' : ecken(T4, ['c1', 'c2', 'c3'], ['α', 'β', 'γ']) + (st >= 2 ? ecken(Q4, ['c1', 'c2', 'c3', 'cr'], ['α', 'β', 'γ', 'δ']) : '');
+
+// ---------- 5 Mittelsenkrechte und Umkreis ----------
+const A5 = P(640, 330), B5 = P(910, 330), R5 = 190, X5 = schnitt(A5, B5, R5);
+const TA = P(600, 600), TB = P(970, 560), TC = P(720, 190);
+// Umkreismittelpunkt als Schnitt zweier Mittelsenkrechten
+const umk = (a, b, c) => { const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y)), q = p => p.x * p.x + p.y * p.y;
+  return P((q(a) * (b.y - c.y) + q(b) * (c.y - a.y) + q(c) * (a.y - b.y)) / d, (q(a) * (c.x - b.x) + q(b) * (a.x - c.x) + q(c) * (b.x - a.x)) / d); };
+const U5 = umk(TA, TB, TC);
+const ms = (p, q) => { const m = mul(add(p, q), 0.5), d = unit(sub(U5, m)), dl = len(sub(U5, m));
+  return seg(sub(m, mul(d, 40)), add(m, mul(d, dl + 60)), 'kn') + rw(m, dirOf(m, q), dirOf(m, U5), 14); };
+const Z5 = spalte([
+  ['Mittelsenkrechte', 0, 34, 'tb'],
+  ['Kreise um *A* und *B* mit gleichem Radius, größer als die halbe Strecke.', 8],
+  ['Gerade durch beide Schnittpunkte.'],
+  ['Umkreis', 40, 34, 'tb'],
+  ['Mittelsenkrechten von zwei Seiten.', 8],
+  ['Ihr Schnittpunkt *U* ist der Mittelpunkt.'],
+  ['Kreis um *U* durch eine Ecke.']]);
+Z5.fig = st => {
+  if (st < 0) return '';
+  const M = mitte([A5, B5]);
+  if (st <= 2) return seg(A5, B5) + ecke(A5, B5, 'A') + ecke(B5, A5, 'B')
+    + (st >= 1 ? X5.map(x => bogen(A5, x, R5) + bogen(B5, x, R5)).join('') : '')
+    + (st >= 2 ? seg(add(X5[0], P(0, -40)), add(X5[1], P(0, 40)), 'kn') + rw(M, 0, 90, 16) : '');
+  const T = [TA, TB, TC], Mt = mitte(T);
+  let s = poly(T) + ecke(TA, Mt, 'A') + ecke(TB, Mt, 'B') + ecke(TC, Mt, 'C');
+  if (st >= 4) s += ms(TA, TB) + ms(TA, TC);
+  if (st >= 5) s += dot(U5) + luecke(U5, [mul(add(TA, TB), 0.5), mul(add(TA, TC), 0.5), add(U5, sub(U5, mul(add(TA, TB), 0.5))), add(U5, sub(U5, mul(add(TA, TC), 0.5)))], 'U');
+  if (st >= 6) s += circ(U5, len(sub(TA, U5)), 'kr');
+  return s;
+};
+
+// ---------- 6 Winkelhalbierende und Inkreis ----------
+const S6 = P(600, 600), P1 = pol(170, 0, S6), P2 = pol(170, 80, S6), X6 = schnitt(P1, P2, 150).sort((a, b) => len(sub(b, S6)) - len(sub(a, S6)))[0];
+const DD = P(580, 610), DE = P(990, 610), DF = P(760, 240);
+const ink = (a, b, c) => { const la = len(sub(b, c)), lb = len(sub(a, c)), lc = len(sub(a, b)), s = la + lb + lc;
+  return P((la * a.x + lb * b.x + lc * c.x) / s, (la * a.y + lb * b.y + lc * c.y) / s); };
+const W6 = ink(DD, DE, DF), L6 = P(W6.x, DD.y);
+const wh = p => seg(p, add(W6, mul(unit(sub(W6, p)), 60)), 'kn');
+const Z6 = spalte([
+  ['Winkelhalbierende', 0, 34, 'tb'],
+  ['Bogen um den Scheitel.', 8],
+  ['Um beide Schnittpunkte Bögen mit gleichem Radius.'],
+  ['Gerade vom Scheitel durch deren Schnittpunkt.'],
+  ['Inkreis', 40, 34, 'tb'],
+  ['Winkelhalbierende von zwei Winkeln.', 8],
+  ['Ihr Schnittpunkt *W* ist der Mittelpunkt.'],
+  ['Der Radius ist die Senkrechte von *W* auf eine Seite.']]);
+Z6.fig = st => {
+  if (st < 0) return '';
+  if (st <= 3) return seg(S6, pol(390, 0, S6)) + seg(S6, pol(400, 80, S6)) + dot(S6) + lab(add(S6, P(-26, 14)), '*S*')
+    + (st >= 1 ? arc(S6, -8, 88, 170) + dot(P1, 6) + dot(P2, 6) : '')
+    + (st >= 2 ? bogen(P1, X6, 150) + bogen(P2, X6, 150) : '')
+    + (st >= 3 ? seg(S6, pol(420, 40, S6), 'kn') : '');
+  const T = [DD, DE, DF], Mt = mitte(T);
+  let s = poly(T) + ecke(DD, Mt, 'D') + ecke(DE, Mt, 'E') + ecke(DF, Mt, 'F');
+  if (st >= 5) s += wh(DD) + wh(DE);
+  if (st >= 6) s += dot(W6) + luecke(W6, [DD, DE, add(W6, sub(W6, DD)), add(W6, sub(W6, DE)), L6], 'W');
+  if (st >= 7) s += seg(W6, L6, 'kd') + rw(L6, 0, 90, 14) + circ(W6, len(sub(W6, L6)), 'kr');
+  return s;
+};
 
 const STEPS = [
-  { t: '1 Ausmultiplizieren und Ausklammern', items: Z1 },
-  { t: '2 Geraden und Winkel', items: Z2 },
-  { t: '3 Winkel an Geradenkreuzungen', items: Z3 },
-  { t: '4 Winkelsumme im Dreieck und Viereck', items: Z4 },
-  { t: '5 Mittelsenkrechte und Umkreis', items: Z5 },
-  { t: '6 Winkelhalbierende und Inkreis', items: Z6 }
+  { t: 'Ausmultiplizieren und Ausklammern', items: Z1, fig: () => '' },
+  { t: 'Geraden und Winkel', items: Z2, fig: Z2.fig },
+  { t: 'Winkel an Geradenkreuzungen', items: Z3, fig: Z3.fig },
+  { t: 'Winkelsumme im Dreieck und Viereck', items: Z4, fig: Z4.fig },
+  { t: 'Mittelsenkrechte und Umkreis', items: Z5, fig: Z5.fig },
+  { t: 'Winkelhalbierende und Inkreis', items: Z6, fig: Z6.fig }
 ];
 
 // ---------- Ablauf ----------
@@ -276,8 +311,9 @@ function render() {
   let s = '<rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--bg)"/>';
   st.items.forEach((e, i) => {
     if (isOpen(i)) s += e.draw();
-    else if (e.ph) s += `<rect class="ph" x="${e.box[0]}" y="${e.box[1]}" width="${e.box[2]}" height="${e.box[3]}" rx="10"/>`;
+    else s += `<rect class="ph" x="${e.box[0]}" y="${e.box[1]}" width="${e.box[2]}" height="${e.box[3]}" rx="10"/>`;
   });
+  s += st.fig(open.length ? Math.max(...open) : -1);
   $('fig').innerHTML = s;
   $('cnt').textContent = `${step + 1} / ${STEPS.length}`;
   $('prev').disabled = step === 0 && !open.length;
