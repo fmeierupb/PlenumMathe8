@@ -41,13 +41,15 @@ svg .tx{fill:var(--fg);font:500 30px system-ui,sans-serif}
 svg .tb{fill:var(--fg);font:700 34px system-ui,sans-serif}
 svg .ts{fill:var(--mut);font:600 26px system-ui,sans-serif}
 svg .kc1{fill:var(--c1)}svg .kc2{fill:var(--c2)}svg .kc3{fill:var(--c3)}svg .kcr{fill:#d81e1e}
-svg .ln{stroke:var(--fg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;fill:none}
-svg .thin{stroke:var(--fg);stroke-width:2.5;fill:none}
+svg .ln{stroke:var(--fg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg .thin{stroke:var(--fg);stroke-width:3;stroke-linecap:round;fill:none}
 svg .ax{stroke:var(--fg);stroke-width:2.5}
 svg .ah{fill:var(--fg)}
-svg .kn{stroke:var(--c1);stroke-width:3;stroke-linecap:round}
-svg .kd{stroke:var(--c1);stroke-width:3;stroke-dasharray:10 7}
-svg .kr{stroke:var(--c3);stroke-width:4;fill:none}
+svg .hi{stroke:var(--c3);stroke-width:5;stroke-linecap:round;fill:none}
+svg .ms{stroke:var(--c3);stroke-width:4;stroke-linecap:round;fill:none}
+svg .zk{stroke:var(--c2);stroke-width:3;stroke-dasharray:10 8;fill:none}
+svg .ip{fill:var(--c2)}
+svg .ucirc{stroke:var(--c1);stroke-width:4;fill:none}
 svg .pt{fill:var(--fg)}
 svg .wd{stroke:none}
 svg .c1{fill:var(--c1);opacity:.62}
@@ -55,7 +57,6 @@ svg .c2{fill:var(--c2);opacity:.62}
 svg .c3{fill:var(--c3);opacity:.62}
 svg .cr{fill:#d81e1e;opacity:.62}
 svg .ph{fill:var(--line);opacity:.35}
-svg .kb{stroke:var(--c1);stroke-width:3;fill:none}
 svg .geo{fill:var(--c1);opacity:.07;stroke:none}
 svg .geoL{stroke:var(--c1);stroke-width:2;fill:none;opacity:.7}
 svg .tick{stroke:var(--c1);stroke-width:1.6;opacity:.8}
@@ -88,7 +89,7 @@ const VW = 1000, VH = 680;
 // Punkt im Abstand r unter dem Winkel w (mathematisch, 0° nach rechts, gegen den Uhrzeigersinn) von c aus
 const pol = (r, w, c) => P(c.x + r * Math.cos(rad(w)), c.y - r * Math.sin(rad(w)));
 const seg = (p, q, c = 'ln') => `<line class="${c}" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}"/>`;
-const dot = (p, r = 7) => `<circle class="pt" cx="${f(p.x)}" cy="${f(p.y)}" r="${r}"/>`;
+const dot = (p, r = 8, c = 'pt') => `<circle class="${c}" cx="${f(p.x)}" cy="${f(p.y)}" r="${r}"/>`;
 const circ = (m, r, c) => `<circle class="${c}" cx="${f(m.x)}" cy="${f(m.y)}" r="${f(r)}"/>`;
 const poly = (ps, c = 'ln') => `<polygon class="${c}" points="${ps.map(p => f(p.x) + ',' + f(p.y)).join(' ')}"/>`;
 const lab = (p, s, c = 'tx', a = 'middle') => `<text class="${c}" x="${f(p.x)}" y="${f(p.y)}" text-anchor="${a}" dominant-baseline="central">${fmt(s)}</text>`;
@@ -99,6 +100,9 @@ function wedge(c, a1, a2, r, cls, label, lr) {
   if (label) s += lab(pol(lr || r + 30, a1 + d / 2, c), label);
   return s;
 }
+// Rechter Winkel wie im Schulbuch: Winkelbogen mit Punkt zwischen den Richtungen w1 und w2 (90° auseinander).
+const rm = (c, w1, w2, s = 18) => { const w = ((w2 - w1) % 360 + 360) % 360 === 90 ? w1 : w2, r = s * 1.6, p1 = pol(r, w, c), p2 = pol(r, w + 90, c), d = pol(r * 0.6, w + 45, c);
+  return `<path class="thin" d="M${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 0 0 ${f(p2.x)} ${f(p2.y)}"/><circle cx="${f(d.x)}" cy="${f(d.y)}" r="3.5" style="fill:var(--fg)"/>`; };
 // Rechter Winkel an der Ecke v zwischen den Richtungen w1 und w2
 const rw = (v, w1, w2, a = 18) => { const p = pol(a, w1, v), q = pol(a, w2, v), m = P(p.x + q.x - v.x, p.y + q.y - v.y);
   return `<polyline class="thin" points="${f(p.x)},${f(p.y)} ${f(m.x)},${f(m.y)} ${f(q.x)},${f(q.y)}"/>`; };
@@ -138,7 +142,7 @@ const len = a => Math.hypot(a.x, a.y), unit = a => mul(a, 1 / len(a));
 const ecke = (p, m, s) => dot(p) + lab(add(p, mul(unit(sub(p, m)), 30)), '*' + s + '*');
 const mitte = ps => P(ps.reduce((a, p) => a + p.x, 0) / ps.length, ps.reduce((a, p) => a + p.y, 0) / ps.length);
 // Winkelbogen als Linie, gegen den Uhrzeigersinn von a1 nach a2
-const arc = (c, a1, a2, r, cls = 'kb') => { const d = ((a2 - a1) % 360 + 360) % 360, p1 = pol(r, a1, c), p2 = pol(r, a1 + d, c);
+const arc = (c, a1, a2, r, cls = 'zk') => { const d = ((a2 - a1) % 360 + 360) % 360, p1 = pol(r, a1, c), p2 = pol(r, a1 + d, c);
   return `<path class="${cls}" d="M${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 ${d > 180 ? 1 : 0} 0 ${f(p2.x)} ${f(p2.y)}"/>`; };
 // Schnittpunkte zweier gleich großer Kreise um p und q mit Radius r
 const schnitt = (p, q, r) => { const m = mul(add(p, q), 0.5), d = sub(q, p), a = len(d) / 2, h = Math.sqrt(r * r - a * a), n = mul(unit(P(-d.y, d.x)), h); return [add(m, n), sub(m, n)]; };
@@ -194,10 +198,10 @@ Z2.fig = st => {
   if (st <= 1) return ang2() + geoTri(G2, U2);
   if (st === 2) return ang2() + geoTri(G2, U2, { at: 50 }) + lab(P(G2.x + 120, G2.y - 330), '[c1:α]~=~[c1:50°]');
   if (st <= 4) return seg(P(G2.x, 90), P(G2.x, 650)) + lab(P(G2.x + 22, 110), '*g*') + geoTri(G2, U2, { hi: { mitte: 1 } })
-    + (st === 4 ? seg(P(G2.x - 235, G2.y), P(G2.x + 235, G2.y)) + rw(G2, 0, 270, 20) + lab(P(G2.x + 230, G2.y + 26), '*j*') : '');
+    + (st === 4 ? seg(P(G2.x - 235, G2.y), P(G2.x + 235, G2.y), 'hi') + rm(G2, 0, 270) + lab(P(G2.x + 230, G2.y + 26), '*j*') : '');
   const y = G2.y - 2 * U2;
   return seg(P(545, y), P(1000, y)) + lab(P(985, y - 24), '*g*') + geoTri(G2, U2, { hi: { hilfs: 1 } })
-    + (st === 6 ? seg(P(545, G2.y), P(1000, G2.y)) + lab(P(985, G2.y + 26), '*h*') : '');
+    + (st === 6 ? seg(P(545, G2.y), P(1000, G2.y), 'hi') + lab(P(985, G2.y + 26), '*h*') : '');
 };
 
 // ---------- 3 Winkel an Geradenkreuzungen ----------
@@ -239,7 +243,7 @@ const umk = (a, b, c) => { const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) 
   return P((q(a) * (b.y - c.y) + q(b) * (c.y - a.y) + q(c) * (a.y - b.y)) / d, (q(a) * (c.x - b.x) + q(b) * (a.x - c.x) + q(c) * (b.x - a.x)) / d); };
 const U5 = umk(TA, TB, TC);
 const ms = (p, q) => { const m = mul(add(p, q), 0.5), d = unit(sub(U5, m)), dl = len(sub(U5, m));
-  return seg(sub(m, mul(d, 40)), add(m, mul(d, dl + 60)), 'kn') + rw(m, dirOf(m, q), dirOf(m, U5), 14); };
+  return seg(sub(m, mul(d, 40)), add(m, mul(d, dl + 60)), 'ms') + rm(m, dirOf(m, q), dirOf(m, U5)); };
 const Z5 = spalte([
   ['Mittelsenkrechte', 0, 34, 'tb'],
   ['Kreise um *A* und *B* mit gleichem Radius, größer als die halbe Strecke.', 8],
@@ -254,13 +258,13 @@ Z5.fig = st => {
   if (st <= 2) return seg(A5, B5) + ecke(A5, B5, 'A') + ecke(B5, A5, 'B')
     + (st >= 1 ? X5.map(x => bogen(A5, x, R5) + bogen(B5, x, R5)).join('') : '')
     // Die Gerade geht durch beide Schnittpunkte und über sie hinaus.
-    + (st >= 2 ? seg(add(X5[0], mul(unit(sub(X5[0], X5[1])), 50)), add(X5[1], mul(unit(sub(X5[1], X5[0])), 50)), 'kn') + rw(M, 0, 90, 16) : '')
-    + (st >= 1 ? X5.map(x => dot(x, 7)).join('') : '');
+    + (st >= 2 ? seg(add(X5[0], mul(unit(sub(X5[0], X5[1])), 50)), add(X5[1], mul(unit(sub(X5[1], X5[0])), 50)), 'hi') + rm(M, 0, 90) : '')
+    + (st >= 1 ? X5.map(x => dot(x, 8, 'ip')).join('') : '');
   const T = [TA, TB, TC], Mt = mitte(T);
   let s = poly(T) + ecke(TA, Mt, 'A') + ecke(TB, Mt, 'B') + ecke(TC, Mt, 'C');
   if (st >= 4) s += ms(TA, TB) + ms(TA, TC);
-  if (st >= 5) s += dot(U5) + luecke(U5, [mul(add(TA, TB), 0.5), mul(add(TA, TC), 0.5), add(U5, sub(U5, mul(add(TA, TB), 0.5))), add(U5, sub(U5, mul(add(TA, TC), 0.5)))], 'U');
-  if (st >= 6) s += circ(U5, len(sub(TA, U5)), 'kr');
+  if (st >= 5) s += dot(U5, 10) + luecke(U5, [mul(add(TA, TB), 0.5), mul(add(TA, TC), 0.5), add(U5, sub(U5, mul(add(TA, TB), 0.5))), add(U5, sub(U5, mul(add(TA, TC), 0.5)))], 'U');
+  if (st >= 6) s += circ(U5, len(sub(TA, U5)), 'ucirc');
   return s;
 };
 
@@ -270,7 +274,7 @@ const DD = P(580, 610), DE = P(990, 610), DF = P(760, 240);
 const ink = (a, b, c) => { const la = len(sub(b, c)), lb = len(sub(a, c)), lc = len(sub(a, b)), s = la + lb + lc;
   return P((la * a.x + lb * b.x + lc * c.x) / s, (la * a.y + lb * b.y + lc * c.y) / s); };
 const W6 = ink(DD, DE, DF), L6 = P(W6.x, DD.y);
-const wh = p => seg(p, add(W6, mul(unit(sub(W6, p)), 60)), 'kn');
+const wh = p => seg(p, add(W6, mul(unit(sub(W6, p)), 60)), 'ms');
 const Z6 = spalte([
   ['Winkelhalbierende', 0, 34, 'tb'],
   ['Bogen um den Scheitel.', 8],
@@ -283,14 +287,14 @@ const Z6 = spalte([
 Z6.fig = st => {
   if (st < 0) return '';
   if (st <= 3) return seg(S6, pol(390, 0, S6)) + seg(S6, pol(400, 80, S6)) + dot(S6) + lab(add(S6, P(-26, 14)), '*S*')
-    + (st >= 1 ? arc(S6, -8, 88, 170) + dot(P1, 6) + dot(P2, 6) : '')
-    + (st >= 2 ? bogen(P1, X6, 150) + bogen(P2, X6, 150) : '')
-    + (st >= 3 ? seg(S6, pol(420, 40, S6), 'kn') : '');
+    + (st >= 1 ? arc(S6, -8, 88, 170) + dot(P1, 8, 'ip') + dot(P2, 8, 'ip') : '')
+    + (st >= 2 ? bogen(P1, X6, 150) + bogen(P2, X6, 150) + dot(X6, 8, 'ip') : '')
+    + (st >= 3 ? seg(S6, pol(420, 40, S6), 'hi') : '');
   const T = [DD, DE, DF], Mt = mitte(T);
   let s = poly(T) + ecke(DD, Mt, 'D') + ecke(DE, Mt, 'E') + ecke(DF, Mt, 'F');
   if (st >= 5) s += wh(DD) + wh(DE);
-  if (st >= 6) s += dot(W6) + luecke(W6, [DD, DE, add(W6, sub(W6, DD)), add(W6, sub(W6, DE)), L6], 'W');
-  if (st >= 7) s += seg(W6, L6, 'kd') + rw(L6, 0, 90, 14) + circ(W6, len(sub(W6, L6)), 'kr');
+  if (st >= 6) s += dot(W6, 10) + luecke(W6, [DD, DE, add(W6, sub(W6, DD)), add(W6, sub(W6, DE)), L6], 'W');
+  if (st >= 7) s += circ(W6, len(sub(W6, L6)), 'ucirc') + seg(W6, L6, 'thin') + rm(L6, 0, 90);
   return s;
 };
 
