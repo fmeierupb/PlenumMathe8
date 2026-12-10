@@ -41,13 +41,20 @@ html.fs.wide img{height:auto;background:#fff;margin-bottom:12px}
 <script>
 'use strict';
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zeichnen", "ab-winkel-geradenkreuzungen": "Winkel an Geradenkreuzungen", "ab-stufenwinkel-wechselwinkel": "Stufenwinkel und Wechselwinkel", "ab-ueben-winkel": "Wiederholung Winkel", "ab-winkelsumme": "Winkelsumme im Dreieck und Viereck", "ab-mittelsenkrechte-winkelhalbierende": "Mittelsenkrechte und Winkelhalbierende", "ab-umkreis-inkreis": "Umkreis und Inkreis", "ab-dreiecke-zeichnen": "Dreiecke zeichnen", "checkliste-vorlage": "Checkliste zur Klausur", "weihnachtsraetsel": "Weihnachtsrätsel", "weihnachtsraetsel-loesung": "Lösung Weihnachtsrätsel"};
+const AB = {"ab-wiederholung": "Wiederholung", "ab-winkel-zeichnen": "Winkel zeichnen", "ab-winkel-geradenkreuzungen": "Winkel an Geradenkreuzungen", "ab-stufenwinkel-wechselwinkel": "Stufenwinkel und Wechselwinkel", "ab-ueben-winkel": "Wiederholung Winkel", "ab-winkelsumme": "Winkelsumme im Dreieck und Viereck", "ab-mittelsenkrechte-winkelhalbierende": "Mittelsenkrechte und Winkelhalbierende", "ab-umkreis-inkreis": "Umkreis und Inkreis", "ab-dreiecke-zeichnen": "Dreiecke zeichnen", "checkliste-vorlage": "Checkliste zur Klausur", "weihnachtsraetsel": "Weihnachtsrätsel", "weihnachtsraetsel-loesung": "Lösung Weihnachtsrätsel", "checkliste-klausur": "Checkliste Klausur", "checkliste-klausur-loesungen": "Musterlösung Checkliste Klausur"};
 const q = new URLSearchParams(location.search).get('n'), n = AB[q] ? q : Object.keys(AB)[0];
 document.getElementById('img').src = 'ab/' + n + '.svg';
 // Seite 2: eigene Rückseite, sonst Kästchen
 document.getElementById('img2').src = ['ab-winkel-zeichnen', 'ab-mittelsenkrechte-winkelhalbierende', 'ab-umkreis-inkreis', 'ab-dreiecke-zeichnen', 'checkliste-vorlage', 'weihnachtsraetsel'].includes(n) ? 'ab/' + n + '-2.svg' : 'ab/kaestchen.svg';
 // Die Lösung zum Weihnachtsrätsel hat nur eine Seite, ohne Kästchenseite.
 if (n === 'weihnachtsraetsel-loesung') document.getElementById('img2').remove();
+// Die Checkliste hat vier Seiten mit eigenen Kästchenseiten, die Musterlösung nur eine Seite.
+if (n === 'checkliste-klausur') {
+  const i2 = document.getElementById('img2');
+  i2.src = 'ab/' + n + '-2.svg';
+  for (let k = 4; k >= 3; k--) { const im = document.createElement('img'); im.src = 'ab/' + n + '-' + k + '.svg'; im.alt = 'Seite ' + k; i2.after(im); }
+}
+if (n === 'checkliste-klausur-loesungen') document.getElementById('img2').remove();
 document.getElementById('img').alt = AB[n];
 document.getElementById('pdf').href = 'ab/' + n + '.pdf';
 document.getElementById('t').textContent = AB[n];
