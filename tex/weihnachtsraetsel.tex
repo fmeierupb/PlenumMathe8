@@ -16,9 +16,10 @@
 \setmainfont{SourceSans3}[Path=fonts/, Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold]
 \renewcommand\normalsize{\fontsize{13}{19}\selectfont}
 \newcommand\klein{\fontsize{11}{14}\selectfont}
-\definecolor{ink}{HTML}{1F1D1A}
-\definecolor{kopf}{HTML}{E6E6E6}
-\definecolor{gitter}{HTML}{B4B4B4}
+% Nur reines Schwarz und Grau, damit Farbdrucker Schwarz nicht aus Farben mischen
+\definecolor{ink}{gray}{0}
+\definecolor{kopf}{gray}{0.9}
+\definecolor{gitter}{gray}{0.706}
 \newcommand\titel[1]{{\bfseries\fontsize{28}{30}\selectfont #1\par}\vspace{2.5mm}\hrule height 1.2pt\vspace{4mm}}
 \newcommand\aufgabe[2]{\par\noindent\begin{tikzpicture}[baseline=(n.base)]
   \node[circle,fill=ink,text=white,minimum size=7mm,inner sep=0,font=\bfseries\fontsize{12}{12}\selectfont] (n) {#1};
