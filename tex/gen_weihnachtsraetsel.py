@@ -212,22 +212,23 @@ def fassung(nr, wort, rng):
              rf"\textbf{{b)}}\hspace{{2mm}}{k}\textit{{a}} + {k*m} = {k} · (\textit{{a}} + \linie{{14mm}})\hspace{{2mm}}\code{{4}}\par\vspace{{5mm}}")
 
     # 3 Tannenbaum und Paket
-    al = rng.choice([40, 50, 70, 80])
+    # Beide Schenkel an α mindestens 6 cm lang, damit man mit dem Geodreieck messen kann
+    al = rng.choice([50, 60])
     ga = 180 - 2 * al
-    codes[5] = optionen(rng, al, [180 - al, ga], next(W)); rr['r5'] = al
+    codes[5] = optionen(rng, al, [180 - al, al + 10], next(W)); rr['r5'] = al
     codes[6] = optionen(rng, ga, [180 - al, 90 - al if al < 90 else 2 * al], next(W)); rr['r6'] = ga
     r.append(r"\aufgabe{3}{Miss und berechne die Winkel.}")
     s = []
-    b = min(46, 2 * 60 / math.tan(math.radians(al)))
+    b = max(60, 120 * math.cos(math.radians(al)))
     h = b / 2 * math.tan(math.radians(al))
-    bx0, by0 = 8 + (46 - b) / 2, -66
+    bx0, by0 = 2 + (78 - b) / 2, -66
     A_, B_, C_ = (bx0, by0), (bx0 + b, by0), (bx0 + b / 2, by0 + h)
     s += [rf"\draw[line width=1.1pt,line join=round] ({A_[0]:.4f},{A_[1]}) -- ({B_[0]:.4f},{B_[1]}) -- ({C_[0]:.4f},{C_[1]:.4f}) -- cycle;",
           rf"\draw[line width=1pt] ({bx0+b/2-4:.4f},{by0}) rectangle ({bx0+b/2+4:.4f},{by0-6});",
           rf"\node[star,star points=5,star point ratio=2.3,draw=ink,line width=0.7pt,inner sep=0,minimum size=6mm] at ({C_[0]:.2f},{C_[1]+3.6:.2f}) {{}};"]
     s += bogen(*A_, 0, al, 7, "α") + bogen(*B_, 180 - al, 180, 7, "β") + bogen(*C_, 270 - ga / 2, 270 + ga / 2, 9 if ga >= 40 else 12, "γ", lr=4)
-    s += [r"\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (58,-2) {\textbf{a)} Miss α.\\[1mm]α = \linie{14mm}°\hspace{2mm}\code{5}};",
-          r"\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (58,-26) {\textbf{b)} β ist so groß wie α. Berechne γ.\\[1mm]γ = \linie{14mm}°\hspace{2mm}\code{6}};"]
+    s += [r"\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (86,-2) {\textbf{a)} Miss α.\\[1mm]α = \linie{14mm}°\hspace{2mm}\code{5}};",
+          r"\node[anchor=north west,inner sep=0,align=left,text width=40mm] at (86,-26) {\textbf{b)} β ist so groß wie α. Berechne γ.\\[1mm]γ = \linie{14mm}°\hspace{2mm}\code{6}};"]
     # Viereck ABCD mit gegebenen Winkeln bei A, B, C. δ bei D ist gesucht.
     lr = lambda w: 4.6 + max(0, 100 - w) * 0.03
     while True:
@@ -239,7 +240,7 @@ def fassung(nr, wort, rng):
         if lc < 14 or ld < 14:
             continue
         xs, ys = [p[0] for p in Pq], [p[1] for p in Pq]
-        sk = min(46 / (max(xs) - min(xs)), 56 / (max(ys) - min(ys)))
+        sk = min(46 / (max(xs) - min(xs)), 46 / (max(ys) - min(ys)))
         Pq = [(x * sk, y * sk) for x, y in Pq]
         xs, ys = [p[0] for p in Pq], [p[1] for p in Pq]
         # Bögen und Beschriftungen: (Anfang, Ende, Radius, Abstand der Beschriftung, Text)
@@ -250,12 +251,12 @@ def fassung(nr, wort, rng):
             continue
         break
     codes[7] = optionen(rng, wd, [180 - wd, 360 - wd], next(W)); rr['r7'] = wd
-    ox, oy = 104 - min(xs), -64 - min(ys)
+    ox, oy = 136 + (46 - (max(xs) - min(xs))) / 2 - min(xs), -69 - min(ys)
     Q = [(ox + x, oy + y) for x, y in Pq]
     s.append(r"\draw[line width=1.1pt,line join=round] " + " -- ".join(f"({x:.4f},{y:.4f})" for x, y in Q) + " -- cycle;")
     for p, g in zip(Q, BG):
         s += bogen(*p, g[0], g[1], g[2], g[4], lr=g[3])
-    s += [rf"\node[anchor=north west,inner sep=0,align=left,text width=36mm] at ({max(152, 104 + max(xs) - min(xs) + 6):.1f},-14) {{\textbf{{c)}} Berechne δ.\\[1mm]δ = \linie{{14mm}}°\\[1mm]\code{{7}}}};"]
+    s += [r"\node[anchor=north west,inner sep=0,align=left,text width=46mm] at (136,-2) {\textbf{c)} Berechne δ.\\[1mm]δ = \linie{14mm}°\hspace{2mm}\code{7}};"]
     r.append(bild(73, s, top=2) + r"\vspace{4mm}")
 
     # 4 Parallelen
