@@ -39,6 +39,8 @@ PRE = r"""% !TeX program = xelatex
 \newcommand\rest{\leaders\hrule height -0.62mm depth 0.9mm\hfill\null}
 \newcommand\idx[2]{#1\textsubscript{#2}}
 \AtBeginDocument{\normalsize\RaggedRight\color{ink}}
+% Drucker sollen nicht verkleinern, damit die Kästchen 5 mm bleiben
+\special{pdf:docview <</ViewerPreferences <</PrintScaling /None>> >>}
 \begin{document}
 """
 

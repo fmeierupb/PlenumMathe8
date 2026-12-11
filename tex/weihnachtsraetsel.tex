@@ -31,6 +31,8 @@
 \newcommand\rest{\leaders\hrule height -0.62mm depth 0.9mm\hfill\null}
 \newcommand\idx[2]{#1\textsubscript{#2}}
 \AtBeginDocument{\normalsize\RaggedRight\color{ink}}
+% Drucker sollen nicht verkleinern, damit die Kästchen 5 mm bleiben
+\special{pdf:docview <</ViewerPreferences <</PrintScaling /None>> >>}
 \begin{document}
 \titel{Weihnachtsrätsel}
 Zu jedem Ergebnis mit Kreis wie \code{1} steht in der Codetabelle auf Seite 2 ein Buchstabe. Zusammen ergeben sie das Lösungswort.\par\vspace{3mm}
