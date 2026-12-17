@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script>(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mathe 8">
+<meta name="theme-color" content="#0f766e">
+<title>Dreiecke und Kongruenz</title>
+<style>
+:root{--bg:#fbfaf6;--fg:#161a22;--mut:#9aa0ad;--line:#d9d7cf;--c1:#2563eb;--c2:#f08a00;--c3:#12a150;--btn:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--fg:#f0f2f6;--mut:#7d8596;--line:#343b48;--c1:#5b9bff;--c2:#ffad33;--c3:#3ddc84;--btn:#1f242d}}
+:root[data-theme=dark]{--bg:#12151b;--fg:#f0f2f6;--mut:#7d8596;--line:#343b48;--c1:#5b9bff;--c2:#ffad33;--c3:#3ddc84;--btn:#1f242d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;padding:12px 16px calc(12px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+h1{margin:0;font-size:clamp(26px,4.2vw,52px);line-height:1.15;min-height:1.2em}
+#fig{flex:1;min-height:0;width:100%;touch-action:none}
+#txt{font-size:clamp(18px,2.6vw,32px);min-height:1.4em;text-align:center}
+#eq{font-size:clamp(22px,3.6vw,44px);font-weight:700;min-height:1.4em;text-align:center;font-variant-numeric:tabular-nums;line-height:1.35}
+#eq .dim{opacity:.4;font-size:.8em}
+#eq .k.c1{color:var(--c1)}#eq .k.c2{color:var(--c2)}#eq .k.c3{color:var(--c3)}#eq .k.cr{color:#d81e1e}#eq .k.n{color:var(--mut)}
+footer{display:flex;gap:10px;align-items:center;margin-top:10px}
+#extras{display:flex;gap:10px;margin:0 auto}
+button{font:inherit;font-size:clamp(16px,2vw,24px);color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.3}
+#menu{font:inherit;font-size:clamp(16px,2vw,24px);color:inherit;background:var(--btn);border:1px solid var(--line);border-radius:12px;padding:12px 18px;text-decoration:none}
+#fs svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+#fs .fo,html.fs #fs .fi{display:none}
+html.fs #fs .fo{display:inline}
+#cnt{color:var(--mut);font-size:clamp(14px,1.6vw,20px);min-width:3.5em;text-align:center}
+#next{background:var(--c1);border-color:var(--c1);color:#fff;font-weight:700;margin-left:auto}
+footer{flex-wrap:wrap;row-gap:8px}
+#extras{flex-wrap:wrap;justify-content:center}
+#extras:empty{display:none}
+body.ohnetxt #txt{display:none}
+/* Folien mit eng: Die Zeichnung reicht von der Überschrift bis zur Knopfleiste. Text und Schritte liegen unten darüber.
+   Linien und Kreise laufen ungeschnitten unter Überschrift, Textzeilen und Knopfleiste durch. */
+body.eng{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;padding-top:0;padding-bottom:0}
+body.eng>*{grid-column:1}
+body.eng h1{grid-row:1;position:relative;z-index:1;padding-top:12px}
+body.eng #fig{grid-row:2/5;height:100%;overflow:visible;position:relative;z-index:0}
+body.eng #txt{grid-row:3;position:relative;z-index:1}
+body.eng #eq{grid-row:4;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;pointer-events:none}
+body.eng #txt:empty{display:none}
+body.eng footer{grid-row:5;position:relative;z-index:1;margin-top:0;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+/* Handy hochkant: Zusatzknöpfe in eine eigene Zeile, Zurück nur als Pfeil. Was trotzdem nicht passt, bricht um, statt aus dem Bild zu rutschen. */
+@media (max-width:700px){#extras{order:9;flex-basis:100%;margin:0}#next{margin-left:auto}footer{gap:8px}button,#menu{padding:10px 12px}#cnt{min-width:0}}
+@media (max-width:420px){#prev .lbl{display:none}}
+svg .ln{stroke:var(--fg);stroke-width:5;stroke-linecap:round;fill:none}
+svg .thin{stroke:var(--fg);stroke-width:3;stroke-linecap:round;fill:none}
+svg .da{stroke:var(--mut);stroke-width:3;stroke-dasharray:12 9;fill:none}
+svg .hi{stroke:var(--c3);stroke-width:5;stroke-linecap:round;fill:none}
+svg .zk{stroke:var(--c2);stroke-width:3;stroke-dasharray:10 8;fill:none}
+/* Zirkelbögen in der Farbe ihrer Ecke: A rot, B lila, C orange */
+svg .zA,svg .zB,svg .zC{stroke-width:3.5;stroke-dasharray:10 8;fill:none}
+svg .zA{stroke:#d81e1e}svg .zB{stroke:#8b3fd1}svg .zC{stroke:#e08a00}
+svg .fA{fill:#d81e1e}svg .fB{fill:#8b3fd1}svg .fC{fill:#e08a00}
+svg text.fA,svg text.fB,svg text.fC{font:700 30px system-ui,sans-serif}
+svg .wd{stroke:none}
+svg .n{fill:var(--mut);opacity:.3}
+svg .c1{fill:var(--c1);opacity:.62}
+svg .c2{fill:var(--c2);opacity:.62}
+svg .c3{fill:var(--c3);opacity:.62}
+svg .cr{fill:#d81e1e;opacity:.62}
+svg .tx{fill:var(--fg);font:700 30px system-ui,sans-serif}
+svg .ts{fill:var(--mut);font:600 24px system-ui,sans-serif}
+svg .tr{fill:#d81e1e}
+svg .tk{fill:var(--fg);font:700 33px system-ui,sans-serif}
+svg .tc1{fill:var(--c1)}
+svg .tc3{fill:var(--c3)}
+svg .pt{fill:var(--fg)}
+svg .mk{fill:var(--c3)}
+svg .hd{fill:var(--c1);opacity:.28}
+svg .ip{fill:var(--c2)}
+svg .hs{fill:var(--mut);opacity:.55}
+svg .pool{fill:var(--c1);opacity:.25;stroke:var(--c1);stroke-width:3}
+/* Steinrand um den Goldfischteich. Der Rand berührt den Zaun, das Wasser liegt innen. */
+svg .scherbe{fill:var(--mut);opacity:.3;stroke:var(--fg);stroke-width:2}
+svg .wasser{fill:#4a9fe0;opacity:.55}
+svg .welle{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+svg .stein{fill:var(--mut);opacity:.75}
+svg .fisch{fill:#f08a24}
+svg .brett{fill:#c8955c;opacity:.45}
+svg .tisch{fill:#a0632d;opacity:.55;stroke:var(--fg);stroke-width:3}
+svg .prand{fill:var(--mut);opacity:.35;stroke:var(--mut);stroke-width:2}
+svg .grass{fill:var(--c3);opacity:.12}
+svg .fence{stroke:#8a5a2b;stroke-width:7;stroke-linejoin:round;fill:none}
+svg .gr{stroke:var(--mut);stroke-width:1;opacity:.45}
+svg .ax{stroke:var(--fg);stroke-width:3.5;fill:none}
+svg .axf{fill:var(--fg)}
+svg .px{stroke:var(--c1);stroke-width:5;stroke-linecap:round;fill:none}
+svg .pxf{fill:var(--c1)}
+svg .py{stroke:var(--c3);stroke-width:5;stroke-linecap:round;fill:none}
+svg .pyf{fill:var(--c3)}
+svg .meer{fill:#4a9fe0;opacity:.25}
+svg .insel{fill:#e2c27a;opacity:.85;stroke:#b8954a;stroke-width:3}
+svg .schatz{stroke:#d81e1e;stroke-width:8;stroke-linecap:round}
+svg .palme{fill:var(--c3);opacity:.8}
+svg .stamm{stroke:#8a5a2b;stroke-width:7;stroke-linecap:round}
+svg .strasse{stroke:#c9c4b5;stroke-width:16;stroke-linecap:round;stroke-linejoin:round;fill:none}
+svg .geb{fill:#8d8f96;opacity:.75}
+svg .hof{fill:#cfc6b0;opacity:.8}
+svg .wald{fill:#3f8f4e;opacity:.45}
+svg .bahn{fill:#d0573c;opacity:.7}
+svg .rasen{fill:#4caf50;opacity:.55}
+svg .grad{stroke:#fff;stroke-width:2.5;opacity:.85;stroke-dasharray:8 6}
+svg .gradw{stroke:#ffd84d;stroke-width:4;stroke-dasharray:12 8}
+svg .pin{fill:#d81e1e;stroke:#fff;stroke-width:3}
+svg .sn{fill:var(--fg);font:600 22px system-ui,sans-serif;opacity:.75}
+svg .ms{stroke:var(--c3);stroke-width:4;fill:none}
+svg .ucirc{stroke:var(--c1);stroke-width:4;fill:none}
+svg .bad{stroke:#d81e1e;stroke-width:3;stroke-dasharray:10 8;fill:none}
+svg .stick{stroke:#8a5a2b;stroke-width:14;stroke-linecap:round}
+svg .joint{fill:#20140a}
+svg .merkbox{fill:rgba(18,161,80,.08);stroke:var(--c3);stroke-width:3}
+svg .tc2{fill:var(--c2)}
+body.ohneeq #eq{display:none}
+body.ziehbar{touch-action:none}
+#info{margin:0 auto;font-weight:700;font-size:clamp(18px,2.4vw,28px);white-space:nowrap;font-variant-numeric:tabular-nums}
+#info:empty{display:none}
+@media (max-width:700px){#info{order:8;flex-basis:100%;margin:0;text-align:center}}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<svg id="fig" viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg"></svg>
+<div id="txt"></div>
+<div id="eq"></div>
+<footer>
+  <a id="menu" href="./">Menü</a><button id="fs" aria-label="Vollbild" title="Vollbild (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fi" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fo" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button><button id="prev" aria-label="Zurück">‹<span class="lbl"> Zurück</span></button><span id="cnt"></span>
+  <div id="info"></div>
+  <div id="extras"></div>
+  <button id="next">Weiter ›</button>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const P = (x, y) => ({ x, y });
+const M = P(400, 260);
+// Winkel mathematisch: gegen den Uhrzeigersinn, 0° zeigt nach rechts.
+const pol = (r, w, c = M) => P(c.x + r * Math.cos(rad(w)), c.y - r * Math.sin(rad(w)));
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const dirOf = (c, p) => (deg(Math.atan2(-(p.y - c.y), p.x - c.x)) + 360) % 360;
+const f = n => n.toFixed(1);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[rnd(0, a.length - 1)];
+// Gradzahl in der Farbe ihres Winkelbogens (Klasse wie beim wedge)
+const kz = (c, v) => `<span class="k ${c}">${v}°</span>`;
+// Winkelname in der Farbe seines Bogens
+const kg = (c, s) => `<span class="k ${c}">${s}</span>`;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const lines = (arr, n = arr.length) => arr.slice(0, n).map((l, i) => `<div class="${i < n - 1 ? 'dim' : ''}">${l}</div>`).join('');
+const text = (p, s, c = 'tx') => `<text class="${c}" x="${f(p.x)}" y="${f(p.y)}" text-anchor="middle" dominant-baseline="central">${s}</text>`;
+const seg = (p, q, c = 'ln') => `<line class="${c}" x1="${f(p.x)}" y1="${f(p.y)}" x2="${f(q.x)}" y2="${f(q.y)}"/>`;
+const dot = (p, r = 8, c = 'pt') => `<circle class="${c}" cx="${f(p.x)}" cy="${f(p.y)}" r="${r}"/>`;
+const circ = (m, r, c = 'thin') => `<circle class="${c}" cx="${f(m.x)}" cy="${f(m.y)}" r="${f(r)}"/>`;
+const handle = p => `<circle class="hd" cx="${f(p.x)}" cy="${f(p.y)}" r="22"/>` + dot(p, 8);
+const poly = (ps, c = 'ln') => `<polygon class="${c}" points="${ps.map(p => f(p.x) + ',' + f(p.y)).join(' ')}"/>`;
+// Gerade durch p mit Richtung w, über das Bild hinaus verlängert.
+const xline = (p, w, c = 'ln') => seg(pol(900, w, p), pol(900, w + 180, p), c);
+// Winkelfläche gegen den Uhrzeigersinn von a1 nach a2, Beschriftung außerhalb des Bogens.
+function wedge(c, a1, a2, r, cls, label, tcls = 'tx', cap = 250) {
+  let d = ((a2 - a1) % 360 + 360) % 360; if (d === 0 && a2 !== a1) d = 360; if (d <= 0) return '';
+  const p1 = pol(r, a1, c), p2 = pol(r, a1 + d, c);
+  let s = d >= 360 ? `<circle class="wd ${cls}" cx="${f(c.x)}" cy="${f(c.y)}" r="${r}"/>`
+    : `<path class="wd ${cls}" d="M${f(c.x)} ${f(c.y)}L${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 ${d > 180 ? 1 : 0} 0 ${f(p2.x)} ${f(p2.y)}Z"/>`;
+  if (label) {
+    const half = String(label).length * 8.5 + 8;
+    const lr = Math.min(cap, Math.max(r + 40, half / Math.tan(rad(Math.min(d, 178) / 2))));
+    s += text(pol(lr, a1 + d / 2, c), label, tcls);
+  }
+  return s;
+}
+// Innenwinkel an Ecke v zwischen den Strahlen zu p und q (kleinerer Winkel).
+function inner(v, p, q, r, cls, label, tcls, cap) {
+  let a1 = dirOf(v, p), a2 = dirOf(v, q);
+  if (((a2 - a1) % 360 + 360) % 360 > 180) [a1, a2] = [a2, a1];
+  return wedge(v, a1, a2, r, cls, label, tcls, cap);
+}
+const angleAt = (v, p, q) => { const d = Math.abs(dirOf(v, p) - dirOf(v, q)); return d > 180 ? 360 - d : d; };
+const cm = px => (Math.round(px / 5) / 10).toFixed(1).replace('.', ',');
+// Beschriftung eines Innenwinkels außen an der Ecke v, damit sie auch bei spitzen Winkeln lesbar bleibt.
+function outLab(v, p, q, s, cls = 'tx') {
+  const a1 = dirOf(v, p), a2 = dirOf(v, q), d = ((a2 - a1) % 360 + 360) % 360;
+  const w = (d <= 180 ? a1 + d / 2 : a2 + (360 - d) / 2) + 180, ux = Math.cos(rad(w)), uy = Math.sin(rad(w)), hw = 8.5 * String(s).length;
+  const pt = pol(26 + hw * Math.abs(ux) + 16 * Math.abs(uy), w, v);
+  return text(P(clamp(pt.x, hw + 6, 794 - hw), clamp(pt.y, 18, 502)), s, cls);
+}
+
+const km = px => (Math.round(px / 10) / 10).toFixed(1).replace('.', ',');
+const house = (p, l, dy = -64) => `<rect class="hs" x="${p.x - 22}" y="${p.y - 14}" width="44" height="34"/>` + poly([P(p.x - 28, p.y - 14), P(p.x + 28, p.y - 14), P(p.x, p.y - 40)], 'hs') + text(P(p.x, p.y + dy), l);
+const mid = (p, q) => P((p.x + q.x) / 2, (p.y + q.y) / 2);
+const msLine = (p, q, c = 'ms') => xline(mid(p, q), dirOf(p, q) + 90, c);
+function ccenter(A, B, C) {
+  const d = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+  const a2 = A.x * A.x + A.y * A.y, b2 = B.x * B.x + B.y * B.y, c2 = C.x * C.x + C.y * C.y;
+  return P((a2 * (B.y - C.y) + b2 * (C.y - A.y) + c2 * (A.y - B.y)) / d, (a2 * (C.x - B.x) + b2 * (A.x - C.x) + c2 * (B.x - A.x)) / d);
+}
+function icenter(A, B, C) { const a = dist(B, C), b = dist(A, C), c = dist(A, B), s = a + b + c; return P((a * A.x + b * B.x + c * C.x) / s, (a * A.y + b * B.y + c * C.y) / s); }
+const dline = (p, a, b) => Math.abs((b.x - a.x) * (a.y - p.y) - (a.x - p.x) * (b.y - a.y)) / dist(a, b);
+function footOn(p, a, b) { const l = dist(a, b), ux = (b.x - a.x) / l, uy = (b.y - a.y) / l, t = (p.x - a.x) * ux + (p.y - a.y) * uy; return P(a.x + t * ux, a.y + t * uy); }
+const bisDir = (v, p, q) => { const u1 = pol(1, dirOf(v, p)), u2 = pol(1, dirOf(v, q)); return dirOf(P(0, 0), P(u1.x + u2.x - 2 * M.x, u1.y + u2.y - 2 * M.y)); };
+// Winkelhalbierende von der Ecke v bis zur gegenüberliegenden Seite pq.
+function bisLine(v, p, q) {
+  const d = bisDir(v, p, q), ux = Math.cos(rad(d)), uy = -Math.sin(rad(d)), ex = q.x - p.x, ey = q.y - p.y;
+  const det = ux * (-ey) - uy * (-ex), t = ((p.x - v.x) * (-ey) - (p.y - v.y) * (-ex)) / det;
+  return seg(v, P(v.x + t * ux, v.y + t * uy), 'ms');
+}
+// Rechter Winkel wie im Schulbuch: Winkelbogen mit Punkt. Der Punkt sitzt im Schwerpunkt der Viertelkreisfläche (0,6 r auf der Winkelhalbierenden).
+const rightMark = (c, w, s = 18) => { const r = s * 1.6, p1 = pol(r, w, c), p2 = pol(r, w + 90, c), d = pol(r * 0.6, w + 45, c); return `<path class="thin" d="M${f(p1.x)} ${f(p1.y)}A${r} ${r} 0 0 0 ${f(p2.x)} ${f(p2.y)}"/><circle cx="${f(d.x)}" cy="${f(d.y)}" r="3.5" style="fill:var(--fg)"/>`; };
+const sideOf = (p, a, b) => Math.sign((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x));
+const inside = (p, T) => { const s0 = sideOf(T[2], T[0], T[1]); return sideOf(p, T[0], T[1]) === s0 && sideOf(p, T[1], T[2]) === sideOf(T[0], T[1], T[2]) && sideOf(p, T[2], T[0]) === sideOf(T[1], T[2], T[0]); };
+const minAng = T => Math.min(...T.map((v, i) => angleAt(v, T[(i + 1) % 3], T[(i + 2) % 3])));
+const labT = (T, names = 'ABC', cl = ['tx', 'tx', 'tx']) => { const m = P((T[0].x + T[1].x + T[2].x) / 3, (T[0].y + T[1].y + T[2].y) / 3); return T.map((v, i) => { const l = dist(v, m); return text(P(v.x + (v.x - m.x) / l * 30, v.y + (v.y - m.y) / l * 30), names[i], cl[i]); }).join(''); };
+
+// ---------- Koordinatensystem ----------
+// Ursprung O und Einheit U in Bildpunkten. Eine Einheit sind 1 cm, also zwei Kästchen im Heft.
+const O = P(70, 470), U = 56, XM = 12, YM = 7;
+const K = (x, y) => P(O.x + x * U, O.y - y * U);
+// Pfeil von p nach q mit Spitze
+function pfeil(p, q, cl, fl) {
+  const w = dirOf(p, q), a = pol(18, w + 150, q), b = pol(18, w - 150, q);
+  return seg(p, pol(10, w + 180, q), cl) + poly([q, a, b], fl);
+}
+// Kästchengitter in halben Einheiten, wie Karopapier
+function gitter() {
+  let s = '';
+  for (let i = 0; i <= XM * 2 + 1; i++) s += seg(K(i / 2, -0.5), K(i / 2, YM + 0.5), 'gr');
+  for (let j = -1; j <= YM * 2 + 1; j++) s += seg(K(-0.5, j / 2), K(XM + 0.5, j / 2), 'gr');
+  return s;
+}
+// Achsen schrittweise: 1 x-Achse, 2 Zahlen auf der x-Achse, 3 y-Achse, 4 Zahlen auf der y-Achse, 5 Ursprung
+function achsen(k = 5) {
+  let s = '';
+  if (k >= 1) s += pfeil(K(-0.3, 0), K(XM + 0.6, 0), 'ax', 'axf') + text(P(K(XM + 0.6, 0).x - 6, O.y + 34), 'x');
+  if (k >= 2) for (let i = 1; i <= XM; i++) s += seg(K(i, 0.12), K(i, -0.12), 'ax') + text(P(K(i, 0).x, O.y + 30), i, 'ts');
+  if (k >= 3) s += pfeil(K(0, -0.3), K(0, YM + 0.6), 'ax', 'axf') + text(P(O.x + 28, K(0, YM + 0.6).y + 10), 'y');
+  if (k >= 4) for (let j = 1; j <= YM; j++) s += seg(K(0.12, j), K(-0.12, j), 'ax') + text(P(O.x - 26, K(0, j).y), j, 'ts');
+  if (k >= 5) s += dot(O, 8) + text(P(O.x - 24, O.y + 30), '0', 'ts') + text(P(O.x - 30, O.y - 26), 'O');
+  return s;
+}
+const lab = (p, l, dx = 26, dy = -24) => text(P(p.x + dx, p.y + dy), l);
+// Punkt eintragen: 1 nach rechts, 2 nach oben, 3 Punkt
+function eintragen(x, y, l, k) {
+  let s = '';
+  if (k >= 1) s += pfeil(O, K(x, 0), 'px', 'pxf') + text(P(K(x / 2, 0).x, O.y - 24), x, 'tx tc1');
+  if (k >= 2) s += pfeil(K(x, 0), K(x, y), 'py', 'pyf') + text(P(K(x, 0).x + 26, K(0, y / 2).y), y, 'tx tc3');
+  if (k >= 3) s += dot(K(x, y), 9) + lab(K(x, y), l);
+  return s;
+}
+// Punkt ablesen: 1 Linie zur x-Achse, 2 Linie zur y-Achse
+function ablesen(x, y, l, k) {
+  let s = '';
+  if (k >= 1) s += seg(K(x, y), K(x, 0), 'da') + dot(K(x, 0), 7, 'pxf') + text(P(K(x, 0).x, O.y - 24), x, 'tx tc1');
+  if (k >= 2) s += seg(K(x, y), K(0, y), 'da') + dot(K(0, y), 7, 'pyf') + text(P(O.x + 24, K(0, y).y - 22), y, 'tx tc3');
+  return s + dot(K(x, y), 9) + lab(K(x, y), l);
+}
+const kp = (l, x, y) => `${l}(${kg('c1', x)} | ${kg('c3', y)})`;
+
+// ---------- Unser Dreieck ----------
+// A(1 | 1), B(9 | 1), C(5 | 5): c = 8 cm, a = b = √32 cm ≈ 5,7 cm, α = β = 45°, γ = 90°.
+const DR = [['A', 1, 1], ['B', 9, 1], ['C', 5, 5]];
+const TA = K(1, 1), TB = K(9, 1), TC = K(5, 5), TM = P((TA.x + TB.x + TC.x) / 3, (TA.y + TB.y + TC.y) / 3);
+// Mehrere Punkte nacheinander eintragen. Je Punkt drei Schritte: nach rechts, nach oben, Punkt.
+// Die bunten Pfeile stehen nur beim Punkt, der gerade dran ist. Fertige Punkte bleiben als Punkt stehen.
+function punkte(Q, k, labs) {
+  const cur = k > 0 && k <= Q.length * 3 ? Math.ceil(k / 3) - 1 : -1;
+  return Q.map(([l, x, y], i) => {
+    const st = Math.max(0, Math.min(3, k - 3 * i));
+    if (i === cur) return eintragen(x, y, l, st).replace(lab(K(x, y), l), labs ? labs(i, x, y, l) : lab(K(x, y), l));
+    return st >= 3 ? dot(K(x, y), 9) + (labs ? labs(i, x, y, l) : lab(K(x, y), l)) : '';
+  }).join('');
+}
+// Eckenname außen an der Ecke
+const ecke = (p, l) => { const d = dist(p, TM); return text(P(p.x + (p.x - TM.x) / d * 32, p.y + (p.y - TM.y) / d * 32), l); };
+const ecken = () => dot(TA, 9) + dot(TB, 9) + dot(TC, 9) + ecke(TA, 'A') + ecke(TB, 'B') + ecke(TC, 'C');
+// Seitenname kursiv außen an der Seitenmitte
+const seite = (p, q, l, c = 'tx') => { const m = mid(p, q), d = dist(m, TM); return text(P(m.x + (m.x - TM.x) / d * 34, m.y + (m.y - TM.y) / d * 34), `<tspan font-style="italic">${l}</tspan>`, c); };
+// Winkel: α blau, β orange, γ als rechter Winkel mit Punkt, Name grün
+const walpha = (l = 'α') => wedge(TA, 0, 45, 62, 'c1', l, 'tx tc1');
+const wbeta = (l = 'β') => wedge(TB, 135, 180, 62, 'c2', l, 'tx tc2');
+const wgamma = (l = 'γ') => rightMark(TC, 225, 24) + text(pol(84, 270, TC), l, 'tx tc3');
+function dreieck(k) {
+  let s = gitter() + achsen();
+  if (k >= 10) s += poly([TA, TB, TC]);
+  return s + punkte(DR, k, (i, x, y, l) => lab(K(x, y), l, i === 2 ? 0 : (i ? 24 : -24), i === 2 ? -32 : 30));
+}
+// Beschriften: 1 c, 2 a, 3 b, 4 α, 5 β, 6 γ
+function beschriften(k) {
+  let s = gitter() + achsen();
+  if (k >= 4) s += walpha(); if (k >= 5) s += wbeta(); if (k >= 6) s += wgamma();
+  s += poly([TA, TB, TC]) + ecken();
+  if (k >= 1) s += seite(TA, TB, 'c'); if (k >= 2) s += seite(TB, TC, 'a'); if (k >= 3) s += seite(TA, TC, 'b');
+  return s;
+}
+const BTX = ['Ecken heißen A, B und C, gegen den Uhrzeigersinn.', 'Die Seite gegenüber von C heißt c.', 'Die Seite gegenüber von A heißt a.', 'Die Seite gegenüber von B heißt b.',
+  'Der Winkel bei A heißt α.', 'Der Winkel bei B heißt β.', 'Der Winkel bei C heißt γ.'];
+// Messen: 1 c, 2 a, 3 b, 4 α, 5 β, 6 γ
+function messen(k) {
+  let s = gitter() + achsen() + (k >= 4 ? walpha() : '') + (k >= 5 ? wbeta() : '') + (k >= 6 ? wgamma() : '');
+  return s + poly([TA, TB, TC]) + ecken() + seite(TA, TB, 'c') + seite(TB, TC, 'a') + seite(TA, TC, 'b');
+}
+const MZ = [`<i>c</i> = 8 cm`, `<i>a</i> ≈ 5,7 cm`, `<i>b</i> ≈ 5,7 cm`, `${kg('c1', 'α')} = ${kz('c1', 45)}`, `${kg('c2', 'β')} = ${kz('c2', 45)}`, `${kg('c3', 'γ')} = ${kz('c3', 90)}`];
+const messEq = k => k ? `<div>${MZ.slice(0, Math.min(k, 3)).join(' &nbsp;&nbsp; ')}</div>` + (k > 3 ? `<div>${MZ.slice(3, k).join(' &nbsp;&nbsp; ')}</div>` : '') : '';
+
+// ---------- Nachbauen mit drei Stücken ----------
+// Strahl von p in Richtung w, gestrichelt wie eine Hilfslinie
+const strahl = (p, w, l = 7.5) => seg(p, pol(l * U, w, p), 'thin');
+// Zirkelbogen um m mit Radius r, 30° um die Richtung w
+const bogen = (m, r, w, c = 'zk') => { const p1 = pol(r, w - 30, m), p2 = pol(r, w + 30, m); return `<path class="${c}" d="M${f(p1.x)} ${f(p1.y)}A${f(r)} ${f(r)} 0 0 0 ${f(p2.x)} ${f(p2.y)}"/>`; };
+const grund = () => gitter() + achsen();
+const strecke = () => seg(TA, TB) + dot(TA, 9) + dot(TB, 9) + ecke(TA, 'A') + ecke(TB, 'B') + seite(TA, TB, 'c');
+const fertig = () => poly([TA, TB, TC], 'hi') + ecken();
+// SSS: 1 c, 2 Bogen um A mit b, 3 Bogen um B mit a, 4 Schnittpunkt C
+function sss(k) {
+  let s = grund();
+  if (k >= 4) s += fertig();
+  if (k >= 1) s += strecke();
+  if (k >= 2) s += bogen(TA, dist(TA, TC), 45, 'zA');
+  if (k >= 3) s += bogen(TB, dist(TB, TC), 135, 'zB');
+  if (k >= 4) s += dot(TC, 9, 'ip');
+  return s;
+}
+// SWS: 1 c, 2 α an A, 3 b auf dem Strahl, 4 verbinden
+function sws(k) {
+  let s = grund();
+  if (k >= 2) s += walpha() + strahl(TA, 45);
+  if (k >= 3) s += seg(TA, TC, 'hi') + dot(TC, 9) + seite(TA, TC, 'b');
+  if (k >= 4) s += fertig();
+  if (k >= 1) s += strecke();
+  return s;
+}
+// WSW: 1 c, 2 α an A, 3 β an B, 4 Schnittpunkt C
+function wsw(k) {
+  let s = grund();
+  if (k >= 2) s += walpha() + strahl(TA, 45);
+  if (k >= 3) s += wbeta() + strahl(TB, 135);
+  if (k >= 4) s += fertig() + dot(TC, 9, 'ip');
+  if (k >= 1) s += strecke();
+  return s;
+}
+const SSST = ['Gegeben sind nur die drei Seiten.', 'Wir zeichnen c = 8 cm.', 'Zirkel auf A, Radius b = 5,7 cm.', 'Zirkel auf B, Radius a = 5,7 cm.', 'Die Bögen schneiden sich in C. Es kommt genau unser Dreieck heraus.'];
+const SWST = ['Gegeben sind zwei Seiten und der Winkel dazwischen.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'Auf dem Schenkel messen wir b = 5,7 cm ab. Dort liegt C.', 'C mit B verbinden. Wieder genau unser Dreieck.'];
+const WSWT = ['Gegeben sind eine Seite und die beiden Winkel daran.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'An B tragen wir β = 45° an.', 'Die Schenkel schneiden sich in C. Wieder genau unser Dreieck.'];
+const SSSE = `<i>a</i> = 5,7 cm &nbsp;&nbsp; <i>b</i> = 5,7 cm &nbsp;&nbsp; <i>c</i> = 8 cm`;
+const SWSE = `<i>b</i> = 5,7 cm &nbsp;&nbsp; ${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm`;
+const WSWE = `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)}`;
+
+// ---------- Drei Winkel reichen nicht ----------
+// Das kleine Dreieck hat dieselben Winkel: A(1 | 1), B'(5 | 1), C'(3 | 3)
+const SB = K(5, 1), SC = K(3, 3);
+function www(k) {
+  let s = grund() + walpha() + wbeta() + wgamma() + poly([TA, TB, TC]) + ecken();
+  if (k >= 1) s += wedge(SB, 135, 180, 44, 'c2') + rightMark(SC, 225, 16) + poly([TA, SB, SC], 'hi') + dot(SB, 9) + dot(SC, 9);
+  return s;
+}
+
+// ---------- Merkkasten ----------
+// Der Kasten ist 1640 breit und so hoch, wie die Folie es hergibt. Die Striche stehen untereinander, danach die Erklärung.
+const merkH = () => { const g = $('fig').getBoundingClientRect(); return g.width > 0 ? clamp(Math.round(1640 * g.height / g.width), 650, 1040) : 650; };
+const MERK = [['<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan>', 'Seiten gegenüber von A, B und C'],
+  ['SSS', 'drei Seiten'], ['SWS', 'zwei Seiten und der Winkel dazwischen'], ['WSW', 'eine Seite und die beiden Winkel daran'],
+  ['kongruent', 'deckungsgleich'], ['WWW', 'reicht nicht, die Größe fehlt']];
+function merk(k) {
+  const H = merkH(), R = H - 24, t = (x, y, s, fs, w = 600) => `<text x="${x}" y="${f(y)}" dy=".35em" style="fill:var(--fg);font:${w} ${fs}px system-ui,sans-serif">${s}</text>`;
+  let s = `<rect class="merkbox" x="14" y="12" width="1612" height="${R}" rx="16"/>`;
+  MERK.slice(0, k).forEach(([a, b], i) => { const y = 12 + R * (i + 0.5) / MERK.length; s += t(60, y, a, 56, 700) + t(400, y, '–', 52) + t(460, y, b, 52); });
+  return s;
+}
+
+// ---------- Ausblick: Gestelle aus Stäben ----------
+const GA1 = P(90, 430), GB1 = P(330, 430), GA2 = P(470, 430), GB2 = P(710, 430), GC2 = P(590, 430 - 120 * Math.sqrt(3));
+let phi = 90, pulledTri = false;
+const sticks = (ps, closed = true) => { let s = ''; for (let i = 0; i < ps.length - (closed ? 0 : 1); i++) s += seg(ps[i], ps[(i + 1) % ps.length], 'stick'); return s + ps.map(p => dot(p, 9, 'joint')).join(''); };
+function frames() {
+  const e = P(240 * Math.cos(rad(phi)), -240 * Math.sin(rad(phi))), D1 = P(GA1.x + e.x, GA1.y + e.y), C1 = P(GB1.x + e.x, GB1.y + e.y);
+  return seg(P(30, 446), P(770, 446), 'thin') + sticks([GA1, GB1, C1, D1]) + sticks([GA2, GB2, GC2])
+    + text(P(210, 490), phi === 90 ? '' : 'kippt weg') + text(P(590, 490), 'bleibt stabil');
+}
+function frameDrag(w, p) { if (p.x < 400) phi = clamp(Math.round(dirOf(GA1, p)), 40, 140); else pulledTri = true; }
+
+const KV = 'Kongruente Dreiecke kann man genau aufeinanderlegen.';
+const STEPS = [
+  { t: 'Ein Dreieck aus Punkten', rv: 10, fig: () => dreieck(sub),
+    txt: () => sub >= 10 ? 'Die Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen, erst x, dann y.',
+    eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
+  { t: 'Ecken, Seiten und Winkel', rv: 6, fig: () => beschriften(sub), txt: () => BTX[sub] },
+  { t: 'Seiten und Winkel messen', rv: 6, fig: () => messen(sub), txt: 'Eine Einheit sind 1 cm.', eq: () => messEq(sub) },
+  { t: 'SSS: drei Seiten', rv: 4, fig: () => sss(sub), txt: () => SSST[sub], eq: () => SSSE },
+  { t: 'SWS: zwei Seiten und der Winkel dazwischen', rv: 4, fig: () => sws(sub), txt: () => SWST[sub], eq: () => SWSE },
+  { t: 'WSW: eine Seite und die beiden Winkel daran', rv: 4, fig: () => wsw(sub), txt: () => WSWT[sub], eq: () => WSWE },
+  { t: 'Kongruent heißt deckungsgleich', rv: 1, fig: () => grund() + fertig(), txt: () => shown ? KV : 'Jedes Mal kam dasselbe Dreieck heraus.',
+    eq: () => shown ? 'Drei passende Stücke legen ein Dreieck fest.' : '' },
+  { t: 'Drei Winkel reichen nicht', rv: 1, fig: () => www(sub), txt: () => shown ? 'Gleiche Winkel, aber verschieden groß. Die Dreiecke sind nicht kongruent.' : 'Reicht es, alle drei Winkel zu kennen?',
+    eq: () => `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)} &nbsp;&nbsp; ${kg('c3', 'γ')} = ${kz('c3', 90)}` },
+  { t: 'Das merken wir uns', rv: MERK.length, vb: () => `0 0 1640 ${merkH()}`, ohneEq: true, weiter: 'Ausblick ›', fig: () => merk(shown ? sub : 0) },
+  { t: 'Ausblick: Warum baut man Brücken und Dächer aus Dreiecken?', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: frames,
+    txt: () => phi !== 90 ? 'Das Viereck kippt weg, obwohl alle Stäbe gleich lang bleiben.' : pulledTri ? 'Das Dreieck bewegt sich nicht.' : 'Zieh an beiden Gestellen.' },
+  { t: 'Ausblick: Zurück zu den Gestellen', enter: () => { phi = 65; }, fig: frames,
+    txt: 'Drei feste Seiten ergeben genau ein Dreieck, das ist SSS. Darum kann es nicht kippen. Vier feste Seiten legen ein Viereck nicht fest.' }
+];
+
+// ---------- Ablauf ----------
+// sub zählt bei Folien mit rv: n die schon aufgedeckten Schritte (1 bis n).
+let step = 0, pair = 0, shown = false, sub = 0, shownStep = -1;
+// Einzeln antippbare Lösungen: st.parts nennt die Teile, st.hit(p) liefert den getroffenen Teil.
+let opened = new Set();
+const vis = k => shown || opened.has(k);
+const done = (st = STEPS[step]) => (shown && sub >= (st.rv || 1)) || !!(st.parts && st.parts.every(k => opened.has(k)));
+function flip(k) {
+  if (shown) { shown = false; opened = new Set(STEPS[step].parts); }
+  if (opened.has(k)) opened.delete(k); else opened.add(k);
+}
+const txv = x => (typeof x === 'function' ? x() : x) || '';
+function put(st, o = {}) {
+  $('title').textContent = o.t ?? txv(st.t);
+  $('txt').innerHTML = o.txt ?? txv(st.txt);
+  $('eq').innerHTML = o.eq ?? (st.eq ? st.eq() : '');
+}
+// Überschrift, Text und Rechnung bekommen gleich beim Betreten der Folie den Platz ihres vollsten Zustands.
+// So bleibt die Zeichnung gleich groß, wenn unten Schritte dazukommen. st.each(m) misst weitere Zustände.
+const BOX = ['title', 'txt', 'eq'];
+// Folien mit gleichem grp (eine Herleitung über mehrere Folien) teilen sich den Platz des längsten Stands.
+function reserve(st) {
+  const keep = [shown, sub], hi = BOX.map(() => 0);
+  BOX.forEach(id => { $(id).style.minHeight = ''; });
+  const m = (o, g = st) => { put(g, o); BOX.forEach((id, i) => { hi[i] = Math.max(hi[i], $(id).offsetHeight); }); };
+  for (const g of st.grp ? STEPS.filter(s => s.grp === st.grp) : [st]) {
+    for (let i = 0; i <= (g.rv || 0); i++) { shown = i > 0; sub = i; m(undefined, g); }
+    [shown, sub] = keep;
+    if (g.parts) { const o = opened; opened = new Set(g.parts); m(undefined, g); opened = o; }
+    if (g.each) g.each(o => m(o, g));
+  }
+  m();
+  BOX.forEach((id, i) => { $(id).style.minHeight = hi[i] + 'px'; });
+}
+// Was trotzdem größer wird, behält seinen Platz bis zur nächsten Folie.
+const grow = () => BOX.forEach(id => { const e = $(id), h = e.offsetHeight; if (h > parseFloat(e.style.minHeight || 0)) e.style.minHeight = h + 'px'; });
+// Folien mit eng: Die Zeichnung reicht bis zur Knopfleiste. Der Ausschnitt vb kommt ganz über die Schritte darunter,
+// der übrige Platz zeigt, was über den Ausschnitt hinausläuft.
+function engVb(st) {
+  const g = $('fig').getBoundingClientRect(), unten = ($('txt').offsetHeight ? $('txt') : $('eq')).getBoundingClientRect().top;
+  const [x, y, w, h] = st.vb.split(' ').map(Number), sc = Math.min(g.width / w, (unten - g.top - 6) / h);
+  if (!(sc > 0)) return;
+  const W = g.width / sc, H = g.height / sc;
+  $('fig').setAttribute('viewBox', `${f(x - (W - w) / 2)} ${f(y)} ${f(W)} ${f(H)}`);
+}
+function render() {
+  const st = STEPS[step];
+  if (shownStep !== step) { document.body.classList.toggle('eng', !!st.eng); document.body.classList.toggle('ohnetxt', !st.txt); document.body.classList.toggle('ohneeq', !!st.ohneEq); document.body.classList.toggle('ziehbar', !!st.ueberall); reserve(st); }
+  $('fig').setAttribute('viewBox', (typeof st.vb === 'function' ? st.vb() : st.vb) || '0 0 800 520');
+  // Beim Folienwechsel das Bild ganz leeren und neu aufbauen lassen. Safari auf dem iPad lässt sonst Reste der vorigen Folie stehen.
+  if (shownStep !== step) { const g = $('fig'); g.innerHTML = ''; g.style.display = 'none'; void g.offsetHeight; g.style.display = ''; }
+  // Vollflächiger Hintergrund als erstes Element: Safari auf dem iPad zeichnet so bei jedem Schritt das ganze Bild neu und lässt keine Reste stehen.
+  $('fig').innerHTML = '<rect x="-4000" y="-4000" width="9000" height="9000" style="fill:var(--bg)"/>' + st.fig();
+  put(st); grow();
+  // info: Angabe in der Knopfleiste zwischen den Knöpfen
+  $('info').innerHTML = st.info ? st.info() : '';
+  if (st.eng) engVb(st);
+  if (shownStep !== step) {
+    shownStep = step;
+    $('extras').innerHTML = (st.btns || []).map((b, i) => `<button data-b="${i}">${b.l}</button>`).join('');
+    $('cnt').textContent = `${step + 1} / ${STEPS.length}`;
+  }
+  // weiter: eigene Aufschrift für den Weiter-Knopf, etwa vor dem Ausblick
+  $('next').textContent = st.weiter || 'Weiter ›';
+  $('prev').disabled = step === 0 && !(shown && sub > 0) && !(st.seq && opened.size);
+  $('next').disabled = step === STEPS.length - 1 && !((st.rv || st.seq) && !done(st));
+  const bs = $('extras').children || [];
+  for (let i = 0; i < bs.length; i++) bs[i].disabled = !!(st.btns[i].dis && st.btns[i].dis());
+  // after: Folie mit Bewegung, etwa die Erdkugel
+  if (st.after) st.after();
+}
+// end: beim Zurückgehen auf der vorigen Folie mit allen Schritten aufgedeckt landen.
+function go(d, end) {
+  const n = step + d; if (n < 0 || n >= STEPS.length) return;
+  step = n; pair = 0; shown = false; sub = 0; opened = new Set();
+  if (typeof onGo === 'function') onGo();
+  if (STEPS[step].enter) STEPS[step].enter();
+  if (end && STEPS[step].seq) opened = new Set(STEPS[step].parts);
+  else if (end && STEPS[step].rv) { shown = true; sub = STEPS[step].rv; }
+  render();
+}
+// Zurück nimmt immer nur einen Schritt zurück. Erst am Anfang einer Folie geht es zur vorigen.
+const back = () => {
+  const st = STEPS[step];
+  if (st.seq && opened.size) {
+    const ch = st.chunks && [...st.chunks].reverse().find(c => c.some(k => opened.has(k)));
+    if (ch) ch.forEach(k => opened.delete(k)); else opened.delete([...st.parts].reverse().find(k => opened.has(k)));
+    if (st.open) st.open(); render();
+  }
+  else if (st.rv && shown && sub > 0) { sub--; shown = sub > 0; render(); } else go(-1, true);
+};
+$('prev').addEventListener('click', back);
+// Bei Folien mit verdecktem Ergebnis deckt jeder Druck einen Schritt auf, danach geht es weiter.
+// Folien mit seq: Weiter deckt die Teile einzeln in ihrer Reihenfolge auf.
+const fwd = () => {
+  const st = STEPS[step];
+  if (st.seq && !done(st)) {
+    if (shown) { shown = false; opened = new Set(st.parts); }
+    // chunks: Weiter deckt die nächste Gruppe ganz auf, einzeln antippen geht weiter.
+    const ch = st.chunks && st.chunks.find(c => !c.every(k => opened.has(k)));
+    if (ch) ch.forEach(k => opened.add(k)); else opened.add(st.parts.find(k => !opened.has(k)));
+    if (st.open) st.open(); render();
+  }
+  else if (st.rv && !done(st)) { shown = true; sub = Math.min(st.rv, sub + 1); render(); } else go(1);
+};
+addEventListener('resize', () => { shownStep = -1; render(); });
+$('next').addEventListener('click', fwd);
+$('extras').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  STEPS[step].btns[+b.dataset.b].f(); render();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); fwd(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back(); }
+});
+
+const fig = $('fig'); let down = false, pend = null;
+// Zeigerposition in Bildkoordinaten, auch wenn das Bild mit Rand eingepasst ist.
+function svgPt(e) {
+  const q = fig.createSVGPoint(); q.x = e.clientX; q.y = e.clientY;
+  const r = q.matrixTransform(fig.getScreenCTM().inverse());
+  return P(r.x, r.y);
+}
+const ctr = st => typeof st.c === 'function' ? st.c() : st.c || M;
+fig.addEventListener('pointerdown', e => {
+  const st = STEPS[step], p = svgPt(e), w = dirOf(ctr(st), p);
+  const k = st.hit && st.hit(p);
+  if (k) {
+    if (!st.drag) { flip(k); return render(); }
+    // Auf ziehbaren Folien entscheidet erst die Bewegung: Tippen deckt auf, Ziehen zieht.
+    pend = { k, p }; try { fig.setPointerCapture(e.pointerId); } catch (x) {} e.preventDefault(); return;
+  }
+  if (st.tap) { st.tap(w, p); return render(); }
+  if (!st.drag) return;
+  if (st.down && st.down(p) === false) return;
+  down = true; try { fig.setPointerCapture(e.pointerId); } catch (x) {}
+  st.drag(w, p); render(); e.preventDefault();
+});
+fig.addEventListener('pointermove', e => {
+  const st = STEPS[step];
+  if (pend) {
+    const p = svgPt(e); if (dist(p, pend.p) < 10) return;
+    pend = null; if (st.down && st.down(p) === false) return;
+    down = true; st.drag(dirOf(ctr(st), p), p); return render();
+  }
+  if (down && st.drag) { const p = svgPt(e); st.drag(dirOf(ctr(st), p), p); render(); } });
+const up = () => { if (pend) { flip(pend.k); pend = null; return render(); } if (down) { down = false; const st = STEPS[step]; if (st.up) { st.up(); render(); } } };
+fig.addEventListener('pointerup', up); fig.addEventListener('pointercancel', () => { pend = null; up(); });
+// Folien mit ueberall: Ziehen wird auf der ganzen Seite erkannt, nicht nur im Bild. Knöpfe und Links bleiben, was sie sind.
+let aussen = null;
+document.addEventListener('pointerdown', e => {
+  const st = STEPS[step];
+  if (!st.ueberall || !st.drag || e.target.closest('#fig, button, a')) return;
+  const p = svgPt(e);
+  if (st.down && st.down(p) === false) return;
+  down = true; aussen = e.pointerId; st.drag(dirOf(ctr(st), p), p); render(); e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  if (!down || aussen !== e.pointerId || e.target.closest('#fig')) return;   // über dem Bild zieht dessen eigener Zuhörer weiter
+  const st = STEPS[step], p = svgPt(e); st.drag(dirOf(ctr(st), p), p); render();
+});
+const aussenAb = e => { if (aussen === e.pointerId) { aussen = null; up(); } };
+document.addEventListener('pointerup', aussenAb); document.addEventListener('pointercancel', aussenAb);
+if (typeof onGo === 'function') onGo();
+if (STEPS[0].enter) STEPS[0].enter();
+render();
+// Vollbild: Knopf oder Taste F. Nach einem Seitenwechsel holt der erste Tipp das Vollbild zurück.
+(() => {
+  const d = document, el = d.documentElement, b = d.getElementById('fs');
+  if (!b) return;
+  // Als App vom Home-Bildschirm gibt es keine Browserleisten. Vollbild brächte dort nur das X oben links.
+  const app = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  if (app || !(d.fullscreenEnabled || d.webkitFullscreenEnabled)) { b.hidden = true; return; }
+  const on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const want = v => { try { if (v === undefined) return sessionStorage.getItem('fs') === '1'; sessionStorage.setItem('fs', v ? '1' : '0'); } catch (e) { return false; } };
+  const call = (o, f) => { if (!f) return; try { const p = f.call(o); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  const enter = () => call(el, el.requestFullscreen || el.webkitRequestFullscreen);
+  const exit = () => call(d, d.exitFullscreen || d.webkitExitFullscreen);
+  const toggle = () => { if (on()) { want(false); exit(); } else { want(true); enter(); } };
+  let leaving = false;
+  const sync = () => {
+    const f = on(); el.classList.toggle('fs', f); if (!f) el.classList.remove('wide');
+    b.setAttribute('aria-pressed', f); b.title = f ? 'Vollbild beenden (F)' : 'Vollbild (F)';
+  };
+  const change = () => { sync(); if (!on() && !leaving) want(false); };   // mit X oder Esc beendet
+  b.addEventListener('click', toggle);
+  d.addEventListener('fullscreenchange', change);
+  d.addEventListener('webkitfullscreenchange', change);
+  d.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (a) { if (!a.hasAttribute('download')) leaving = true; return; }
+    if (!b.contains(e.target) && !on() && want()) enter();
+  }, true);
+  d.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggle(); }
+    else if (e.key !== 'Escape' && !on() && want()) enter();
+  });
+  addEventListener('pagehide', () => { leaving = true; });
+  addEventListener('pageshow', () => { leaving = false; sync(); });
+  sync();
+})();
+// App vom Home-Bildschirm: Sie hat keine Zurück-Taste. Links führen deshalb nur zu eigenen Seiten, und die haben alle einen Weg zum Menü.
+if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const u = new URL(a.href);
+  if (a.hasAttribute('download') || u.origin !== location.origin || !/(\/|\.html)$/.test(u.pathname)) e.preventDefault();
+}, true);
+// Offline: Nach dem ersten Aufruf liegen alle Stunden und Arbeitsblätter im Speicher.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
