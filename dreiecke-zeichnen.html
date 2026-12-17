@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mathe 8">
 <meta name="theme-color" content="#0f766e">
-<title>Dreiecke zeichnen</title>
+<title>Dreiecke zeichnen und Kongruenz</title>
 <style>
 :root{--bg:#fbfaf6;--fg:#161a22;--mut:#9aa0ad;--line:#d9d7cf;--c1:#2563eb;--c2:#f08a00;--c3:#12a150;--btn:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151b;--fg:#f0f2f6;--mut:#7d8596;--line:#343b48;--c1:#5b9bff;--c2:#ffad33;--c3:#3ddc84;--btn:#1f242d}}
@@ -72,6 +72,7 @@ svg .tx{fill:var(--fg);font:700 30px system-ui,sans-serif}
 svg .ts{fill:var(--mut);font:600 24px system-ui,sans-serif}
 svg .tr{fill:#d81e1e}
 svg .tk{fill:var(--fg);font:700 33px system-ui,sans-serif}
+svg .tk{fill:var(--fg);font:700 33px system-ui,sans-serif}
 svg .tc1{fill:var(--c1)}
 svg .tc3{fill:var(--c3)}
 svg .pt{fill:var(--fg)}
@@ -116,6 +117,10 @@ svg .sn{fill:var(--fg);font:600 22px system-ui,sans-serif;opacity:.75}
 svg .ms{stroke:var(--c3);stroke-width:4;fill:none}
 svg .ucirc{stroke:var(--c1);stroke-width:4;fill:none}
 svg .bad{stroke:#d81e1e;stroke-width:3;stroke-dasharray:10 8;fill:none}
+svg .stick{stroke:#8a5a2b;stroke-width:14;stroke-linecap:round}
+svg .joint{fill:#20140a}
+svg .merkbox{fill:rgba(18,161,80,.08);stroke:var(--c3);stroke-width:3}
+svg .tc2{fill:var(--c2)}
 /* Ausblick: Erdkugel, Deutschland und Luftbild wie in Plenum Mathe 7 */
 svg .blick{fill:none;stroke:var(--fg);stroke-width:3}
 svg .dkb{stroke:var(--c3);stroke-width:1.2;opacity:.5}
@@ -313,27 +318,133 @@ function karte(netz) {
   return s;
 }
 
-// ---------- Dreieck ----------
-const DR = [['A', 1, 1], ['B', 8, 1], ['C', 3, 6]];
+const RS = [['R', 2, 5], ['S', 5, 2]];
+const AXT = ['Die x-Achse geht nach rechts.', 'Auf ihr stehen die Zahlen in gleichen Abständen. Eine Einheit sind 1 cm, also zwei Kästchen.', 'Die y-Achse geht nach oben.', 'Auf ihr stehen die Zahlen genauso.', 'Wo sich die Achsen schneiden, ist der Ursprung O. Dort beginnen beide Achsen bei 0.'];
+
+// ---------- Unser Dreieck ----------
+// A(1 | 1), B(9 | 1), C(5 | 5): c = 8 cm, a = b = √32 cm ≈ 5,7 cm, α = β = 45°, γ = 90°.
+const DR = [['A', 1, 1], ['B', 9, 1], ['C', 5, 5]];
+const TA = K(1, 1), TB = K(9, 1), TC = K(5, 5), TM = P((TA.x + TB.x + TC.x) / 3, (TA.y + TB.y + TC.y) / 3);
 // Mehrere Punkte nacheinander eintragen. Je Punkt drei Schritte: nach rechts, nach oben, Punkt.
 // Die bunten Pfeile stehen nur beim Punkt, der gerade dran ist. Fertige Punkte bleiben als Punkt stehen.
-function punkte(P, k, labs) {
-  const cur = k > 0 && k <= P.length * 3 ? Math.ceil(k / 3) - 1 : -1;
-  return P.map(([l, x, y], i) => {
+function punkte(Q, k, labs) {
+  const cur = k > 0 && k <= Q.length * 3 ? Math.ceil(k / 3) - 1 : -1;
+  return Q.map(([l, x, y], i) => {
     const st = Math.max(0, Math.min(3, k - 3 * i));
     if (i === cur) return eintragen(x, y, l, st).replace(lab(K(x, y), l), labs ? labs(i, x, y, l) : lab(K(x, y), l));
     return st >= 3 ? dot(K(x, y), 9) + (labs ? labs(i, x, y, l) : lab(K(x, y), l)) : '';
   }).join('');
 }
-// Schritte 1 bis 9: A, B und C eintragen. Schritt 10: verbinden.
+// Eckenname außen an der Ecke
+const ecke = (p, l) => { const d = dist(p, TM); return text(P(p.x + (p.x - TM.x) / d * 32, p.y + (p.y - TM.y) / d * 32), l); };
+const ecken = () => dot(TA, 9) + dot(TB, 9) + dot(TC, 9) + ecke(TA, 'A') + ecke(TB, 'B') + ecke(TC, 'C');
+// Seitenname kursiv außen an der Seitenmitte
+const seite = (p, q, l, c = 'tx') => { const m = mid(p, q), d = dist(m, TM); return text(P(m.x + (m.x - TM.x) / d * 34, m.y + (m.y - TM.y) / d * 34), `<tspan font-style="italic">${l}</tspan>`, c); };
+// Winkel: α blau, β orange, γ als rechter Winkel mit Punkt, Name grün
+const walpha = (l = 'α') => wedge(TA, 0, 45, 62, 'c1', l, 'tx tc1');
+const wbeta = (l = 'β') => wedge(TB, 135, 180, 62, 'c2', l, 'tx tc2');
+const wgamma = (l = 'γ') => rightMark(TC, 225, 24) + text(pol(84, 270, TC), l, 'tx tc3');
 function dreieck(k) {
   let s = gitter() + achsen();
-  if (k >= 10) s += poly(DR.map(([, x, y]) => K(x, y)));
+  if (k >= 10) s += poly([TA, TB, TC]);
   return s + punkte(DR, k, (i, x, y, l) => lab(K(x, y), l, i === 2 ? 0 : (i ? 24 : -24), i === 2 ? -32 : 30));
 }
-const RS = [['R', 2, 5], ['S', 5, 2]];
+// Beschriften: 1 c, 2 a, 3 b, 4 α, 5 β, 6 γ
+function beschriften(k) {
+  let s = gitter() + achsen();
+  if (k >= 4) s += walpha(); if (k >= 5) s += wbeta(); if (k >= 6) s += wgamma();
+  s += poly([TA, TB, TC]) + ecken();
+  if (k >= 1) s += seite(TA, TB, 'c'); if (k >= 2) s += seite(TB, TC, 'a'); if (k >= 3) s += seite(TA, TC, 'b');
+  return s;
+}
+const BTX = ['Ecken heißen A, B und C, gegen den Uhrzeigersinn.', 'Die Seite gegenüber von C heißt c.', 'Die Seite gegenüber von A heißt a.', 'Die Seite gegenüber von B heißt b.',
+  'Der Winkel bei A heißt α.', 'Der Winkel bei B heißt β.', 'Der Winkel bei C heißt γ.'];
+// Messen: 1 c, 2 a, 3 b, 4 α, 5 β, 6 γ
+function messen(k) {
+  let s = gitter() + achsen() + (k >= 4 ? walpha() : '') + (k >= 5 ? wbeta() : '') + (k >= 6 ? wgamma() : '');
+  return s + poly([TA, TB, TC]) + ecken() + seite(TA, TB, 'c') + seite(TB, TC, 'a') + seite(TA, TC, 'b');
+}
+const MZ = [`<i>c</i> = 8 cm`, `<i>a</i> ≈ 5,7 cm`, `<i>b</i> ≈ 5,7 cm`, `${kg('c1', 'α')} = ${kz('c1', 45)}`, `${kg('c2', 'β')} = ${kz('c2', 45)}`, `${kg('c3', 'γ')} = ${kz('c3', 90)}`];
+const messEq = k => k ? `<div>${MZ.slice(0, Math.min(k, 3)).join(' &nbsp;&nbsp; ')}</div>` + (k > 3 ? `<div>${MZ.slice(3, k).join(' &nbsp;&nbsp; ')}</div>` : '') : '';
 
-const AXT = ['Die x-Achse geht nach rechts.', 'Auf ihr stehen die Zahlen in gleichen Abständen. Eine Einheit sind 1 cm, also zwei Kästchen.', 'Die y-Achse geht nach oben.', 'Auf ihr stehen die Zahlen genauso.', 'Wo sich die Achsen schneiden, ist der Ursprung O. Dort beginnen beide Achsen bei 0.'];
+// ---------- Nachbauen mit drei Stücken ----------
+// Strahl von p in Richtung w, gestrichelt wie eine Hilfslinie
+const strahl = (p, w, l = 7.5) => seg(p, pol(l * U, w, p), 'thin');
+// Zirkelbogen um m mit Radius r, 30° um die Richtung w
+const bogen = (m, r, w, c = 'zk') => { const p1 = pol(r, w - 30, m), p2 = pol(r, w + 30, m); return `<path class="${c}" d="M${f(p1.x)} ${f(p1.y)}A${f(r)} ${f(r)} 0 0 0 ${f(p2.x)} ${f(p2.y)}"/>`; };
+const grund = () => gitter() + achsen();
+const strecke = () => seg(TA, TB) + dot(TA, 9) + dot(TB, 9) + ecke(TA, 'A') + ecke(TB, 'B') + seite(TA, TB, 'c');
+const fertig = () => poly([TA, TB, TC], 'hi') + ecken();
+// SSS: 1 c, 2 Bogen um A mit b, 3 Bogen um B mit a, 4 Schnittpunkt C
+function sss(k) {
+  let s = grund();
+  if (k >= 4) s += fertig();
+  if (k >= 1) s += strecke();
+  if (k >= 2) s += bogen(TA, dist(TA, TC), 45, 'zA');
+  if (k >= 3) s += bogen(TB, dist(TB, TC), 135, 'zB');
+  if (k >= 4) s += dot(TC, 9, 'ip');
+  return s;
+}
+// SWS: 1 c, 2 α an A, 3 b auf dem Strahl, 4 verbinden
+function sws(k) {
+  let s = grund();
+  if (k >= 2) s += walpha() + strahl(TA, 45);
+  if (k >= 3) s += seg(TA, TC, 'hi') + dot(TC, 9) + seite(TA, TC, 'b');
+  if (k >= 4) s += fertig();
+  if (k >= 1) s += strecke();
+  return s;
+}
+// WSW: 1 c, 2 α an A, 3 β an B, 4 Schnittpunkt C
+function wsw(k) {
+  let s = grund();
+  if (k >= 2) s += walpha() + strahl(TA, 45);
+  if (k >= 3) s += wbeta() + strahl(TB, 135);
+  if (k >= 4) s += fertig() + dot(TC, 9, 'ip');
+  if (k >= 1) s += strecke();
+  return s;
+}
+const SSST = ['Gegeben sind nur die drei Seiten.', 'Wir zeichnen c = 8 cm.', 'Zirkel auf A, Radius b = 5,7 cm.', 'Zirkel auf B, Radius a = 5,7 cm.', 'Die Bögen schneiden sich in C. Es kommt genau unser Dreieck heraus.'];
+const SWST = ['Gegeben sind zwei Seiten und der Winkel dazwischen.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'Auf dem Schenkel messen wir b = 5,7 cm ab. Dort liegt C.', 'C mit B verbinden. Wieder genau unser Dreieck.'];
+const WSWT = ['Gegeben sind eine Seite und die beiden Winkel daran.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'An B tragen wir β = 45° an.', 'Die Schenkel schneiden sich in C. Wieder genau unser Dreieck.'];
+const SSSE = `<i>a</i> = 5,7 cm &nbsp;&nbsp; <i>b</i> = 5,7 cm &nbsp;&nbsp; <i>c</i> = 8 cm`;
+const SWSE = `<i>b</i> = 5,7 cm &nbsp;&nbsp; ${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm`;
+const WSWE = `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)}`;
+
+// ---------- Drei Winkel reichen nicht ----------
+// Das kleine Dreieck hat dieselben Winkel: A(1 | 1), B'(5 | 1), C'(3 | 3)
+const SB = K(5, 1), SC = K(3, 3);
+function www(k) {
+  let s = grund() + walpha() + wbeta() + wgamma() + poly([TA, TB, TC]) + ecken();
+  if (k >= 1) s += wedge(SB, 135, 180, 44, 'c2') + rightMark(SC, 225, 16) + poly([TA, SB, SC], 'hi') + dot(SB, 9) + dot(SC, 9);
+  return s;
+}
+
+// ---------- Merkkasten ----------
+// Der Kasten ist 1640 breit und so hoch, wie die Folie es hergibt. Die Striche stehen untereinander, danach die Erklärung.
+const merkH = () => { const g = $('fig').getBoundingClientRect(); return g.width > 0 ? clamp(Math.round(1640 * g.height / g.width), 650, 1040) : 650; };
+const MERK = [['P(<tspan font-style="italic">x</tspan> | <tspan font-style="italic">y</tspan>)', 'erst <tspan font-style="italic">x</tspan> nach rechts, dann <tspan font-style="italic">y</tspan> nach oben'],
+  ['<tspan font-style="italic">a</tspan>, <tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan>', 'Seiten gegenüber von A, B und C'],
+  ['SSS', 'drei Seiten'], ['SWS', 'zwei Seiten und der Winkel dazwischen'], ['WSW', 'eine Seite und die beiden Winkel daran'],
+  ['kongruent', 'deckungsgleich'], ['WWW', 'reicht nicht, die Größe fehlt']];
+function merk(k) {
+  const H = merkH(), R = H - 24, t = (x, y, s, fs, w = 600) => `<text x="${x}" y="${f(y)}" dy=".35em" style="fill:var(--fg);font:${w} ${fs}px system-ui,sans-serif">${s}</text>`;
+  let s = `<rect class="merkbox" x="14" y="12" width="1612" height="${R}" rx="16"/>`;
+  MERK.slice(0, k).forEach(([a, b], i) => { const y = 12 + R * (i + 0.5) / MERK.length; s += t(60, y, a, 56, 700) + t(400, y, '–', 52) + t(460, y, b, 52); });
+  return s;
+}
+
+// ---------- Ausblick: Gestelle aus Stäben ----------
+const GA1 = P(90, 430), GB1 = P(330, 430), GA2 = P(470, 430), GB2 = P(710, 430), GC2 = P(590, 430 - 120 * Math.sqrt(3));
+let phi = 90, pulledTri = false;
+const sticks = (ps, closed = true) => { let s = ''; for (let i = 0; i < ps.length - (closed ? 0 : 1); i++) s += seg(ps[i], ps[(i + 1) % ps.length], 'stick'); return s + ps.map(p => dot(p, 9, 'joint')).join(''); };
+function frames() {
+  const e = P(240 * Math.cos(rad(phi)), -240 * Math.sin(rad(phi))), D1 = P(GA1.x + e.x, GA1.y + e.y), C1 = P(GB1.x + e.x, GB1.y + e.y);
+  return seg(P(30, 446), P(770, 446), 'thin') + sticks([GA1, GB1, C1, D1]) + sticks([GA2, GB2, GC2])
+    + text(P(210, 490), phi === 90 ? '' : 'kippt weg') + text(P(590, 490), 'bleibt stabil');
+}
+function frameDrag(w, p) { if (p.x < 400) phi = clamp(Math.round(dirOf(GA1, p)), 40, 140); else pulledTri = true; }
+
+const KV = 'Kongruente Dreiecke kann man genau aufeinanderlegen.';
 const STEPS = [
   { t: 'Wo liegt der Schatz?', fig: () => karte(false), txt: 'Wie kann man genau beschreiben, wo das Kreuz liegt?' },
   { t: 'Das Koordinatensystem', rv: 5, fig: () => gitter() + achsen(sub), txt: () => sub ? AXT[sub - 1] : 'Wir zeichnen zwei Achsen auf das Karopapier.' },
@@ -346,12 +457,26 @@ const STEPS = [
   { t: 'x und y nicht vertauschen', rv: 6, fig: () => gitter() + achsen() + punkte(RS, sub),
     txt: () => sub >= 6 ? 'Vertauscht man x und y, landet man an einer ganz anderen Stelle.' : 'Liegen R(2 | 5) und S(5 | 2) an derselben Stelle?',
     eq: () => RS.slice(0, Math.ceil(sub / 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
-  { t: 'Ein Dreieck zeichnen', rv: 10, fig: () => dreieck(sub),
-    txt: () => sub >= 10 ? 'Zum Schluss die drei Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen.',
-    eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
-  { t: 'Zurück zur Schatzkarte', rv: 1, weiter: 'Ausblick ›', fig: () => karte(shown),
+  { t: 'Zurück zur Schatzkarte', rv: 1, fig: () => karte(shown),
     txt: () => shown ? 'Der Schatz liegt bei 6 nach rechts und 4 nach oben.' : 'Mit einem Koordinatensystem können wir es genau sagen.',
-    eq: () => shown ? kp('Schatz ', 6, 4) : '' }
+    eq: () => shown ? kp('Schatz ', 6, 4) : '' },
+  { t: 'Ein Dreieck zeichnen', rv: 10, fig: () => dreieck(sub),
+    txt: () => sub >= 10 ? 'Die Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen, erst x, dann y.',
+    eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
+  { t: 'Ecken, Seiten und Winkel', rv: 6, fig: () => beschriften(sub), txt: () => BTX[sub] },
+  { t: 'Seiten und Winkel messen', rv: 6, fig: () => messen(sub), txt: 'Eine Einheit sind 1 cm.', eq: () => messEq(sub) },
+  { t: 'SSS: drei Seiten', rv: 4, fig: () => sss(sub), txt: () => SSST[sub], eq: () => SSSE },
+  { t: 'SWS: zwei Seiten und der Winkel dazwischen', rv: 4, fig: () => sws(sub), txt: () => SWST[sub], eq: () => SWSE },
+  { t: 'WSW: eine Seite und die beiden Winkel daran', rv: 4, fig: () => wsw(sub), txt: () => WSWT[sub], eq: () => WSWE },
+  { t: 'Kongruent heißt deckungsgleich', rv: 1, fig: () => grund() + fertig(), txt: () => shown ? KV : 'Jedes Mal kam dasselbe Dreieck heraus.',
+    eq: () => shown ? 'Drei passende Stücke legen ein Dreieck fest.' : '' },
+  { t: 'Drei Winkel reichen nicht', rv: 1, fig: () => www(sub), txt: () => shown ? 'Gleiche Winkel, aber verschieden groß. Die Dreiecke sind nicht kongruent.' : 'Reicht es, alle drei Winkel zu kennen?',
+    eq: () => `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)} &nbsp;&nbsp; ${kg('c3', 'γ')} = ${kz('c3', 90)}` },
+  { t: 'Das merken wir uns', rv: MERK.length, vb: () => `0 0 1640 ${merkH()}`, ohneEq: true, weiter: 'Ausblick ›', fig: () => merk(shown ? sub : 0) },
+  { t: 'Ausblick: Warum baut man Brücken und Dächer aus Dreiecken?', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: frames,
+    txt: () => phi !== 90 ? 'Das Viereck kippt weg, obwohl alle Stäbe gleich lang bleiben.' : pulledTri ? 'Das Dreieck bewegt sich nicht.' : 'Zieh an beiden Gestellen.' },
+  { t: 'Ausblick: Zurück zu den Gestellen', enter: () => { phi = 65; }, fig: frames,
+    txt: 'Drei feste Seiten ergeben genau ein Dreieck, das ist SSS. Darum kann es nicht kippen. Vier feste Seiten legen ein Viereck nicht fest.' }
 ];
 
 // ---------- Erdkugel: Breite und Länge ----------
