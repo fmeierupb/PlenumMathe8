@@ -405,7 +405,7 @@ function wsw(k) {
 }
 const SSST = ['Gegeben sind nur die drei Seiten.', 'Wir zeichnen c = 8 cm.', 'Zirkel auf A, Radius b = 5,7 cm.', 'Zirkel auf B, Radius a = 5,7 cm.', 'Die Bögen schneiden sich in C. Es kommt genau unser Dreieck heraus.'];
 const SWST = ['Gegeben sind zwei Seiten und der Winkel dazwischen.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'Auf dem Schenkel messen wir b = 5,7 cm ab. Dort liegt C.', 'C mit B verbinden. Wieder genau unser Dreieck.'];
-const WSWT = ['Gegeben sind eine Seite und die beiden Winkel daran.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'An B tragen wir β = 45° an.', 'Die Schenkel schneiden sich in C. Wieder genau unser Dreieck.'];
+const WSWT = ['Gegeben sind eine Seite und die beiden Winkel daran.', 'Wir zeichnen c = 8 cm.', 'An A tragen wir α = 45° an.', 'An B tragen wir β = 45° an.', 'Die Schenkel schneiden sich in C. Wieder genau unser Dreieck. Solche Dreiecke heißen kongruent, also deckungsgleich.'];
 const SSSE = `<i>a</i> = 5,7 cm &nbsp;&nbsp; <i>b</i> = 5,7 cm &nbsp;&nbsp; <i>c</i> = 8 cm`;
 const SWSE = `<i>b</i> = 5,7 cm &nbsp;&nbsp; ${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm`;
 const WSWE = `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; <i>c</i> = 8 cm &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)}`;
@@ -451,9 +451,6 @@ const STEPS = [
   { t: 'Einen Punkt eintragen', rv: 3, fig: () => gitter() + achsen() + eintragen(4, 3, 'P', sub),
     txt: () => sub >= 3 ? 'Erst x nach rechts, dann y nach oben.' : 'Wo liegt der Punkt P(4 | 3)?',
     eq: () => kp('P', 4, 3) },
-  { t: 'Einen Punkt ablesen', rv: 2, fig: () => gitter() + achsen() + ablesen(7, 2, 'Q', sub),
-    txt: () => sub >= 2 ? 'Zuerst steht immer der x-Wert, dann der y-Wert.' : 'Welche Koordinaten hat Q?',
-    eq: () => sub >= 2 ? kp('Q', 7, 2) : sub >= 1 ? `Q(${kg('c1', 7)} | ?)` : '' },
   { t: 'x und y nicht vertauschen', rv: 6, fig: () => gitter() + achsen() + punkte(RS, sub),
     txt: () => sub >= 6 ? 'Vertauscht man x und y, landet man an einer ganz anderen Stelle.' : 'Liegen R(2 | 5) und S(5 | 2) an derselben Stelle?',
     eq: () => RS.slice(0, Math.ceil(sub / 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
@@ -463,20 +460,18 @@ const STEPS = [
   { t: 'Ein Dreieck zeichnen', rv: 10, fig: () => dreieck(sub),
     txt: () => sub >= 10 ? 'Die Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen, erst x, dann y.',
     eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
+  { t: 'Warum baut man Brücken und Dächer aus Dreiecken?', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: frames,
+    txt: () => phi !== 90 ? 'Das Viereck kippt weg, obwohl alle Stäbe gleich lang bleiben.' : pulledTri ? 'Das Dreieck bewegt sich nicht.' : 'Zieh an beiden Gestellen.' },
   { t: 'Ecken, Seiten und Winkel', rv: 6, fig: () => beschriften(sub), txt: () => BTX[sub] },
   { t: 'Seiten und Winkel messen', rv: 6, fig: () => messen(sub), txt: 'Eine Einheit sind 1 cm.', eq: () => messEq(sub) },
   { t: 'SSS: drei Seiten', rv: 4, fig: () => sss(sub), txt: () => SSST[sub], eq: () => SSSE },
+  { t: 'Zurück zu den Gestellen', enter: () => { phi = 65; }, fig: frames,
+    txt: 'Drei feste Seiten ergeben genau ein Dreieck, das ist SSS. Darum kann es nicht kippen. Vier feste Seiten legen ein Viereck nicht fest.' },
   { t: 'SWS: zwei Seiten und der Winkel dazwischen', rv: 4, fig: () => sws(sub), txt: () => SWST[sub], eq: () => SWSE },
   { t: 'WSW: eine Seite und die beiden Winkel daran', rv: 4, fig: () => wsw(sub), txt: () => WSWT[sub], eq: () => WSWE },
-  { t: 'Kongruent heißt deckungsgleich', rv: 1, fig: () => grund() + fertig(), txt: () => shown ? KV : 'Jedes Mal kam dasselbe Dreieck heraus.',
-    eq: () => shown ? 'Drei passende Stücke legen ein Dreieck fest.' : '' },
   { t: 'Drei Winkel reichen nicht', rv: 1, fig: () => www(sub), txt: () => shown ? 'Gleiche Winkel, aber verschieden groß. Die Dreiecke sind nicht kongruent.' : 'Reicht es, alle drei Winkel zu kennen?',
     eq: () => `${kg('c1', 'α')} = ${kz('c1', 45)} &nbsp;&nbsp; ${kg('c2', 'β')} = ${kz('c2', 45)} &nbsp;&nbsp; ${kg('c3', 'γ')} = ${kz('c3', 90)}` },
   { t: 'Das merken wir uns', rv: MERK.length, vb: () => `0 0 1640 ${merkH()}`, ohneEq: true, weiter: 'Ausblick ›', fig: () => merk(shown ? sub : 0) },
-  { t: 'Ausblick: Warum baut man Brücken und Dächer aus Dreiecken?', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: frames,
-    txt: () => phi !== 90 ? 'Das Viereck kippt weg, obwohl alle Stäbe gleich lang bleiben.' : pulledTri ? 'Das Dreieck bewegt sich nicht.' : 'Zieh an beiden Gestellen.' },
-  { t: 'Ausblick: Zurück zu den Gestellen', enter: () => { phi = 65; }, fig: frames,
-    txt: 'Drei feste Seiten ergeben genau ein Dreieck, das ist SSS. Darum kann es nicht kippen. Vier feste Seiten legen ein Viereck nicht fest.' }
 ];
 
 // ---------- Erdkugel: Breite und Länge ----------
