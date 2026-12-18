@@ -442,6 +442,8 @@ function frames() {
   return seg(P(30, 446), P(770, 446), 'thin') + sticks([GA1, GB1, C1, D1]) + sticks([GA2, GB2, GC2])
     + text(P(210, 490), phi === 90 ? '' : 'kippt weg') + text(P(590, 490), 'bleibt stabil');
 }
+// Foto eines Dachstuhls rechts neben den Gestellen
+const FOTO = () => `<image href="img/dachstuhl.jpg" x="820" y="40" width="580" height="${f(580 * 936 / 1200)}" preserveAspectRatio="xMidYMid meet"/>`;
 function frameDrag(w, p) { if (p.x < 400) phi = clamp(Math.round(dirOf(GA1, p)), 40, 140); else pulledTri = true; }
 
 const KV = 'Kongruente Dreiecke kann man genau aufeinanderlegen.';
@@ -460,12 +462,12 @@ const STEPS = [
   { t: 'Ein Dreieck zeichnen', rv: 10, fig: () => dreieck(sub),
     txt: () => sub >= 10 ? 'Die Punkte mit dem Geodreieck verbinden.' : 'Erst alle Punkte eintragen, erst x, dann y.',
     eq: () => DR.slice(0, Math.min(Math.ceil(sub / 3), 3)).map(([l, x, y]) => kp(l, x, y)).join(' &nbsp;&nbsp; ') },
-  { t: 'Warum baut man Brücken und Dächer aus Dreiecken?', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: frames,
+  { t: 'Warum baut man Brücken und Dächer aus Dreiecken?', vb: '0 0 1420 520', enter: () => { phi = 90; pulledTri = false; }, drag: frameDrag, fig: () => frames() + FOTO(),
     txt: () => phi !== 90 ? 'Das Viereck kippt weg, obwohl alle Stäbe gleich lang bleiben.' : pulledTri ? 'Das Dreieck bewegt sich nicht.' : 'Zieh an beiden Gestellen.' },
   { t: 'Ecken, Seiten und Winkel', rv: 6, fig: () => beschriften(sub), txt: () => BTX[sub] },
   { t: 'Seiten und Winkel messen', rv: 6, fig: () => messen(sub), txt: 'Eine Einheit sind 1 cm.', eq: () => messEq(sub) },
   { t: 'SSS: drei Seiten', rv: 4, fig: () => sss(sub), txt: () => SSST[sub], eq: () => SSSE },
-  { t: 'Zurück zu den Gestellen', enter: () => { phi = 65; }, fig: frames,
+  { t: 'Zurück zu den Gestellen', vb: '0 0 1420 520', enter: () => { phi = 65; }, fig: () => frames() + FOTO(),
     txt: 'Drei feste Seiten ergeben genau ein Dreieck, das ist SSS. Darum kann es nicht kippen. Vier feste Seiten legen ein Viereck nicht fest.' },
   { t: 'SWS: zwei Seiten und der Winkel dazwischen', rv: 4, fig: () => sws(sub), txt: () => SWST[sub], eq: () => SWSE },
   { t: 'WSW: eine Seite und die beiden Winkel daran', rv: 4, fig: () => wsw(sub), txt: () => WSWT[sub], eq: () => WSWE },
